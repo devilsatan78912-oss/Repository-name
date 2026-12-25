@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-25T22:37:28.362687+00:00",
+  "last_sync_at": "2026-12-25T23:30:23.954692+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -44,7 +44,7 @@
         "sport": "basketball",
         "start_time_tw": "12/26 06:00 (台北)",
         "day_tag": "今日",
-        "status": "3:58 - 1st",
+        "status": "Halftime",
         "venue": "crypto.com Arena",
         "market_line": "",
         "market_home_prob": null,
@@ -723,7 +723,7 @@
         "id": "BOS",
         "name": "Boston Celtics",
         "zh_name": "波士頓塞爾提克",
-        "elo": 1626.6,
+        "elo": 1627.2,
         "off_rating": 122.4,
         "def_rating": 110.8,
         "pace": 98.2,
@@ -1718,7 +1718,7 @@
         "id": "MIA",
         "name": "Miami Heat",
         "zh_name": "邁阿密熱火",
-        "elo": 1597.1,
+        "elo": 1596.5,
         "off_rating": 119.0,
         "def_rating": 112.3,
         "pace": 99.0,
@@ -2023,18 +2023,6 @@
           },
           {
             "id": "espn_min_1",
-            "name": "Donte DiVincenzo",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "DiVincenzo (Achilles) is listed as questionable for Friday's game agai"
-          },
-          {
-            "id": "espn_min_2",
             "name": "Terrence Shannon Jr.",
             "pos": "G",
             "usage": 0.18,
@@ -2044,6 +2032,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma "
+          },
+          {
+            "id": "espn_min_2",
+            "name": "Bones Hyland",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Hyland (right ankle sprain) is out for Friday's game against the Thund"
           }
         ]
       },
@@ -2519,6 +2519,18 @@
           },
           {
             "id": "espn_cha_0",
+            "name": "Coby White",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "White (groin) has been ruled out for Saturday's game against the Hawks"
+          },
+          {
+            "id": "espn_cha_1",
             "name": "Moussa Diabate",
             "pos": "F",
             "usage": 0.18,
@@ -2527,10 +2539,10 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Diabate (concussion) is out for Wednesday's game against the Magic."
+            "injury_note": "Diabate (concussion) has been ruled out for Saturday's game against th"
           },
           {
-            "id": "espn_cha_1",
+            "id": "espn_cha_2",
             "name": "Grayson Allen",
             "pos": "G",
             "usage": 0.18,
@@ -2540,18 +2552,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Allen (knee) is listed as questionable for Saturday's game against the"
-          },
-          {
-            "id": "espn_cha_2",
-            "name": "Coby White",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "White won't return to Wednesday's game against the Magic due to a left"
           }
         ]
       },
@@ -2991,6 +2991,30 @@
           },
           {
             "id": "espn_nop_0",
+            "name": "Karlo Matkovic",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Matkovic (Achilles) is listed as questionable for Saturday's game agai"
+          },
+          {
+            "id": "espn_nop_1",
+            "name": "Bennedict Mathurin",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Mathurin (foot) is questionable for Saturday's game against the Nets."
+          },
+          {
+            "id": "espn_nop_2",
             "name": "Zion Williamson",
             "pos": "F",
             "usage": 0.18,
@@ -3000,30 +3024,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Williamson (personal) has been ruled out for Wednesday's game against "
-          },
-          {
-            "id": "espn_nop_1",
-            "name": "Karlo Matkovic",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Matkovic (Achilles) has been ruled out for Wednesday's game against th"
-          },
-          {
-            "id": "espn_nop_2",
-            "name": "Bennedict Mathurin",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Mathurin (foot) won't play in Sunday's game versus San Antonio."
           }
         ]
       },
@@ -3372,18 +3372,6 @@
           },
           {
             "id": "espn_chi_0",
-            "name": "Noa Essengue",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Essengue (hip) has been ruled out for Wednesday's game at Miami."
-          },
-          {
-            "id": "espn_chi_1",
             "name": "Patrick Williams",
             "pos": "F",
             "usage": 0.18,
@@ -3392,11 +3380,11 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Williams (hamstring) has been ruled out for Wednesday's game at Miami."
+            "injury_note": "Williams (hamstring) is listed as questionable for Saturday's game aga"
           },
           {
-            "id": "espn_chi_2",
-            "name": "Caleb Wilson",
+            "id": "espn_chi_1",
+            "name": "Jalen Smith",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
@@ -3404,7 +3392,19 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Wilson (hand) has been ruled out for Wednesday's game against Miami."
+            "injury_note": "Smith (calf) has been ruled out for Saturday's game against the Piston"
+          },
+          {
+            "id": "espn_chi_2",
+            "name": "Noa Essengue",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Essengue (hip) is questionable for Saturday's game against the Pistons"
           }
         ]
       },
@@ -3507,7 +3507,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Duren (right hamstring injury management) is out for Wednesday's game "
+            "injury_note": "Duren (hamstring) has been ruled out for Saturday's game against the B"
           },
           {
             "id": "espn_det_1",
