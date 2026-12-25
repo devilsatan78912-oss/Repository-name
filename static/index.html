@@ -180,6 +180,7 @@
             <span id="graph-meta" class="badge badge-subtle"></span>
           </div>
           <div id="graph-summary" class="mini-stats-row"></div>
+          <div id="matchup-graph-svg" class="graph-svg-wrap"></div>
           <div id="h2h-list" class="h2h-list"></div>
         </section>
       </div>
@@ -357,6 +358,29 @@
           <div id="confusion-matrix" class="cm-grid"></div>
         </section>
       </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3>📊 學術消融實驗對照表 (Ablation Study · 因子貢獻度實證)</h3>
+            <span class="muted-sm">同一批 ESPN 真實完賽數據，逐步疊加量化因子之準確率與 Brier Score 改善驗證</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>模型實驗階段</th>
+                <th>有效樣本數</th>
+                <th>預測準確率</th>
+                <th>Brier Score (越低越準)</th>
+                <th>相較純 Elo 提升</th>
+              </tr>
+            </thead>
+            <tbody id="ablation-study-body"></tbody>
+          </table>
+        </div>
+      </section>
 
       <section class="card">
         <div class="card-header">

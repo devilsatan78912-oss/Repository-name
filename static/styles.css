@@ -599,6 +599,23 @@ select:focus, input:focus {
 .mini-stat strong { font-family: "Orbitron", sans-serif; font-size: 1.05rem; color: var(--primary); text-shadow: 0 0 10px rgba(0, 245, 255, 0.5); }
 .h2h-item { background: rgba(12, 20, 48, 0.8); border-left: 3px solid var(--magenta); padding: 9px 12px; margin-bottom: 8px; font-size: 0.86rem; }
 
+/* Glowing Cyberpunk Directed Weighted Graph SVG */
+.graph-svg-wrap {
+  background: radial-gradient(circle at center, rgba(0, 245, 255, 0.08), rgba(5, 9, 24, 0.92));
+  border: 1px solid rgba(0, 245, 255, 0.28);
+  margin-bottom: 12px;
+  padding: 6px;
+  overflow: hidden;
+}
+.edge-flow {
+  stroke-dasharray: 8 6;
+  animation: cyberEdgeFlow 1.4s linear infinite;
+}
+@keyframes cyberEdgeFlow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
 /* Roster & Injuries */
 .split-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .split-teams h4 { margin: 0 0 8px; font-size: 0.92rem; color: var(--primary); }

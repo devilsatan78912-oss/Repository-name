@@ -393,6 +393,7 @@ function renderPrediction(p) {
     <div class="mini-stat"><span>客隊協同加成</span><strong>+${g.away_synergy}</strong></div>
     <div class="mini-stat"><span>對位互剋淨值</span><strong>${g.h2h_net >= 0 ? "+" : ""}${g.h2h_net}</strong></div>
   `;
+  renderMatchupGraphSVG(g.graph_nodes || [], g.graph_edges || [], p.home_team.zh_name, p.away_team.zh_name);
   const h2hEl = document.getElementById("h2h-list");
   if (g.key_matchups && g.key_matchups.length > 0) {
     h2hEl.innerHTML = g.key_matchups
@@ -419,8 +420,12 @@ function renderPrediction(p) {
     roster
       .map(
         (pl) => `
-      <div class="roster-item">
-        <span><strong>${pl.name}</strong> <small class="muted-sm">${pl.pos} · VORP ${pl.vorp}</small></span>
+      <div class="roster-item" title="${pl.injury_note || ""}">
+        <span>
+          <strong>${pl.name}</strong>
+          <small class="muted-sm">${pl.pos} · VORP ${pl.vorp}${pl.from_espn_injury ? " · ESPN即時傷兵" : ""}</small>
+          ${pl.injury_note ? `<div class="muted-sm" style="font-size:0.74rem;color:#ff9ec4">${pl.injury_note}</div>` : ""}
+        </span>
         <span class="status-tag st-${pl.status}">${pl.status}</span>
       </div>`
       )
@@ -669,6 +674,23 @@ async function loadBacktest() {
   // SVG Calibration Curve
   renderCalibrationSVG(data.calibration_curve);
 
+  // Academic Ablation Study Table
+  const ablBody = document.getElementById("ablation-study-body");
+  if (ablBody && data.ablation_study) {
+    ablBody.innerHTML = data.ablation_study
+      .map(
+        (row, idx) => `
+      <tr style="${idx === 3 ? "background:rgba(0,255,157,0.08)" : ""}">
+        <td><strong>${row.stage}</strong></td>
+        <td>${row.samples} 場</td>
+        <td><strong style="color:${idx === 3 ? "var(--success)" : "#fff"}">${row.accuracy}%</strong></td>
+        <td>${row.brier_score}</td>
+        <td><strong>${row.delta_vs_base}</strong></td>
+      </tr>`
+      )
+      .join("");
+  }
+
   // Sample Table
   document.getElementById("backtest-samples-body").innerHTML = data.recent_samples
     .map(
@@ -684,6 +706,81 @@ async function loadBacktest() {
       </tr>`
     )
     .join("");
+}
+
+function renderMatchupGraphSVG(nodes, edges, homeName, awayName) {
+  const wrap = document.getElementById("matchup-graph-svg");
+  if (!wrap) return;
+  if (!nodes || nodes.length === 0) {
+    wrap.innerHTML = "";
+    return;
+  }
+
+  const W = 520, H = 225;
+  const homeNodes = nodes.filter((n) => n.team === "home");
+  const awayNodes = nodes.filter((n) => n.team === "away");
+  const pos = {};
+
+  homeNodes.forEach((n, i) => {
+    const y = 38 + i * ((H - 60) / Math.max(1, homeNodes.length - 1));
+    pos[n.id] = { x: 118, y, ...n };
+  });
+  awayNodes.forEach((n, i) => {
+    const y = 38 + i * ((H - 60) / Math.max(1, awayNodes.length - 1));
+    pos[n.id] = { x: W - 118, y, ...n };
+  });
+
+  const edgeSvg = edges
+    .map((e) => {
+      const a = pos[e.from_id];
+      const b = pos[e.to_id];
+      if (!a || !b) return "";
+      if (e.type === "synergy") {
+        const ctrlX = a.team === "home" ? a.x - 42 : a.x + 42;
+        const color = a.team === "home" ? "rgba(0,245,255,0.45)" : "rgba(255,0,170,0.45)";
+        return `<path d="M ${a.x} ${a.y} Q ${ctrlX} ${(a.y + b.y) / 2} ${b.x} ${b.y}" fill="none" stroke="${color}" stroke-width="1.6"><title>${e.note} (權重 ${e.weight})</title></path>`;
+      }
+      const isHome = e.direction === "home";
+      const color = isHome ? "#00f5ff" : "#ff00aa";
+      const marker = isHome ? "url(#arrow-cyan)" : "url(#arrow-mag)";
+      const strokeW = Math.max(1.8, Math.min(4.2, e.weight * 8));
+      return `<line class="edge-flow" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${color}" stroke-width="${strokeW}" marker-end="${marker}"><title>${a.name} → ${b.name} (${e.note}, 權重 ${e.weight})</title></line>`;
+    })
+    .join("");
+
+  const nodeSvg = Object.values(pos)
+    .map((n) => {
+      const isOut = n.status === "Out";
+      const fill = isOut ? "#ff2a6d" : n.team === "home" ? "#00f5ff" : "#ff00aa";
+      const labelX = n.team === "home" ? n.x - 14 : n.x + 14;
+      const anchor = n.team === "home" ? "end" : "start";
+      const shortName = n.name.length > 14 ? n.name.slice(0, 13) + "…" : n.name;
+      return `
+        <g>
+          <circle cx="${n.x}" cy="${n.y}" r="${isOut ? 6 : 8}" fill="${fill}" fill-opacity="0.28" stroke="${fill}" stroke-width="2" ${isOut ? 'stroke-dasharray="3,2"' : ""}>
+            <title>${n.name} (${n.pos}) · VORP ${n.vorp} · ${n.status}</title>
+          </circle>
+          <text x="${labelX}" y="${n.y + 4}" fill="#eef7ff" font-size="10.5" text-anchor="${anchor}">${shortName}</text>
+        </g>`;
+    })
+    .join("");
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="220">
+      <defs>
+        <marker id="arrow-cyan" viewBox="0 0 10 10" refX="14" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#00f5ff" />
+        </marker>
+        <marker id="arrow-mag" viewBox="0 0 10 10" refX="14" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff00aa" />
+        </marker>
+      </defs>
+      <text x="118" y="16" fill="#00f5ff" font-size="11" font-weight="700" text-anchor="middle">主：${homeName}</text>
+      <text x="${W - 118}" y="16" fill="#ff00aa" font-size="11" font-weight="700" text-anchor="middle">客：${awayName}</text>
+      ${edgeSvg}
+      ${nodeSvg}
+    </svg>
+  `;
 }
 
 function renderCalibrationSVG(bins) {

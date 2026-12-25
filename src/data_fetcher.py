@@ -706,9 +706,10 @@ class SportsDataFetcher:
         }
         self._update_counter: int = 0
         self._load_cache_if_exists()
-        # Immediately try syncing live ESPN schedules on startup (falls back gracefully if offline)
+        # Immediately try syncing live ESPN schedules & real injuries on startup
         for sp in ("basketball", "baseball", "soccer"):
             self.fetch_public_api_snapshot(sp, timeout=4.0)
+        self.fetch_real_injuries("basketball", timeout=4.5)
 
     def _load_cache_if_exists(self) -> None:
         if CACHE_FILE_PATH.exists():
@@ -998,6 +999,78 @@ class SportsDataFetcher:
             self._data_source_status[sport] = "local_fallback"
             return {"ok": False, "source": "local_fallback", "error": str(exc)[:120], "events_count": 0}
 
+    def fetch_real_injuries(self, sport: str = "basketball", timeout: float = 4.5) -> Dict[str, Any]:
+        """Fetch real-time NBA injury report from public ESPN API and sync into team rosters."""
+        sport = sport.lower()
+        if sport != "basketball" or SPORTS_DATA_MODE == "offline":
+            return {"ok": False, "updated_teams": 0}
+
+        url = f"{NBA_API_BASE_URL}/injuries"
+        try:
+            with httpx.Client(timeout=timeout) as client:
+                resp = client.get(url)
+                resp.raise_for_status()
+                data = resp.json()
+
+            # Build lookup from team displayName -> team_id
+            name_to_id = {t["name"].lower(): tid for tid, t in self._teams["basketball"].items()}
+            updated_teams = 0
+            total_injuries = 0
+
+            for team_entry in data.get("injuries", []):
+                t_name = (team_entry.get("displayName") or "").lower()
+                tid = name_to_id.get(t_name)
+                if not tid:
+                    continue
+
+                team = self._teams["basketball"][tid]
+                raw_injs = team_entry.get("injuries") or []
+                if not raw_injs:
+                    continue
+
+                # Keep base roster, remove previously injected ESPN injury rows to avoid duplicates
+                base_roster = [p for p in team["roster"] if not p.get("from_espn_injury")]
+                existing_names = {p["name"].lower(): p for p in base_roster}
+
+                added = 0
+                for inj in raw_injs[:4]:
+                    ath = inj.get("athlete") or {}
+                    p_name = ath.get("displayName")
+                    if not p_name:
+                        continue
+                    raw_st = (inj.get("status") or "Questionable").strip()
+                    norm_st = "Out" if "out" in raw_st.lower() else ("Doubtful" if "doubt" in raw_st.lower() else "Questionable")
+                    pos = (ath.get("position") or {}).get("abbreviation", "F")
+                    comment = (inj.get("shortComment") or "")[:70]
+
+                    if p_name.lower() in existing_names:
+                        existing_names[p_name.lower()]["status"] = norm_st
+                        existing_names[p_name.lower()]["injury_note"] = comment
+                    elif added < 3:
+                        base_roster.append(
+                            {
+                                "id": f"espn_{tid.lower()}_{added}",
+                                "name": p_name,
+                                "pos": pos,
+                                "usage": 0.18,
+                                "impact": 2.4,
+                                "vorp": 1.8,
+                                "status": norm_st,
+                                "synergy": [],
+                                "from_espn_injury": True,
+                                "injury_note": comment,
+                            }
+                        )
+                        added += 1
+                    total_injuries += 1
+
+                team["roster"] = base_roster
+                updated_teams += 1
+
+            return {"ok": True, "updated_teams": updated_teams, "total_injuries": total_injuries}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)[:100], "updated_teams": 0}
+
     def refresh_market_and_injuries(self, simulate_shift: bool = True) -> List[Dict[str, Any]]:
         """
         Called by the 30-minute scheduler (or manual refresh).
@@ -1009,6 +1082,7 @@ class SportsDataFetcher:
 
         for sport in ("basketball", "baseball", "soccer"):
             self.fetch_public_api_snapshot(sport, timeout=2.5)
+        self.fetch_real_injuries("basketball", timeout=3.5)
 
         if simulate_shift:
             # Deterministically cycle realistic pre-game status updates across sports

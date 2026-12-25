@@ -263,6 +263,65 @@ class SportsMathEngine:
         score = max(-1.0, min(1.0, raw_graph))
         non_zero_edges = sum(1 for row in adj for val in row if val != 0.0)
 
+        # Build structured nodes & edges for Cyberpunk Directed Weighted Graph Visualizer
+        graph_nodes = [
+            {
+                "id": p["id"],
+                "name": p["name"],
+                "pos": p["pos"],
+                "team": "home" if team_map[p["id"]] == "home" else "away",
+                "status": p["status"],
+                "vorp": p["vorp"],
+            }
+            for p in all_players[:10]
+        ]
+        node_ids = {nd["id"] for nd in graph_nodes}
+        graph_edges: List[Dict[str, Any]] = []
+        for e in edges:
+            u_id, v_id = e["from"], e["to"]
+            if u_id in node_ids and v_id in node_ids and team_map[u_id] != team_map[v_id]:
+                graph_edges.append(
+                    {
+                        "from_id": u_id,
+                        "to_id": v_id,
+                        "type": "h2h",
+                        "direction": "home" if team_map[u_id] == "home" else "away",
+                        "weight": round(e["weight"] * avail_map[u_id] * max(0.3, avail_map[v_id]), 3),
+                        "note": e["note"],
+                    }
+                )
+        # If no explicit H2H edge between these two teams, derive top positional matchup edges so graph is always informative
+        if not graph_edges and home_players and away_players:
+            h_top = sorted(home_players[:5], key=lambda x: x["vorp"], reverse=True)[:2]
+            a_top = sorted(away_players[:5], key=lambda x: x["vorp"], reverse=True)[:2]
+            for hp, ap in zip(h_top, a_top):
+                if hp["id"] in node_ids and ap["id"] in node_ids:
+                    if hp["vorp"] >= ap["vorp"]:
+                        w = round(min(0.45, 0.15 + (hp["vorp"] - ap["vorp"]) * 0.08), 3)
+                        graph_edges.append({"from_id": hp["id"], "to_id": ap["id"], "type": "h2h", "direction": "home", "weight": w, "note": f"核心對位壓制 (VORP {hp['vorp']} vs {ap['vorp']})"})
+                    else:
+                        w = round(min(0.45, 0.15 + (ap["vorp"] - hp["vorp"]) * 0.08), 3)
+                        graph_edges.append({"from_id": ap["id"], "to_id": hp["id"], "type": "h2h", "direction": "away", "weight": w, "note": f"核心對位壓制 (VORP {ap['vorp']} vs {hp['vorp']})"})
+
+        # Add intra-team synergy edges
+        seen_syn = set()
+        for p in all_players[:10]:
+            for partner_id in p.get("synergy", []):
+                if partner_id in node_ids:
+                    pair = tuple(sorted((p["id"], partner_id)))
+                    if pair not in seen_syn:
+                        seen_syn.add(pair)
+                        graph_edges.append(
+                            {
+                                "from_id": p["id"],
+                                "to_id": partner_id,
+                                "type": "synergy",
+                                "direction": team_map[p["id"]],
+                                "weight": round(0.14 * avail_map[p["id"]] * avail_map[partner_id], 3),
+                                "note": "同隊雙核協同連線",
+                            }
+                        )
+
         return {
             "score": round(score, 4),
             "home_synergy": round(home_synergy, 3),
@@ -271,6 +330,8 @@ class SportsMathEngine:
             "matrix_size": f"{n}x{n}",
             "non_zero_edges": non_zero_edges,
             "key_matchups": active_h2h_edges[:5],
+            "graph_nodes": graph_nodes,
+            "graph_edges": graph_edges,
         }
 
     # ------------------------------------------------------------------

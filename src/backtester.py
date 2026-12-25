@@ -74,6 +74,13 @@ class SportsBacktester:
         brier_sum = 0.0
         logloss_sum = 0.0
 
+        # Ablation Study accumulators (strictly evaluated on the exact same post-warmup games)
+        abl_elo_hits = 0
+        abl_elo_brier = 0.0
+        abl_3f_hits = 0
+        abl_3f_brier = 0.0
+        abl_s_brier = 0.0
+
         # S-Tier High-Confidence tracking (target >= 80% accuracy)
         s_tier_total = 0
         s_tier_hits = 0
@@ -191,12 +198,25 @@ class SportsBacktester:
 
                 if tier == "S":
                     s_tier_total += 1
+                    abl_s_brier += (p_home - actual) ** 2
                     if is_correct:
                         s_tier_hits += 1
                 elif tier == "A":
                     a_tier_total += 1
                     if is_correct:
                         a_tier_hits += 1
+
+                # Baseline 1: Elo-only
+                p_b1 = max(0.03, min(0.97, p_elo))
+                if (1 if p_b1 >= 0.5 else 0) == actual:
+                    abl_elo_hits += 1
+                abl_elo_brier += (p_b1 - actual) ** 2
+
+                # Baseline 2: Elo + Home/Away Split + B2B Fatigue (3 factors)
+                p_b2 = max(0.03, min(0.97, _sigmoid((0.60 * f_elo + 0.22 * f_split + 0.18 * f_fatigue) * 2.4)))
+                if (1 if p_b2 >= 0.5 else 0) == actual:
+                    abl_3f_hits += 1
+                abl_3f_brier += (p_b2 - actual) ** 2
 
                 brier_sum += (p_home - actual) ** 2
                 logloss_sum += -(actual * math.log(p_home) + (1 - actual) * math.log(1 - p_home))
@@ -295,6 +315,42 @@ class SportsBacktester:
         # Show most recent 15 evaluated games first
         sample_logs.reverse()
 
+        # Build Academic Ablation Study comparison table
+        b1_acc = round(abl_elo_hits / n * 100.0, 1)
+        b2_acc = round(abl_3f_hits / n * 100.0, 1)
+        full_acc = round(accuracy, 1)
+        s_acc = round(s_tier_acc, 1)
+        ablation_study = [
+            {
+                "stage": "Baseline 1：純 Elo 評分（單因子基準）",
+                "samples": scored_count,
+                "accuracy": b1_acc,
+                "brier_score": round(abl_elo_brier / n, 4),
+                "delta_vs_base": "0.0%",
+            },
+            {
+                "stage": "Baseline 2：Elo + 主客場分拆 + B2B 疲勞（3 因子）",
+                "samples": scored_count,
+                "accuracy": b2_acc,
+                "brier_score": round(abl_3f_brier / n, 4),
+                "delta_vs_base": f"{b2_acc - b1_acc:+.1f}%",
+            },
+            {
+                "stage": "Full Model：完整 7 因子離散數學融合（全場次）",
+                "samples": scored_count,
+                "accuracy": full_acc,
+                "brier_score": round(brier, 4),
+                "delta_vs_base": f"{full_acc - b1_acc:+.1f}%",
+            },
+            {
+                "stage": "Pro Gate：完整 7 因子 + 🔥 S 級高信心閘門（精選盤）",
+                "samples": s_tier_total,
+                "accuracy": s_acc,
+                "brier_score": round(abl_s_brier / max(1, s_tier_total), 4) if s_tier_total > 0 else 0.0,
+                "delta_vs_base": f"{s_acc - b1_acc:+.1f}%" if s_tier_total > 0 else "-",
+            },
+        ]
+
         return {
             "sport": sport,
             "days": days,
@@ -302,8 +358,8 @@ class SportsBacktester:
             "total_matches": scored_count,
             "warmup_matches": warmup,
             "metrics": {
-                "accuracy": round(accuracy, 1),
-                "s_tier_accuracy": round(s_tier_acc, 1),
+                "accuracy": full_acc,
+                "s_tier_accuracy": s_acc,
                 "s_tier_hits": s_tier_hits,
                 "s_tier_total": s_tier_total,
                 "a_tier_accuracy": round(a_tier_acc, 1),
@@ -315,6 +371,7 @@ class SportsBacktester:
                 "total_value_bets": total_bets,
                 "net_units": round(total_profit, 2),
             },
+            "ablation_study": ablation_study,
             "confusion_matrix": {
                 "tp": tp,
                 "fp": fp,
