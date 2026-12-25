@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Win-Rate Analytics Platform | 多運動勝率數據量化系統</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Significant Win-Rate Shift Alert Banner (shown when |Δ%| >= 3%) -->
+    <div id="alert-banner" class="alert-banner hidden">
+      <div class="alert-badge">⚡ 30 分鐘重大勝率異動</div>
+      <div id="alert-banner-text" class="alert-text"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">SW</div>
+        <div>
+          <h1>Sports Win-Rate Analytics Platform</h1>
+          <p class="subtitle">離散數學圖論 · 馬可夫鏈 · 傷兵集合論 · 知識寶庫自我進化</p>
+        </div>
+      </div>
+
+      <div class="scheduler-pill">
+        <div class="scheduler-meta">
+          <span class="dot-live"></span>
+          <span>每 30 分鐘自動更新</span>
+          <strong id="countdown-timer">30:00</strong>
+        </div>
+        <button id="btn-force-sync" class="btn btn-sm btn-outline" title="立即觸發一次 30 分鐘數據同步與異動偵測">
+          ↻ 立即同步
+        </button>
+      </div>
+    </header>
+
+    <!-- 30-Min AI Briefing Ticker -->
+    <section class="ticker-bar">
+      <span class="ticker-tag">30 分鐘異動簡報</span>
+      <span id="scheduler-briefing" class="ticker-content">排程監控中，等待下一次 30 分鐘同步...</span>
+    </section>
+
+    <!-- Sport Switcher + Navigation Tabs -->
+    <div class="control-strip">
+      <div class="sport-switcher" role="tablist" aria-label="運動項目切換">
+        <button class="sport-btn active" data-sport="basketball">🏀 籃球 Basketball</button>
+        <button class="sport-btn" data-sport="baseball">⚾ 棒球 Baseball</button>
+        <button class="sport-btn" data-sport="soccer">⚽ 足球 Soccer</button>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="predict">即時勝率儀表板</button>
+        <button class="tab-btn" data-tab="backtest">歷史回測驗證</button>
+        <button class="tab-btn" data-tab="vault">知識寶庫與復盤</button>
+      </nav>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: LIVE PREDICTION & DISCRETE MATH DASHBOARD          -->
+    <!-- ========================================================= -->
+    <main id="tab-predict" class="tab-panel active">
+      <!-- Matchup Selector -->
+      <section class="card selector-card">
+        <div class="selector-grid">
+          <div class="field">
+            <label for="home-select">主隊 (Home Team)</label>
+            <select id="home-select"></select>
+          </div>
+          <div class="vs-col">
+            <button id="btn-swap" class="btn btn-icon" title="主客隊互換">⇄</button>
+          </div>
+          <div class="field">
+            <label for="away-select">客隊 (Away Team)</label>
+            <select id="away-select"></select>
+          </div>
+          <div class="action-col">
+            <button id="btn-predict" class="btn btn-primary">重新計算勝率</button>
+            <button id="btn-ai" class="btn btn-accent">✨ 一鍵 AI 數據分析</button>
+          </div>
+        </div>
+        <div id="sport-meta-line" class="meta-line"></div>
+      </section>
+
+      <!-- Hero Win-Rate Dashboard -->
+      <section class="card hero-card">
+        <div class="hero-top">
+          <div>
+            <span class="eyebrow">最終融合預測勝率 (Elo / Poisson + Discrete Math)</span>
+            <h2 id="hero-headline" class="hero-headline">載入中...</h2>
+          </div>
+          <div class="hero-badges">
+            <div class="metric-pill">
+              <span>信心指數</span>
+              <strong id="confidence-val">--</strong>
+            </div>
+            <div class="metric-pill" id="vault-adaptive-pill">
+              <span>知識寶庫進化</span>
+              <strong id="vault-adaptive-val">啟用</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Probability Bar -->
+        <div class="prob-bar-wrap">
+          <div class="prob-bar">
+            <div id="bar-home" class="bar-seg bar-home" style="width: 50%"></div>
+            <div id="bar-draw" class="bar-seg bar-draw hidden" style="width: 0%"></div>
+            <div id="bar-away" class="bar-seg bar-away" style="width: 50%"></div>
+          </div>
+          <div class="prob-labels">
+            <span id="lbl-home">主隊 --%</span>
+            <span id="lbl-draw" class="hidden">和局 --%</span>
+            <span id="lbl-away">客隊 --%</span>
+          </div>
+        </div>
+
+        <!-- Quick Post-Mortem Feedback Action -->
+        <div class="outcome-feedback-bar">
+          <span>模擬結算賽果寫入知識寶庫（測試自動復盤與動態進化）：</span>
+          <button id="btn-log-home-win" class="btn btn-xs btn-outline">記錄：主隊勝</button>
+          <button id="btn-log-away-win" class="btn btn-xs btn-outline">記錄：客隊勝</button>
+          <span id="outcome-feedback-msg" class="feedback-msg"></span>
+        </div>
+      </section>
+
+      <!-- AI Pre-Game Briefing Panel -->
+      <section id="ai-panel" class="card ai-card hidden">
+        <div class="card-header">
+          <h3>🤖 AI 賽前量化分析簡報</h3>
+          <span id="ai-provider-badge" class="badge"></span>
+        </div>
+        <div id="ai-notice" class="notice-box hidden"></div>
+        <div id="ai-content" class="ai-content"></div>
+      </section>
+
+      <!-- Factor Breakdown & Matchup Graph Grid -->
+      <div class="two-col">
+        <section class="card">
+          <div class="card-header">
+            <h3>五維量化因子拆解 (主隊淨優勢貢獻 %)</h3>
+            <span class="muted-sm">正值有利主隊 · 負值有利客隊</span>
+          </div>
+          <div id="factor-bars" class="factor-bars"></div>
+          <div id="weights-strip" class="weights-strip"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3>有向加權圖：球員互剋與協同矩陣</h3>
+            <span id="graph-meta" class="badge badge-subtle"></span>
+          </div>
+          <div id="graph-summary" class="mini-stats-row"></div>
+          <div id="h2h-list" class="h2h-list"></div>
+        </section>
+      </div>
+
+      <!-- Injury Set, Venue & Markov Chain Grid -->
+      <div class="two-col">
+        <section class="card">
+          <div class="card-header">
+            <h3>傷兵集合折損 (Set Impact &amp; VORP)</h3>
+            <span class="muted-sm">含多核缺陣組合懲罰 C(k,2)</span>
+          </div>
+          <div class="split-teams">
+            <div>
+              <h4 id="inj-home-title">主隊陣容</h4>
+              <div id="inj-home-list" class="roster-list"></div>
+            </div>
+            <div>
+              <h4 id="inj-away-title">客隊陣容</h4>
+              <div id="inj-away-list" class="roster-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3>馬可夫鏈狀態轉移 &amp; 場館環境</h3>
+            <span id="venue-name-badge" class="badge badge-subtle"></span>
+          </div>
+          <div id="venue-notes" class="venue-notes"></div>
+          <div class="markov-grid">
+            <div id="markov-home-box" class="markov-box"></div>
+            <div id="markov-away-box" class="markov-box"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: HISTORICAL BACKTEST                                -->
+    <!-- ========================================================= -->
+    <main id="tab-backtest" class="tab-panel">
+      <section class="card">
+        <div class="card-header">
+          <h3>歷史數據回測驗證 (Backtesting Engine)</h3>
+          <div class="inline-controls">
+            <label for="backtest-days">回測區間：</label>
+            <select id="backtest-days">
+              <option value="30">近 30 天</option>
+              <option value="60">近 60 天</option>
+              <option value="90" selected>近一季 (90 天)</option>
+            </select>
+            <button id="btn-run-backtest" class="btn btn-primary btn-sm">執行回測</button>
+          </div>
+        </div>
+
+        <div id="backtest-kpis" class="kpi-grid"></div>
+      </section>
+
+      <div class="two-col">
+        <section class="card">
+          <div class="card-header">
+            <h3>校準曲線 (Calibration Curve)</h3>
+            <span class="muted-sm">虛線為完美校準對角線</span>
+          </div>
+          <div id="calibration-chart" class="svg-chart-wrap"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3>混淆矩陣 (Confusion Matrix)</h3>
+            <span class="muted-sm">主隊勝預測 vs 實際賽果</span>
+          </div>
+          <div id="confusion-matrix" class="cm-grid"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <h3>近期回測抽樣明細</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>對戰組合</th>
+                <th>模型主勝率</th>
+                <th>市場隱含勝率</th>
+                <th>實際勝方</th>
+                <th>命中</th>
+              </tr>
+            </thead>
+            <tbody id="backtest-samples-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: KNOWLEDGE VAULT & POST-MORTEM                      -->
+    <!-- ========================================================= -->
+    <main id="tab-vault" class="tab-panel">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3>🧠 運動預測知識寶庫 (SQLite + zlib 壓縮儲存)</h3>
+            <p class="muted-sm">自動紀錄黃金命中盤、失準復盤原因，並回饋動態微調 math_engine.py 權重</p>
+          </div>
+          <div class="inline-controls">
+            <button id="btn-distill-vault" class="btn btn-accent btn-sm">✨ 一鍵執行 AI 復盤瘦身</button>
+            <a href="/api/vault/export" class="btn btn-outline btn-sm" download>⬇ 匯出 JSON</a>
+          </div>
+        </div>
+
+        <div id="vault-kpis" class="kpi-grid"></div>
+        <div id="vault-distill-report" class="notice-box hidden"></div>
+      </section>
+
+      <div class="two-col">
+        <section class="card">
+          <div class="card-header">
+            <h3>常見預測失準原因分類</h3>
+          </div>
+          <div id="vault-causes" class="cause-bars"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3>動態進化心法 (Self-Adaptive Weight Rules)</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>運動</th>
+                  <th>調整因子</th>
+                  <th>權重微調</th>
+                  <th>進化依據</th>
+                </tr>
+              </thead>
+              <tbody id="vault-rules-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="two-col">
+        <section class="card">
+          <div class="card-header">
+            <h3>🏆 黃金命中盤 (Verified Hits)</h3>
+          </div>
+          <div id="vault-hits-list" class="vault-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3>🔍 預測失準復盤 (Error Post-Mortem)</h3>
+          </div>
+          <div id="vault-errors-list" class="vault-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Sports Win-Rate Analytics Platform · 本系統僅供離散數學與運動數據科學學術展示，不構成任何博弈或投資建議。</span>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

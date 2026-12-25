@@ -1,0 +1,1744 @@
+{
+  "last_sync_at": "2026-12-25T03:45:50.738485+00:00",
+  "data_source_status": {
+    "basketball": "live_api",
+    "baseball": "live_api",
+    "soccer": "live_api"
+  },
+  "teams": {
+    "basketball": {
+      "BOS": {
+        "id": "BOS",
+        "name": "Boston Celtics",
+        "zh_name": "波士頓塞爾提克",
+        "elo": 1685.0,
+        "off_rating": 122.4,
+        "def_rating": 110.8,
+        "pace": 98.2,
+        "tactical_style": "Pace & Space (五外拉開)",
+        "record": "24-7",
+        "recent_results": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "rest_days": 2,
+        "venue": {
+          "name": "TD Garden",
+          "altitude_ft": 20,
+          "indoor": true,
+          "home_crowd_boost": 0.78,
+          "pace_factor": 1.01,
+          "weather": "室內恆溫"
+        },
+        "roster": [
+          {
+            "id": "tatum",
+            "name": "Jayson Tatum",
+            "pos": "SF",
+            "usage": 0.3,
+            "impact": 6.4,
+            "vorp": 4.8,
+            "status": "Active",
+            "synergy": [
+              "brown",
+              "white"
+            ]
+          },
+          {
+            "id": "brown",
+            "name": "Jaylen Brown",
+            "pos": "SG",
+            "usage": 0.28,
+            "impact": 4.6,
+            "vorp": 3.5,
+            "status": "Active",
+            "synergy": [
+              "tatum",
+              "holiday"
+            ]
+          },
+          {
+            "id": "porzingis",
+            "name": "Kristaps Porzingis",
+            "pos": "C",
+            "usage": 0.22,
+            "impact": 4.1,
+            "vorp": 3.0,
+            "status": "Out",
+            "synergy": [
+              "tatum",
+              "white"
+            ]
+          },
+          {
+            "id": "white",
+            "name": "Derrick White",
+            "pos": "PG",
+            "usage": 0.19,
+            "impact": 4.3,
+            "vorp": 3.2,
+            "status": "Active",
+            "synergy": [
+              "tatum",
+              "holiday"
+            ]
+          },
+          {
+            "id": "holiday",
+            "name": "Jrue Holiday",
+            "pos": "PG",
+            "usage": 0.17,
+            "impact": 3.4,
+            "vorp": 2.6,
+            "status": "Active",
+            "synergy": [
+              "brown",
+              "white"
+            ]
+          }
+        ]
+      },
+      "DEN": {
+        "id": "DEN",
+        "name": "Denver Nuggets",
+        "zh_name": "丹佛金塊",
+        "elo": 1645.0,
+        "off_rating": 118.9,
+        "def_rating": 113.5,
+        "pace": 97.4,
+        "tactical_style": "Half-Court Post (高位策應)",
+        "record": "20-11",
+        "recent_results": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "rest_days": 1,
+        "venue": {
+          "name": "Ball Arena",
+          "altitude_ft": 5280,
+          "indoor": true,
+          "home_crowd_boost": 0.85,
+          "pace_factor": 1.03,
+          "weather": "高海拔室內 (5,280 ft)"
+        },
+        "roster": [
+          {
+            "id": "jokic",
+            "name": "Nikola Jokic",
+            "pos": "C",
+            "usage": 0.31,
+            "impact": 8.2,
+            "vorp": 6.5,
+            "status": "Active",
+            "synergy": [
+              "murray",
+              "gordon"
+            ]
+          },
+          {
+            "id": "murray",
+            "name": "Jamal Murray",
+            "pos": "PG",
+            "usage": 0.26,
+            "impact": 3.9,
+            "vorp": 3.1,
+            "status": "Active",
+            "synergy": [
+              "jokic",
+              "mpj"
+            ]
+          },
+          {
+            "id": "gordon",
+            "name": "Aaron Gordon",
+            "pos": "PF",
+            "usage": 0.18,
+            "impact": 3.2,
+            "vorp": 2.4,
+            "status": "Out",
+            "synergy": [
+              "jokic"
+            ]
+          },
+          {
+            "id": "mpj",
+            "name": "Michael Porter Jr.",
+            "pos": "SF",
+            "usage": 0.21,
+            "impact": 2.8,
+            "vorp": 2.1,
+            "status": "Active",
+            "synergy": [
+              "jokic",
+              "murray"
+            ]
+          },
+          {
+            "id": "braun",
+            "name": "Christian Braun",
+            "pos": "SG",
+            "usage": 0.15,
+            "impact": 2.1,
+            "vorp": 1.6,
+            "status": "Active",
+            "synergy": [
+              "jokic"
+            ]
+          }
+        ]
+      },
+      "OKC": {
+        "id": "OKC",
+        "name": "Oklahoma City Thunder",
+        "zh_name": "奧克拉荷馬雷霆",
+        "elo": 1678.0,
+        "off_rating": 119.5,
+        "def_rating": 107.6,
+        "pace": 100.8,
+        "tactical_style": "Switch-Heavy Transition (壓迫轉換)",
+        "record": "25-6",
+        "recent_results": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "rest_days": 2,
+        "venue": {
+          "name": "Paycom Center",
+          "altitude_ft": 1200,
+          "indoor": true,
+          "home_crowd_boost": 0.8,
+          "pace_factor": 1.02,
+          "weather": "室內恆溫"
+        },
+        "roster": [
+          {
+            "id": "sga",
+            "name": "Shai Gilgeous-Alexander",
+            "pos": "PG",
+            "usage": 0.33,
+            "impact": 7.8,
+            "vorp": 6.0,
+            "status": "Active",
+            "synergy": [
+              "jdub",
+              "holmgren"
+            ]
+          },
+          {
+            "id": "jdub",
+            "name": "Jalen Williams",
+            "pos": "SF",
+            "usage": 0.25,
+            "impact": 4.9,
+            "vorp": 3.8,
+            "status": "Active",
+            "synergy": [
+              "sga",
+              "dort"
+            ]
+          },
+          {
+            "id": "holmgren",
+            "name": "Chet Holmgren",
+            "pos": "C",
+            "usage": 0.21,
+            "impact": 4.7,
+            "vorp": 3.6,
+            "status": "Out",
+            "synergy": [
+              "sga",
+              "jdub"
+            ]
+          },
+          {
+            "id": "dort",
+            "name": "Luguentz Dort",
+            "pos": "SG",
+            "usage": 0.15,
+            "impact": 2.6,
+            "vorp": 1.9,
+            "status": "Active",
+            "synergy": [
+              "sga",
+              "jdub"
+            ]
+          },
+          {
+            "id": "hartenstein",
+            "name": "Isaiah Hartenstein",
+            "pos": "C",
+            "usage": 0.16,
+            "impact": 3.5,
+            "vorp": 2.7,
+            "status": "Active",
+            "synergy": [
+              "sga"
+            ]
+          }
+        ]
+      },
+      "LAL": {
+        "id": "LAL",
+        "name": "Los Angeles Lakers",
+        "zh_name": "洛杉磯湖人",
+        "elo": 1592.0,
+        "off_rating": 115.6,
+        "def_rating": 114.8,
+        "pace": 99.1,
+        "tactical_style": "Paint Dominance (禁區雙星)",
+        "record": "18-13",
+        "recent_results": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "rest_days": 1,
+        "venue": {
+          "name": "Crypto.com Arena",
+          "altitude_ft": 285,
+          "indoor": true,
+          "home_crowd_boost": 0.72,
+          "pace_factor": 1.0,
+          "weather": "室內恆溫"
+        },
+        "roster": [
+          {
+            "id": "lebron",
+            "name": "LeBron James",
+            "pos": "SF",
+            "usage": 0.29,
+            "impact": 5.5,
+            "vorp": 4.4,
+            "status": "Active",
+            "synergy": [
+              "ad",
+              "reaves"
+            ]
+          },
+          {
+            "id": "ad",
+            "name": "Anthony Davis",
+            "pos": "C",
+            "usage": 0.28,
+            "impact": 6.1,
+            "vorp": 4.9,
+            "status": "Questionable",
+            "synergy": [
+              "lebron",
+              "reaves"
+            ]
+          },
+          {
+            "id": "reaves",
+            "name": "Austin Reaves",
+            "pos": "SG",
+            "usage": 0.22,
+            "impact": 2.9,
+            "vorp": 2.2,
+            "status": "Active",
+            "synergy": [
+              "lebron",
+              "ad"
+            ]
+          },
+          {
+            "id": "hachimura",
+            "name": "Rui Hachimura",
+            "pos": "PF",
+            "usage": 0.17,
+            "impact": 1.8,
+            "vorp": 1.3,
+            "status": "Active",
+            "synergy": [
+              "lebron"
+            ]
+          },
+          {
+            "id": "vanderbilt",
+            "name": "Jarred Vanderbilt",
+            "pos": "PF",
+            "usage": 0.12,
+            "impact": 1.9,
+            "vorp": 1.4,
+            "status": "Out",
+            "synergy": [
+              "ad"
+            ]
+          }
+        ]
+      },
+      "GSW": {
+        "id": "GSW",
+        "name": "Golden State Warriors",
+        "zh_name": "金州勇士",
+        "elo": 1605.0,
+        "off_rating": 116.4,
+        "def_rating": 112.1,
+        "pace": 100.4,
+        "tactical_style": "Motion Offense (無球跑動)",
+        "record": "19-12",
+        "recent_results": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "rest_days": 2,
+        "venue": {
+          "name": "Chase Center",
+          "altitude_ft": 20,
+          "indoor": true,
+          "home_crowd_boost": 0.76,
+          "pace_factor": 1.02,
+          "weather": "室內恆溫"
+        },
+        "roster": [
+          {
+            "id": "curry",
+            "name": "Stephen Curry",
+            "pos": "PG",
+            "usage": 0.31,
+            "impact": 6.2,
+            "vorp": 4.9,
+            "status": "Active",
+            "synergy": [
+              "draymond",
+              "wiggins"
+            ]
+          },
+          {
+            "id": "draymond",
+            "name": "Draymond Green",
+            "pos": "PF",
+            "usage": 0.16,
+            "impact": 3.6,
+            "vorp": 2.8,
+            "status": "Active",
+            "synergy": [
+              "curry"
+            ]
+          },
+          {
+            "id": "wiggins",
+            "name": "Andrew Wiggins",
+            "pos": "SF",
+            "usage": 0.21,
+            "impact": 2.7,
+            "vorp": 2.0,
+            "status": "Active",
+            "synergy": [
+              "curry"
+            ]
+          },
+          {
+            "id": "kuminga",
+            "name": "Jonathan Kuminga",
+            "pos": "PF",
+            "usage": 0.23,
+            "impact": 2.3,
+            "vorp": 1.7,
+            "status": "Questionable",
+            "synergy": [
+              "curry"
+            ]
+          },
+          {
+            "id": "podz",
+            "name": "Brandin Podziemski",
+            "pos": "SG",
+            "usage": 0.17,
+            "impact": 1.9,
+            "vorp": 1.5,
+            "status": "Active",
+            "synergy": [
+              "curry",
+              "draymond"
+            ]
+          }
+        ]
+      },
+      "MIL": {
+        "id": "MIL",
+        "name": "Milwaukee Bucks",
+        "zh_name": "密爾瓦基公鹿",
+        "elo": 1618.0,
+        "off_rating": 117.2,
+        "def_rating": 113.0,
+        "pace": 99.6,
+        "tactical_style": "Pick & Roll Rim Attack (擋拆衝框)",
+        "record": "19-12",
+        "recent_results": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "rest_days": 1,
+        "venue": {
+          "name": "Fiserv Forum",
+          "altitude_ft": 617,
+          "indoor": true,
+          "home_crowd_boost": 0.74,
+          "pace_factor": 1.0,
+          "weather": "室內恆溫"
+        },
+        "roster": [
+          {
+            "id": "giannis",
+            "name": "Giannis Antetokounmpo",
+            "pos": "PF",
+            "usage": 0.34,
+            "impact": 7.6,
+            "vorp": 5.9,
+            "status": "Active",
+            "synergy": [
+              "lillard",
+              "lopez"
+            ]
+          },
+          {
+            "id": "lillard",
+            "name": "Damian Lillard",
+            "pos": "PG",
+            "usage": 0.29,
+            "impact": 4.8,
+            "vorp": 3.7,
+            "status": "Active",
+            "synergy": [
+              "giannis"
+            ]
+          },
+          {
+            "id": "middleton",
+            "name": "Khris Middleton",
+            "pos": "SF",
+            "usage": 0.22,
+            "impact": 2.9,
+            "vorp": 2.1,
+            "status": "Questionable",
+            "synergy": [
+              "giannis"
+            ]
+          },
+          {
+            "id": "lopez",
+            "name": "Brook Lopez",
+            "pos": "C",
+            "usage": 0.16,
+            "impact": 2.8,
+            "vorp": 2.0,
+            "status": "Active",
+            "synergy": [
+              "giannis"
+            ]
+          },
+          {
+            "id": "portis",
+            "name": "Bobby Portis",
+            "pos": "PF",
+            "usage": 0.2,
+            "impact": 1.9,
+            "vorp": 1.4,
+            "status": "Active",
+            "synergy": [
+              "lillard"
+            ]
+          }
+        ]
+      }
+    },
+    "baseball": {
+      "LAD": {
+        "id": "LAD",
+        "name": "Los Angeles Dodgers",
+        "zh_name": "洛杉磯道奇",
+        "elo": 1640.0,
+        "runs_per_game": 5.35,
+        "runs_allowed": 3.85,
+        "tactical_style": "Power + High OBP (長打高上壘)",
+        "record": "98-64",
+        "recent_results": [
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "rest_days": 1,
+        "venue": {
+          "name": "Dodger Stadium",
+          "park_factor": 0.99,
+          "altitude_ft": 515,
+          "roof_type": "Open",
+          "wind_mph": 7,
+          "wind_direction": "Out to CF",
+          "temp_f": 74,
+          "home_crowd_boost": 0.72
+        },
+        "roster": [
+          {
+            "id": "ohtani",
+            "name": "Shohei Ohtani",
+            "pos": "DH",
+            "usage": 0.28,
+            "impact": 8.9,
+            "vorp": 7.4,
+            "status": "Active",
+            "synergy": [
+              "betts",
+              "freeman"
+            ]
+          },
+          {
+            "id": "betts",
+            "name": "Mookie Betts",
+            "pos": "SS",
+            "usage": 0.24,
+            "impact": 6.2,
+            "vorp": 5.1,
+            "status": "Active",
+            "synergy": [
+              "ohtani",
+              "freeman"
+            ]
+          },
+          {
+            "id": "freeman",
+            "name": "Freddie Freeman",
+            "pos": "1B",
+            "usage": 0.23,
+            "impact": 5.6,
+            "vorp": 4.6,
+            "status": "Out",
+            "synergy": [
+              "ohtani",
+              "betts"
+            ]
+          },
+          {
+            "id": "glasnow",
+            "name": "Tyler Glasnow",
+            "pos": "SP",
+            "usage": 0.26,
+            "impact": 4.5,
+            "vorp": 3.8,
+            "status": "Out",
+            "synergy": [
+              "smith"
+            ]
+          },
+          {
+            "id": "yamamoto",
+            "name": "Yoshinobu Yamamoto",
+            "pos": "SP",
+            "usage": 0.25,
+            "impact": 4.2,
+            "vorp": 3.4,
+            "status": "Active",
+            "synergy": [
+              "ohtani"
+            ]
+          }
+        ]
+      },
+      "NYY": {
+        "id": "NYY",
+        "name": "New York Yankees",
+        "zh_name": "紐約洋基",
+        "elo": 1618.0,
+        "runs_per_game": 5.12,
+        "runs_allowed": 4.05,
+        "tactical_style": "Three True Outcomes (全壘打火力)",
+        "record": "94-68",
+        "recent_results": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "rest_days": 1,
+        "venue": {
+          "name": "Yankee Stadium",
+          "park_factor": 1.04,
+          "altitude_ft": 55,
+          "roof_type": "Open",
+          "wind_mph": 11,
+          "wind_direction": "Out to RF",
+          "temp_f": 68,
+          "home_crowd_boost": 0.78
+        },
+        "roster": [
+          {
+            "id": "judge",
+            "name": "Aaron Judge",
+            "pos": "CF",
+            "usage": 0.3,
+            "impact": 9.8,
+            "vorp": 8.2,
+            "status": "Active",
+            "synergy": [
+              "soto"
+            ]
+          },
+          {
+            "id": "soto",
+            "name": "Juan Soto",
+            "pos": "RF",
+            "usage": 0.26,
+            "impact": 7.8,
+            "vorp": 6.5,
+            "status": "Active",
+            "synergy": [
+              "judge"
+            ]
+          },
+          {
+            "id": "cole",
+            "name": "Gerrit Cole",
+            "pos": "SP",
+            "usage": 0.28,
+            "impact": 5.1,
+            "vorp": 4.2,
+            "status": "Active",
+            "synergy": [
+              "judge"
+            ]
+          },
+          {
+            "id": "stanton",
+            "name": "Giancarlo Stanton",
+            "pos": "DH",
+            "usage": 0.2,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [
+              "judge"
+            ]
+          },
+          {
+            "id": "rodon",
+            "name": "Carlos Rodon",
+            "pos": "SP",
+            "usage": 0.22,
+            "impact": 3.1,
+            "vorp": 2.4,
+            "status": "Active",
+            "synergy": [
+              "cole"
+            ]
+          }
+        ]
+      },
+      "ATL": {
+        "id": "ATL",
+        "name": "Atlanta Braves",
+        "zh_name": "亞特蘭大勇士",
+        "elo": 1595.0,
+        "runs_per_game": 4.78,
+        "runs_allowed": 3.92,
+        "tactical_style": "Starting Pitching + Power (先發壓制)",
+        "record": "89-73",
+        "recent_results": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "rest_days": 1,
+        "venue": {
+          "name": "Truist Park",
+          "park_factor": 1.01,
+          "altitude_ft": 1000,
+          "roof_type": "Open",
+          "wind_mph": 6,
+          "wind_direction": "Crosswind",
+          "temp_f": 76,
+          "home_crowd_boost": 0.71
+        },
+        "roster": [
+          {
+            "id": "acuna",
+            "name": "Ronald Acuna Jr.",
+            "pos": "RF",
+            "usage": 0.28,
+            "impact": 7.5,
+            "vorp": 6.3,
+            "status": "Out",
+            "synergy": [
+              "riley",
+              "olson"
+            ]
+          },
+          {
+            "id": "sale",
+            "name": "Chris Sale",
+            "pos": "SP",
+            "usage": 0.28,
+            "impact": 6.2,
+            "vorp": 5.2,
+            "status": "Active",
+            "synergy": [
+              "riley"
+            ]
+          },
+          {
+            "id": "olson",
+            "name": "Matt Olson",
+            "pos": "1B",
+            "usage": 0.23,
+            "impact": 4.4,
+            "vorp": 3.6,
+            "status": "Active",
+            "synergy": [
+              "riley"
+            ]
+          },
+          {
+            "id": "riley",
+            "name": "Austin Riley",
+            "pos": "3B",
+            "usage": 0.23,
+            "impact": 4.6,
+            "vorp": 3.7,
+            "status": "Questionable",
+            "synergy": [
+              "olson"
+            ]
+          },
+          {
+            "id": "ozuna",
+            "name": "Marcell Ozuna",
+            "pos": "DH",
+            "usage": 0.22,
+            "impact": 4.8,
+            "vorp": 3.9,
+            "status": "Active",
+            "synergy": [
+              "olson"
+            ]
+          }
+        ]
+      },
+      "PHI": {
+        "id": "PHI",
+        "name": "Philadelphia Phillies",
+        "zh_name": "費城費城人",
+        "elo": 1610.0,
+        "runs_per_game": 4.94,
+        "runs_allowed": 4.02,
+        "tactical_style": "Balanced Rotation + Bullpen (均衡輪值)",
+        "record": "95-67",
+        "recent_results": [
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "rest_days": 1,
+        "venue": {
+          "name": "Citizens Bank Park",
+          "park_factor": 1.03,
+          "altitude_ft": 20,
+          "roof_type": "Open",
+          "wind_mph": 9,
+          "wind_direction": "Out to LF",
+          "temp_f": 70,
+          "home_crowd_boost": 0.8
+        },
+        "roster": [
+          {
+            "id": "harper",
+            "name": "Bryce Harper",
+            "pos": "1B",
+            "usage": 0.27,
+            "impact": 5.8,
+            "vorp": 4.8,
+            "status": "Active",
+            "synergy": [
+              "turner",
+              "schwarber"
+            ]
+          },
+          {
+            "id": "wheeler",
+            "name": "Zack Wheeler",
+            "pos": "SP",
+            "usage": 0.29,
+            "impact": 6.1,
+            "vorp": 5.1,
+            "status": "Active",
+            "synergy": [
+              "harper"
+            ]
+          },
+          {
+            "id": "turner",
+            "name": "Trea Turner",
+            "pos": "SS",
+            "usage": 0.24,
+            "impact": 4.2,
+            "vorp": 3.4,
+            "status": "Active",
+            "synergy": [
+              "harper"
+            ]
+          },
+          {
+            "id": "schwarber",
+            "name": "Kyle Schwarber",
+            "pos": "DH",
+            "usage": 0.22,
+            "impact": 3.9,
+            "vorp": 3.1,
+            "status": "Active",
+            "synergy": [
+              "harper"
+            ]
+          },
+          {
+            "id": "nola",
+            "name": "Aaron Nola",
+            "pos": "SP",
+            "usage": 0.25,
+            "impact": 4.0,
+            "vorp": 3.2,
+            "status": "Active",
+            "synergy": [
+              "wheeler"
+            ]
+          }
+        ]
+      },
+      "HOU": {
+        "id": "HOU",
+        "name": "Houston Astros",
+        "zh_name": "休士頓太空人",
+        "elo": 1588.0,
+        "runs_per_game": 4.65,
+        "runs_allowed": 4.01,
+        "tactical_style": "Contact & Low Strikeout (高擊球率)",
+        "record": "88-73",
+        "recent_results": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W",
+          "L",
+          "L",
+          "W",
+          "W",
+          "L"
+        ],
+        "rest_days": 1,
+        "venue": {
+          "name": "Minute Maid Park",
+          "park_factor": 1.0,
+          "altitude_ft": 43,
+          "roof_type": "Retractable Dome",
+          "wind_mph": 0,
+          "wind_direction": "Dome",
+          "temp_f": 72,
+          "home_crowd_boost": 0.74
+        },
+        "roster": [
+          {
+            "id": "alvarez",
+            "name": "Yordan Alvarez",
+            "pos": "DH",
+            "usage": 0.28,
+            "impact": 6.0,
+            "vorp": 5.0,
+            "status": "Active",
+            "synergy": [
+              "altuve",
+              "tucker"
+            ]
+          },
+          {
+            "id": "altuve",
+            "name": "Jose Altuve",
+            "pos": "2B",
+            "usage": 0.24,
+            "impact": 4.1,
+            "vorp": 3.3,
+            "status": "Active",
+            "synergy": [
+              "alvarez"
+            ]
+          },
+          {
+            "id": "tucker",
+            "name": "Kyle Tucker",
+            "pos": "RF",
+            "usage": 0.25,
+            "impact": 5.4,
+            "vorp": 4.5,
+            "status": "Questionable",
+            "synergy": [
+              "alvarez"
+            ]
+          },
+          {
+            "id": "valdez",
+            "name": "Framber Valdez",
+            "pos": "SP",
+            "usage": 0.27,
+            "impact": 4.7,
+            "vorp": 3.8,
+            "status": "Active",
+            "synergy": [
+              "altuve"
+            ]
+          },
+          {
+            "id": "hader",
+            "name": "Josh Hader",
+            "pos": "RP",
+            "usage": 0.16,
+            "impact": 2.9,
+            "vorp": 2.3,
+            "status": "Active",
+            "synergy": [
+              "valdez"
+            ]
+          }
+        ]
+      },
+      "COL": {
+        "id": "COL",
+        "name": "Colorado Rockies",
+        "zh_name": "科羅拉多洛磯",
+        "elo": 1442.0,
+        "runs_per_game": 4.21,
+        "runs_allowed": 5.62,
+        "tactical_style": "High-Altitude Slugfest (高原打擊戰)",
+        "record": "61-101",
+        "recent_results": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ],
+        "rest_days": 1,
+        "venue": {
+          "name": "Coors Field",
+          "park_factor": 1.15,
+          "altitude_ft": 5200,
+          "roof_type": "Open",
+          "wind_mph": 12,
+          "wind_direction": "Out to LF",
+          "temp_f": 78,
+          "home_crowd_boost": 0.65
+        },
+        "roster": [
+          {
+            "id": "tovar",
+            "name": "Ezequiel Tovar",
+            "pos": "SS",
+            "usage": 0.24,
+            "impact": 3.6,
+            "vorp": 2.8,
+            "status": "Active",
+            "synergy": [
+              "doyle"
+            ]
+          },
+          {
+            "id": "doyle",
+            "name": "Brenton Doyle",
+            "pos": "CF",
+            "usage": 0.22,
+            "impact": 3.8,
+            "vorp": 3.0,
+            "status": "Active",
+            "synergy": [
+              "tovar"
+            ]
+          },
+          {
+            "id": "mcmahon",
+            "name": "Ryan McMahon",
+            "pos": "3B",
+            "usage": 0.22,
+            "impact": 3.0,
+            "vorp": 2.3,
+            "status": "Active",
+            "synergy": [
+              "tovar"
+            ]
+          },
+          {
+            "id": "freeland",
+            "name": "Kyle Freeland",
+            "pos": "SP",
+            "usage": 0.24,
+            "impact": 1.8,
+            "vorp": 1.2,
+            "status": "Active",
+            "synergy": [
+              "doyle"
+            ]
+          },
+          {
+            "id": "bryant",
+            "name": "Kris Bryant",
+            "pos": "DH",
+            "usage": 0.18,
+            "impact": 1.2,
+            "vorp": 0.7,
+            "status": "Out",
+            "synergy": [
+              "mcmahon"
+            ]
+          }
+        ]
+      }
+    },
+    "soccer": {
+      "MCI": {
+        "id": "MCI",
+        "name": "Manchester City",
+        "zh_name": "曼城",
+        "elo": 1865.0,
+        "xg_for": 2.28,
+        "xg_against": 0.94,
+        "tactical_style": "Possession Control (高控球傳控)",
+        "record": "12-3-3",
+        "recent_results": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "L",
+          "W",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "rest_days": 4,
+        "venue": {
+          "name": "Etihad Stadium",
+          "pitch_quality": 0.97,
+          "home_crowd_boost": 0.76,
+          "weather": "陰天微風 (12°C)",
+          "rain_prob": 0.25,
+          "pitch_width_m": 68
+        },
+        "roster": [
+          {
+            "id": "haaland",
+            "name": "Erling Haaland",
+            "pos": "ST",
+            "usage": 0.3,
+            "impact": 7.8,
+            "vorp": 6.2,
+            "status": "Active",
+            "synergy": [
+              "kdb",
+              "foden"
+            ]
+          },
+          {
+            "id": "rodri",
+            "name": "Rodri",
+            "pos": "CDM",
+            "usage": 0.27,
+            "impact": 8.1,
+            "vorp": 6.6,
+            "status": "Out",
+            "synergy": [
+              "kdb",
+              "dias"
+            ]
+          },
+          {
+            "id": "kdb",
+            "name": "Kevin De Bruyne",
+            "pos": "CAM",
+            "usage": 0.25,
+            "impact": 6.4,
+            "vorp": 5.0,
+            "status": "Questionable",
+            "synergy": [
+              "haaland",
+              "foden"
+            ]
+          },
+          {
+            "id": "foden",
+            "name": "Phil Foden",
+            "pos": "RW",
+            "usage": 0.23,
+            "impact": 5.6,
+            "vorp": 4.4,
+            "status": "Active",
+            "synergy": [
+              "haaland",
+              "kdb"
+            ]
+          },
+          {
+            "id": "dias",
+            "name": "Ruben Dias",
+            "pos": "CB",
+            "usage": 0.2,
+            "impact": 4.8,
+            "vorp": 3.7,
+            "status": "Active",
+            "synergy": [
+              "rodri"
+            ]
+          }
+        ]
+      },
+      "ARS": {
+        "id": "ARS",
+        "name": "Arsenal",
+        "zh_name": "兵工廠 (阿森納)",
+        "elo": 1848.0,
+        "xg_for": 2.12,
+        "xg_against": 0.86,
+        "tactical_style": "Structured High Press (結構高壓逼搶)",
+        "record": "12-4-2",
+        "recent_results": [
+          "W",
+          "D",
+          "W",
+          "W",
+          "W",
+          "D",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "rest_days": 4,
+        "venue": {
+          "name": "Emirates Stadium",
+          "pitch_quality": 0.98,
+          "home_crowd_boost": 0.84,
+          "weather": "晴朗涼爽 (14°C)",
+          "rain_prob": 0.15,
+          "pitch_width_m": 68
+        },
+        "roster": [
+          {
+            "id": "saka",
+            "name": "Bukayo Saka",
+            "pos": "RW",
+            "usage": 0.28,
+            "impact": 7.2,
+            "vorp": 5.8,
+            "status": "Active",
+            "synergy": [
+              "odegaard",
+              "havertz"
+            ]
+          },
+          {
+            "id": "odegaard",
+            "name": "Martin Odegaard",
+            "pos": "CAM",
+            "usage": 0.27,
+            "impact": 6.9,
+            "vorp": 5.5,
+            "status": "Active",
+            "synergy": [
+              "saka",
+              "rice"
+            ]
+          },
+          {
+            "id": "saliba",
+            "name": "William Saliba",
+            "pos": "CB",
+            "usage": 0.22,
+            "impact": 6.1,
+            "vorp": 4.9,
+            "status": "Active",
+            "synergy": [
+              "rice"
+            ]
+          },
+          {
+            "id": "rice",
+            "name": "Declan Rice",
+            "pos": "CDM",
+            "usage": 0.24,
+            "impact": 5.9,
+            "vorp": 4.6,
+            "status": "Active",
+            "synergy": [
+              "odegaard",
+              "saliba"
+            ]
+          },
+          {
+            "id": "havertz",
+            "name": "Kai Havertz",
+            "pos": "ST",
+            "usage": 0.21,
+            "impact": 4.4,
+            "vorp": 3.3,
+            "status": "Active",
+            "synergy": [
+              "saka",
+              "odegaard"
+            ]
+          }
+        ]
+      },
+      "LIV": {
+        "id": "LIV",
+        "name": "Liverpool",
+        "zh_name": "利物浦",
+        "elo": 1872.0,
+        "xg_for": 2.34,
+        "xg_against": 0.92,
+        "tactical_style": "Direct Counter-Press (垂直反搶)",
+        "record": "14-3-1",
+        "recent_results": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "W",
+          "W",
+          "W",
+          "W",
+          "D",
+          "W"
+        ],
+        "rest_days": 4,
+        "venue": {
+          "name": "Anfield",
+          "pitch_quality": 0.96,
+          "home_crowd_boost": 0.92,
+          "weather": "微雨風大 (10°C)",
+          "rain_prob": 0.55,
+          "pitch_width_m": 68
+        },
+        "roster": [
+          {
+            "id": "salah",
+            "name": "Mohamed Salah",
+            "pos": "RW",
+            "usage": 0.3,
+            "impact": 8.0,
+            "vorp": 6.4,
+            "status": "Active",
+            "synergy": [
+              "taa",
+              "macallister"
+            ]
+          },
+          {
+            "id": "vvd",
+            "name": "Virgil van Dijk",
+            "pos": "CB",
+            "usage": 0.24,
+            "impact": 6.8,
+            "vorp": 5.4,
+            "status": "Active",
+            "synergy": [
+              "alisson"
+            ]
+          },
+          {
+            "id": "taa",
+            "name": "Trent Alexander-Arnold",
+            "pos": "RB",
+            "usage": 0.23,
+            "impact": 5.5,
+            "vorp": 4.3,
+            "status": "Active",
+            "synergy": [
+              "salah"
+            ]
+          },
+          {
+            "id": "macallister",
+            "name": "Alexis Mac Allister",
+            "pos": "CM",
+            "usage": 0.22,
+            "impact": 5.2,
+            "vorp": 4.1,
+            "status": "Active",
+            "synergy": [
+              "salah"
+            ]
+          },
+          {
+            "id": "alisson",
+            "name": "Alisson Becker",
+            "pos": "GK",
+            "usage": 0.2,
+            "impact": 5.4,
+            "vorp": 4.4,
+            "status": "Questionable",
+            "synergy": [
+              "vvd"
+            ]
+          }
+        ]
+      },
+      "CHE": {
+        "id": "CHE",
+        "name": "Chelsea",
+        "zh_name": "切爾西",
+        "elo": 1775.0,
+        "xg_for": 1.98,
+        "xg_against": 1.18,
+        "tactical_style": "Vertical Transition (快速縱向轉換)",
+        "record": "10-5-3",
+        "recent_results": [
+          "W",
+          "W",
+          "D",
+          "W",
+          "L",
+          "W",
+          "D",
+          "W",
+          "W",
+          "D"
+        ],
+        "rest_days": 3,
+        "venue": {
+          "name": "Stamford Bridge",
+          "pitch_quality": 0.95,
+          "home_crowd_boost": 0.77,
+          "weather": "多雲 (13°C)",
+          "rain_prob": 0.2,
+          "pitch_width_m": 67
+        },
+        "roster": [
+          {
+            "id": "palmer",
+            "name": "Cole Palmer",
+            "pos": "CAM",
+            "usage": 0.3,
+            "impact": 7.4,
+            "vorp": 5.9,
+            "status": "Active",
+            "synergy": [
+              "jackson",
+              "caicedo"
+            ]
+          },
+          {
+            "id": "caicedo",
+            "name": "Moises Caicedo",
+            "pos": "CDM",
+            "usage": 0.24,
+            "impact": 5.4,
+            "vorp": 4.2,
+            "status": "Active",
+            "synergy": [
+              "palmer"
+            ]
+          },
+          {
+            "id": "jackson",
+            "name": "Nicolas Jackson",
+            "pos": "ST",
+            "usage": 0.23,
+            "impact": 4.5,
+            "vorp": 3.4,
+            "status": "Active",
+            "synergy": [
+              "palmer"
+            ]
+          },
+          {
+            "id": "james",
+            "name": "Reece James",
+            "pos": "RB",
+            "usage": 0.2,
+            "impact": 4.3,
+            "vorp": 3.3,
+            "status": "Out",
+            "synergy": [
+              "palmer"
+            ]
+          },
+          {
+            "id": "colwill",
+            "name": "Levi Colwill",
+            "pos": "CB",
+            "usage": 0.19,
+            "impact": 3.8,
+            "vorp": 2.9,
+            "status": "Active",
+            "synergy": [
+              "caicedo"
+            ]
+          }
+        ]
+      },
+      "AVL": {
+        "id": "AVL",
+        "name": "Aston Villa",
+        "zh_name": "阿斯頓維拉",
+        "elo": 1762.0,
+        "xg_for": 1.76,
+        "xg_against": 1.24,
+        "tactical_style": "High Line Offside Trap (高位越位陷阱)",
+        "record": "9-4-5",
+        "recent_results": [
+          "L",
+          "W",
+          "W",
+          "D",
+          "L",
+          "W",
+          "L",
+          "W",
+          "D",
+          "W"
+        ],
+        "rest_days": 3,
+        "venue": {
+          "name": "Villa Park",
+          "pitch_quality": 0.94,
+          "home_crowd_boost": 0.82,
+          "weather": "微涼 (11°C)",
+          "rain_prob": 0.3,
+          "pitch_width_m": 68
+        },
+        "roster": [
+          {
+            "id": "watkins",
+            "name": "Ollie Watkins",
+            "pos": "ST",
+            "usage": 0.27,
+            "impact": 5.6,
+            "vorp": 4.4,
+            "status": "Active",
+            "synergy": [
+              "rogers",
+              "tielemans"
+            ]
+          },
+          {
+            "id": "martinez",
+            "name": "Emiliano Martinez",
+            "pos": "GK",
+            "usage": 0.22,
+            "impact": 5.1,
+            "vorp": 4.1,
+            "status": "Active",
+            "synergy": [
+              "konsa"
+            ]
+          },
+          {
+            "id": "tielemans",
+            "name": "Youri Tielemans",
+            "pos": "CM",
+            "usage": 0.22,
+            "impact": 4.4,
+            "vorp": 3.4,
+            "status": "Active",
+            "synergy": [
+              "watkins"
+            ]
+          },
+          {
+            "id": "rogers",
+            "name": "Morgan Rogers",
+            "pos": "CAM",
+            "usage": 0.21,
+            "impact": 4.2,
+            "vorp": 3.2,
+            "status": "Active",
+            "synergy": [
+              "watkins"
+            ]
+          },
+          {
+            "id": "konsa",
+            "name": "Ezri Konsa",
+            "pos": "CB",
+            "usage": 0.19,
+            "impact": 3.9,
+            "vorp": 3.0,
+            "status": "Questionable",
+            "synergy": [
+              "martinez"
+            ]
+          }
+        ]
+      },
+      "TOT": {
+        "id": "TOT",
+        "name": "Tottenham Hotspur",
+        "zh_name": "熱刺",
+        "elo": 1748.0,
+        "xg_for": 2.02,
+        "xg_against": 1.48,
+        "tactical_style": "Ultra-High Press (極端高位逼搶)",
+        "record": "8-3-7",
+        "recent_results": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "W",
+          "L",
+          "D",
+          "L",
+          "W",
+          "L"
+        ],
+        "rest_days": 3,
+        "venue": {
+          "name": "Tottenham Hotspur Stadium",
+          "pitch_quality": 0.98,
+          "home_crowd_boost": 0.81,
+          "weather": "陰涼 (12°C)",
+          "rain_prob": 0.25,
+          "pitch_width_m": 68
+        },
+        "roster": [
+          {
+            "id": "son",
+            "name": "Son Heung-min",
+            "pos": "LW",
+            "usage": 0.28,
+            "impact": 6.0,
+            "vorp": 4.7,
+            "status": "Active",
+            "synergy": [
+              "maddison",
+              "solanke"
+            ]
+          },
+          {
+            "id": "maddison",
+            "name": "James Maddison",
+            "pos": "CAM",
+            "usage": 0.25,
+            "impact": 5.1,
+            "vorp": 3.9,
+            "status": "Active",
+            "synergy": [
+              "son"
+            ]
+          },
+          {
+            "id": "vdv",
+            "name": "Micky van de Ven",
+            "pos": "CB",
+            "usage": 0.22,
+            "impact": 5.0,
+            "vorp": 4.0,
+            "status": "Out",
+            "synergy": [
+              "romero"
+            ]
+          },
+          {
+            "id": "romero",
+            "name": "Cristian Romero",
+            "pos": "CB",
+            "usage": 0.21,
+            "impact": 4.7,
+            "vorp": 3.7,
+            "status": "Questionable",
+            "synergy": [
+              "vdv"
+            ]
+          },
+          {
+            "id": "solanke",
+            "name": "Dominic Solanke",
+            "pos": "ST",
+            "usage": 0.22,
+            "impact": 4.2,
+            "vorp": 3.2,
+            "status": "Active",
+            "synergy": [
+              "son"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

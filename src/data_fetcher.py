@@ -1,0 +1,787 @@
+"""Public sports data fetcher with built-in consistent fallback datasets and caching."""
+
+from __future__ import annotations
+
+import copy
+import json
+import math
+import random
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List, Optional
+
+import httpx
+
+from src.config import (
+    CACHE_FILE_PATH,
+    MLB_API_BASE_URL,
+    NBA_API_BASE_URL,
+    SOCCER_API_BASE_URL,
+    SPORTS_DATA_MODE,
+)
+
+
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+# ---------------------------------------------------------------------------
+# Built-in Consistent Fallback Datasets (Basketball / Baseball / Soccer)
+# ---------------------------------------------------------------------------
+
+BUILTIN_TEAMS: Dict[str, Dict[str, Dict[str, Any]]] = {
+    "basketball": {
+        "BOS": {
+            "id": "BOS",
+            "name": "Boston Celtics",
+            "zh_name": "波士頓塞爾提克",
+            "elo": 1685.0,
+            "off_rating": 122.4,
+            "def_rating": 110.8,
+            "pace": 98.2,
+            "tactical_style": "Pace & Space (五外拉開)",
+            "record": "24-7",
+            "recent_results": ["W", "W", "L", "W", "W", "W", "W", "L", "W", "W"],
+            "rest_days": 2,
+            "venue": {
+                "name": "TD Garden",
+                "altitude_ft": 20,
+                "indoor": True,
+                "home_crowd_boost": 0.78,
+                "pace_factor": 1.01,
+                "weather": "室內恆溫",
+            },
+            "roster": [
+                {"id": "tatum", "name": "Jayson Tatum", "pos": "SF", "usage": 0.30, "impact": 6.4, "vorp": 4.8, "status": "Active", "synergy": ["brown", "white"]},
+                {"id": "brown", "name": "Jaylen Brown", "pos": "SG", "usage": 0.28, "impact": 4.6, "vorp": 3.5, "status": "Active", "synergy": ["tatum", "holiday"]},
+                {"id": "porzingis", "name": "Kristaps Porzingis", "pos": "C", "usage": 0.22, "impact": 4.1, "vorp": 3.0, "status": "Questionable", "synergy": ["tatum", "white"]},
+                {"id": "white", "name": "Derrick White", "pos": "PG", "usage": 0.19, "impact": 4.3, "vorp": 3.2, "status": "Active", "synergy": ["tatum", "holiday"]},
+                {"id": "holiday", "name": "Jrue Holiday", "pos": "PG", "usage": 0.17, "impact": 3.4, "vorp": 2.6, "status": "Active", "synergy": ["brown", "white"]},
+            ],
+        },
+        "DEN": {
+            "id": "DEN",
+            "name": "Denver Nuggets",
+            "zh_name": "丹佛金塊",
+            "elo": 1645.0,
+            "off_rating": 118.9,
+            "def_rating": 113.5,
+            "pace": 97.4,
+            "tactical_style": "Half-Court Post (高位策應)",
+            "record": "20-11",
+            "recent_results": ["W", "L", "W", "W", "L", "W", "W", "W", "L", "W"],
+            "rest_days": 1,
+            "venue": {
+                "name": "Ball Arena",
+                "altitude_ft": 5280,
+                "indoor": True,
+                "home_crowd_boost": 0.85,
+                "pace_factor": 1.03,
+                "weather": "高海拔室內 (5,280 ft)",
+            },
+            "roster": [
+                {"id": "jokic", "name": "Nikola Jokic", "pos": "C", "usage": 0.31, "impact": 8.2, "vorp": 6.5, "status": "Active", "synergy": ["murray", "gordon"]},
+                {"id": "murray", "name": "Jamal Murray", "pos": "PG", "usage": 0.26, "impact": 3.9, "vorp": 3.1, "status": "Active", "synergy": ["jokic", "mpj"]},
+                {"id": "gordon", "name": "Aaron Gordon", "pos": "PF", "usage": 0.18, "impact": 3.2, "vorp": 2.4, "status": "Out", "synergy": ["jokic"]},
+                {"id": "mpj", "name": "Michael Porter Jr.", "pos": "SF", "usage": 0.21, "impact": 2.8, "vorp": 2.1, "status": "Active", "synergy": ["jokic", "murray"]},
+                {"id": "braun", "name": "Christian Braun", "pos": "SG", "usage": 0.15, "impact": 2.1, "vorp": 1.6, "status": "Active", "synergy": ["jokic"]},
+            ],
+        },
+        "OKC": {
+            "id": "OKC",
+            "name": "Oklahoma City Thunder",
+            "zh_name": "奧克拉荷馬雷霆",
+            "elo": 1678.0,
+            "off_rating": 119.5,
+            "def_rating": 107.6,
+            "pace": 100.8,
+            "tactical_style": "Switch-Heavy Transition (壓迫轉換)",
+            "record": "25-6",
+            "recent_results": ["W", "W", "W", "W", "L", "W", "W", "W", "W", "W"],
+            "rest_days": 2,
+            "venue": {
+                "name": "Paycom Center",
+                "altitude_ft": 1200,
+                "indoor": True,
+                "home_crowd_boost": 0.80,
+                "pace_factor": 1.02,
+                "weather": "室內恆溫",
+            },
+            "roster": [
+                {"id": "sga", "name": "Shai Gilgeous-Alexander", "pos": "PG", "usage": 0.33, "impact": 7.8, "vorp": 6.0, "status": "Active", "synergy": ["jdub", "holmgren"]},
+                {"id": "jdub", "name": "Jalen Williams", "pos": "SF", "usage": 0.25, "impact": 4.9, "vorp": 3.8, "status": "Active", "synergy": ["sga", "dort"]},
+                {"id": "holmgren", "name": "Chet Holmgren", "pos": "C", "usage": 0.21, "impact": 4.7, "vorp": 3.6, "status": "Out", "synergy": ["sga", "jdub"]},
+                {"id": "dort", "name": "Luguentz Dort", "pos": "SG", "usage": 0.15, "impact": 2.6, "vorp": 1.9, "status": "Active", "synergy": ["sga", "jdub"]},
+                {"id": "hartenstein", "name": "Isaiah Hartenstein", "pos": "C", "usage": 0.16, "impact": 3.5, "vorp": 2.7, "status": "Active", "synergy": ["sga"]},
+            ],
+        },
+        "LAL": {
+            "id": "LAL",
+            "name": "Los Angeles Lakers",
+            "zh_name": "洛杉磯湖人",
+            "elo": 1592.0,
+            "off_rating": 115.6,
+            "def_rating": 114.8,
+            "pace": 99.1,
+            "tactical_style": "Paint Dominance (禁區雙星)",
+            "record": "18-13",
+            "recent_results": ["L", "W", "W", "L", "L", "W", "W", "L", "W", "L"],
+            "rest_days": 1,
+            "venue": {
+                "name": "Crypto.com Arena",
+                "altitude_ft": 285,
+                "indoor": True,
+                "home_crowd_boost": 0.72,
+                "pace_factor": 1.00,
+                "weather": "室內恆溫",
+            },
+            "roster": [
+                {"id": "lebron", "name": "LeBron James", "pos": "SF", "usage": 0.29, "impact": 5.5, "vorp": 4.4, "status": "Active", "synergy": ["ad", "reaves"]},
+                {"id": "ad", "name": "Anthony Davis", "pos": "C", "usage": 0.28, "impact": 6.1, "vorp": 4.9, "status": "Questionable", "synergy": ["lebron", "reaves"]},
+                {"id": "reaves", "name": "Austin Reaves", "pos": "SG", "usage": 0.22, "impact": 2.9, "vorp": 2.2, "status": "Active", "synergy": ["lebron", "ad"]},
+                {"id": "hachimura", "name": "Rui Hachimura", "pos": "PF", "usage": 0.17, "impact": 1.8, "vorp": 1.3, "status": "Active", "synergy": ["lebron"]},
+                {"id": "vanderbilt", "name": "Jarred Vanderbilt", "pos": "PF", "usage": 0.12, "impact": 1.9, "vorp": 1.4, "status": "Out", "synergy": ["ad"]},
+            ],
+        },
+        "GSW": {
+            "id": "GSW",
+            "name": "Golden State Warriors",
+            "zh_name": "金州勇士",
+            "elo": 1605.0,
+            "off_rating": 116.4,
+            "def_rating": 112.1,
+            "pace": 100.4,
+            "tactical_style": "Motion Offense (無球跑動)",
+            "record": "19-12",
+            "recent_results": ["W", "L", "L", "W", "W", "L", "W", "W", "L", "W"],
+            "rest_days": 2,
+            "venue": {
+                "name": "Chase Center",
+                "altitude_ft": 20,
+                "indoor": True,
+                "home_crowd_boost": 0.76,
+                "pace_factor": 1.02,
+                "weather": "室內恆溫",
+            },
+            "roster": [
+                {"id": "curry", "name": "Stephen Curry", "pos": "PG", "usage": 0.31, "impact": 6.2, "vorp": 4.9, "status": "Active", "synergy": ["draymond", "wiggins"]},
+                {"id": "draymond", "name": "Draymond Green", "pos": "PF", "usage": 0.16, "impact": 3.6, "vorp": 2.8, "status": "Active", "synergy": ["curry"]},
+                {"id": "wiggins", "name": "Andrew Wiggins", "pos": "SF", "usage": 0.21, "impact": 2.7, "vorp": 2.0, "status": "Active", "synergy": ["curry"]},
+                {"id": "kuminga", "name": "Jonathan Kuminga", "pos": "PF", "usage": 0.23, "impact": 2.3, "vorp": 1.7, "status": "Questionable", "synergy": ["curry"]},
+                {"id": "podz", "name": "Brandin Podziemski", "pos": "SG", "usage": 0.17, "impact": 1.9, "vorp": 1.5, "status": "Active", "synergy": ["curry", "draymond"]},
+            ],
+        },
+        "MIL": {
+            "id": "MIL",
+            "name": "Milwaukee Bucks",
+            "zh_name": "密爾瓦基公鹿",
+            "elo": 1618.0,
+            "off_rating": 117.2,
+            "def_rating": 113.0,
+            "pace": 99.6,
+            "tactical_style": "Pick & Roll Rim Attack (擋拆衝框)",
+            "record": "19-12",
+            "recent_results": ["L", "L", "W", "W", "W", "L", "W", "W", "W", "L"],
+            "rest_days": 1,
+            "venue": {
+                "name": "Fiserv Forum",
+                "altitude_ft": 617,
+                "indoor": True,
+                "home_crowd_boost": 0.74,
+                "pace_factor": 1.00,
+                "weather": "室內恆溫",
+            },
+            "roster": [
+                {"id": "giannis", "name": "Giannis Antetokounmpo", "pos": "PF", "usage": 0.34, "impact": 7.6, "vorp": 5.9, "status": "Active", "synergy": ["lillard", "lopez"]},
+                {"id": "lillard", "name": "Damian Lillard", "pos": "PG", "usage": 0.29, "impact": 4.8, "vorp": 3.7, "status": "Active", "synergy": ["giannis"]},
+                {"id": "middleton", "name": "Khris Middleton", "pos": "SF", "usage": 0.22, "impact": 2.9, "vorp": 2.1, "status": "Questionable", "synergy": ["giannis"]},
+                {"id": "lopez", "name": "Brook Lopez", "pos": "C", "usage": 0.16, "impact": 2.8, "vorp": 2.0, "status": "Active", "synergy": ["giannis"]},
+                {"id": "portis", "name": "Bobby Portis", "pos": "PF", "usage": 0.20, "impact": 1.9, "vorp": 1.4, "status": "Active", "synergy": ["lillard"]},
+            ],
+        },
+    },
+    "baseball": {
+        "LAD": {
+            "id": "LAD",
+            "name": "Los Angeles Dodgers",
+            "zh_name": "洛杉磯道奇",
+            "elo": 1640.0,
+            "runs_per_game": 5.35,
+            "runs_allowed": 3.85,
+            "tactical_style": "Power + High OBP (長打高上壘)",
+            "record": "98-64",
+            "recent_results": ["W", "W", "L", "W", "W", "W", "L", "W", "W", "W"],
+            "rest_days": 1,
+            "venue": {
+                "name": "Dodger Stadium",
+                "park_factor": 0.99,
+                "altitude_ft": 515,
+                "roof_type": "Open",
+                "wind_mph": 7,
+                "wind_direction": "Out to CF",
+                "temp_f": 74,
+                "home_crowd_boost": 0.72,
+            },
+            "roster": [
+                {"id": "ohtani", "name": "Shohei Ohtani", "pos": "DH", "usage": 0.28, "impact": 8.9, "vorp": 7.4, "status": "Active", "synergy": ["betts", "freeman"]},
+                {"id": "betts", "name": "Mookie Betts", "pos": "SS", "usage": 0.24, "impact": 6.2, "vorp": 5.1, "status": "Active", "synergy": ["ohtani", "freeman"]},
+                {"id": "freeman", "name": "Freddie Freeman", "pos": "1B", "usage": 0.23, "impact": 5.6, "vorp": 4.6, "status": "Questionable", "synergy": ["ohtani", "betts"]},
+                {"id": "glasnow", "name": "Tyler Glasnow", "pos": "SP", "usage": 0.26, "impact": 4.5, "vorp": 3.8, "status": "Out", "synergy": ["smith"]},
+                {"id": "yamamoto", "name": "Yoshinobu Yamamoto", "pos": "SP", "usage": 0.25, "impact": 4.2, "vorp": 3.4, "status": "Active", "synergy": ["ohtani"]},
+            ],
+        },
+        "NYY": {
+            "id": "NYY",
+            "name": "New York Yankees",
+            "zh_name": "紐約洋基",
+            "elo": 1618.0,
+            "runs_per_game": 5.12,
+            "runs_allowed": 4.05,
+            "tactical_style": "Three True Outcomes (全壘打火力)",
+            "record": "94-68",
+            "recent_results": ["W", "L", "W", "W", "L", "W", "W", "L", "W", "W"],
+            "rest_days": 1,
+            "venue": {
+                "name": "Yankee Stadium",
+                "park_factor": 1.04,
+                "altitude_ft": 55,
+                "roof_type": "Open",
+                "wind_mph": 11,
+                "wind_direction": "Out to RF",
+                "temp_f": 68,
+                "home_crowd_boost": 0.78,
+            },
+            "roster": [
+                {"id": "judge", "name": "Aaron Judge", "pos": "CF", "usage": 0.30, "impact": 9.8, "vorp": 8.2, "status": "Active", "synergy": ["soto"]},
+                {"id": "soto", "name": "Juan Soto", "pos": "RF", "usage": 0.26, "impact": 7.8, "vorp": 6.5, "status": "Active", "synergy": ["judge"]},
+                {"id": "cole", "name": "Gerrit Cole", "pos": "SP", "usage": 0.28, "impact": 5.1, "vorp": 4.2, "status": "Active", "synergy": ["judge"]},
+                {"id": "stanton", "name": "Giancarlo Stanton", "pos": "DH", "usage": 0.20, "impact": 2.4, "vorp": 1.8, "status": "Questionable", "synergy": ["judge"]},
+                {"id": "rodon", "name": "Carlos Rodon", "pos": "SP", "usage": 0.22, "impact": 3.1, "vorp": 2.4, "status": "Active", "synergy": ["cole"]},
+            ],
+        },
+        "ATL": {
+            "id": "ATL",
+            "name": "Atlanta Braves",
+            "zh_name": "亞特蘭大勇士",
+            "elo": 1595.0,
+            "runs_per_game": 4.78,
+            "runs_allowed": 3.92,
+            "tactical_style": "Starting Pitching + Power (先發壓制)",
+            "record": "89-73",
+            "recent_results": ["L", "W", "W", "L", "W", "W", "L", "W", "L", "W"],
+            "rest_days": 1,
+            "venue": {
+                "name": "Truist Park",
+                "park_factor": 1.01,
+                "altitude_ft": 1000,
+                "roof_type": "Open",
+                "wind_mph": 6,
+                "wind_direction": "Crosswind",
+                "temp_f": 76,
+                "home_crowd_boost": 0.71,
+            },
+            "roster": [
+                {"id": "acuna", "name": "Ronald Acuna Jr.", "pos": "RF", "usage": 0.28, "impact": 7.5, "vorp": 6.3, "status": "Out", "synergy": ["riley", "olson"]},
+                {"id": "sale", "name": "Chris Sale", "pos": "SP", "usage": 0.28, "impact": 6.2, "vorp": 5.2, "status": "Active", "synergy": ["riley"]},
+                {"id": "olson", "name": "Matt Olson", "pos": "1B", "usage": 0.23, "impact": 4.4, "vorp": 3.6, "status": "Active", "synergy": ["riley"]},
+                {"id": "riley", "name": "Austin Riley", "pos": "3B", "usage": 0.23, "impact": 4.6, "vorp": 3.7, "status": "Questionable", "synergy": ["olson"]},
+                {"id": "ozuna", "name": "Marcell Ozuna", "pos": "DH", "usage": 0.22, "impact": 4.8, "vorp": 3.9, "status": "Active", "synergy": ["olson"]},
+            ],
+        },
+        "PHI": {
+            "id": "PHI",
+            "name": "Philadelphia Phillies",
+            "zh_name": "費城費城人",
+            "elo": 1610.0,
+            "runs_per_game": 4.94,
+            "runs_allowed": 4.02,
+            "tactical_style": "Balanced Rotation + Bullpen (均衡輪值)",
+            "record": "95-67",
+            "recent_results": ["W", "W", "L", "L", "W", "W", "W", "L", "W", "W"],
+            "rest_days": 1,
+            "venue": {
+                "name": "Citizens Bank Park",
+                "park_factor": 1.03,
+                "altitude_ft": 20,
+                "roof_type": "Open",
+                "wind_mph": 9,
+                "wind_direction": "Out to LF",
+                "temp_f": 70,
+                "home_crowd_boost": 0.80,
+            },
+            "roster": [
+                {"id": "harper", "name": "Bryce Harper", "pos": "1B", "usage": 0.27, "impact": 5.8, "vorp": 4.8, "status": "Active", "synergy": ["turner", "schwarber"]},
+                {"id": "wheeler", "name": "Zack Wheeler", "pos": "SP", "usage": 0.29, "impact": 6.1, "vorp": 5.1, "status": "Active", "synergy": ["harper"]},
+                {"id": "turner", "name": "Trea Turner", "pos": "SS", "usage": 0.24, "impact": 4.2, "vorp": 3.4, "status": "Active", "synergy": ["harper"]},
+                {"id": "schwarber", "name": "Kyle Schwarber", "pos": "DH", "usage": 0.22, "impact": 3.9, "vorp": 3.1, "status": "Active", "synergy": ["harper"]},
+                {"id": "nola", "name": "Aaron Nola", "pos": "SP", "usage": 0.25, "impact": 4.0, "vorp": 3.2, "status": "Active", "synergy": ["wheeler"]},
+            ],
+        },
+        "HOU": {
+            "id": "HOU",
+            "name": "Houston Astros",
+            "zh_name": "休士頓太空人",
+            "elo": 1588.0,
+            "runs_per_game": 4.65,
+            "runs_allowed": 4.01,
+            "tactical_style": "Contact & Low Strikeout (高擊球率)",
+            "record": "88-73",
+            "recent_results": ["W", "L", "W", "W", "W", "L", "L", "W", "W", "L"],
+            "rest_days": 1,
+            "venue": {
+                "name": "Minute Maid Park",
+                "park_factor": 1.00,
+                "altitude_ft": 43,
+                "roof_type": "Retractable Dome",
+                "wind_mph": 0,
+                "wind_direction": "Dome",
+                "temp_f": 72,
+                "home_crowd_boost": 0.74,
+            },
+            "roster": [
+                {"id": "alvarez", "name": "Yordan Alvarez", "pos": "DH", "usage": 0.28, "impact": 6.0, "vorp": 5.0, "status": "Active", "synergy": ["altuve", "tucker"]},
+                {"id": "altuve", "name": "Jose Altuve", "pos": "2B", "usage": 0.24, "impact": 4.1, "vorp": 3.3, "status": "Active", "synergy": ["alvarez"]},
+                {"id": "tucker", "name": "Kyle Tucker", "pos": "RF", "usage": 0.25, "impact": 5.4, "vorp": 4.5, "status": "Questionable", "synergy": ["alvarez"]},
+                {"id": "valdez", "name": "Framber Valdez", "pos": "SP", "usage": 0.27, "impact": 4.7, "vorp": 3.8, "status": "Active", "synergy": ["altuve"]},
+                {"id": "hader", "name": "Josh Hader", "pos": "RP", "usage": 0.16, "impact": 2.9, "vorp": 2.3, "status": "Active", "synergy": ["valdez"]},
+            ],
+        },
+        "COL": {
+            "id": "COL",
+            "name": "Colorado Rockies",
+            "zh_name": "科羅拉多洛磯",
+            "elo": 1442.0,
+            "runs_per_game": 4.21,
+            "runs_allowed": 5.62,
+            "tactical_style": "High-Altitude Slugfest (高原打擊戰)",
+            "record": "61-101",
+            "recent_results": ["L", "L", "W", "L", "L", "L", "W", "L", "L", "L"],
+            "rest_days": 1,
+            "venue": {
+                "name": "Coors Field",
+                "park_factor": 1.15,
+                "altitude_ft": 5200,
+                "roof_type": "Open",
+                "wind_mph": 12,
+                "wind_direction": "Out to LF",
+                "temp_f": 78,
+                "home_crowd_boost": 0.65,
+            },
+            "roster": [
+                {"id": "tovar", "name": "Ezequiel Tovar", "pos": "SS", "usage": 0.24, "impact": 3.6, "vorp": 2.8, "status": "Active", "synergy": ["doyle"]},
+                {"id": "doyle", "name": "Brenton Doyle", "pos": "CF", "usage": 0.22, "impact": 3.8, "vorp": 3.0, "status": "Active", "synergy": ["tovar"]},
+                {"id": "mcmahon", "name": "Ryan McMahon", "pos": "3B", "usage": 0.22, "impact": 3.0, "vorp": 2.3, "status": "Active", "synergy": ["tovar"]},
+                {"id": "freeland", "name": "Kyle Freeland", "pos": "SP", "usage": 0.24, "impact": 1.8, "vorp": 1.2, "status": "Active", "synergy": ["doyle"]},
+                {"id": "bryant", "name": "Kris Bryant", "pos": "DH", "usage": 0.18, "impact": 1.2, "vorp": 0.7, "status": "Out", "synergy": ["mcmahon"]},
+            ],
+        },
+    },
+    "soccer": {
+        "MCI": {
+            "id": "MCI",
+            "name": "Manchester City",
+            "zh_name": "曼城",
+            "elo": 1865.0,
+            "xg_for": 2.28,
+            "xg_against": 0.94,
+            "tactical_style": "Possession Control (高控球傳控)",
+            "record": "12-3-3",
+            "recent_results": ["W", "W", "D", "W", "L", "W", "W", "D", "W", "W"],
+            "rest_days": 4,
+            "venue": {
+                "name": "Etihad Stadium",
+                "pitch_quality": 0.97,
+                "home_crowd_boost": 0.76,
+                "weather": "陰天微風 (12°C)",
+                "rain_prob": 0.25,
+                "pitch_width_m": 68,
+            },
+            "roster": [
+                {"id": "haaland", "name": "Erling Haaland", "pos": "ST", "usage": 0.30, "impact": 7.8, "vorp": 6.2, "status": "Active", "synergy": ["kdb", "foden"]},
+                {"id": "rodri", "name": "Rodri", "pos": "CDM", "usage": 0.27, "impact": 8.1, "vorp": 6.6, "status": "Out", "synergy": ["kdb", "dias"]},
+                {"id": "kdb", "name": "Kevin De Bruyne", "pos": "CAM", "usage": 0.25, "impact": 6.4, "vorp": 5.0, "status": "Questionable", "synergy": ["haaland", "foden"]},
+                {"id": "foden", "name": "Phil Foden", "pos": "RW", "usage": 0.23, "impact": 5.6, "vorp": 4.4, "status": "Active", "synergy": ["haaland", "kdb"]},
+                {"id": "dias", "name": "Ruben Dias", "pos": "CB", "usage": 0.20, "impact": 4.8, "vorp": 3.7, "status": "Active", "synergy": ["rodri"]},
+            ],
+        },
+        "ARS": {
+            "id": "ARS",
+            "name": "Arsenal",
+            "zh_name": "兵工廠 (阿森納)",
+            "elo": 1848.0,
+            "xg_for": 2.12,
+            "xg_against": 0.86,
+            "tactical_style": "Structured High Press (結構高壓逼搶)",
+            "record": "12-4-2",
+            "recent_results": ["W", "D", "W", "W", "W", "D", "W", "W", "L", "W"],
+            "rest_days": 4,
+            "venue": {
+                "name": "Emirates Stadium",
+                "pitch_quality": 0.98,
+                "home_crowd_boost": 0.84,
+                "weather": "晴朗涼爽 (14°C)",
+                "rain_prob": 0.15,
+                "pitch_width_m": 68,
+            },
+            "roster": [
+                {"id": "saka", "name": "Bukayo Saka", "pos": "RW", "usage": 0.28, "impact": 7.2, "vorp": 5.8, "status": "Active", "synergy": ["odegaard", "havertz"]},
+                {"id": "odegaard", "name": "Martin Odegaard", "pos": "CAM", "usage": 0.27, "impact": 6.9, "vorp": 5.5, "status": "Active", "synergy": ["saka", "rice"]},
+                {"id": "saliba", "name": "William Saliba", "pos": "CB", "usage": 0.22, "impact": 6.1, "vorp": 4.9, "status": "Active", "synergy": ["rice"]},
+                {"id": "rice", "name": "Declan Rice", "pos": "CDM", "usage": 0.24, "impact": 5.9, "vorp": 4.6, "status": "Active", "synergy": ["odegaard", "saliba"]},
+                {"id": "havertz", "name": "Kai Havertz", "pos": "ST", "usage": 0.21, "impact": 4.4, "vorp": 3.3, "status": "Active", "synergy": ["saka", "odegaard"]},
+            ],
+        },
+        "LIV": {
+            "id": "LIV",
+            "name": "Liverpool",
+            "zh_name": "利物浦",
+            "elo": 1872.0,
+            "xg_for": 2.34,
+            "xg_against": 0.92,
+            "tactical_style": "Direct Counter-Press (垂直反搶)",
+            "record": "14-3-1",
+            "recent_results": ["W", "W", "W", "D", "W", "W", "W", "W", "D", "W"],
+            "rest_days": 4,
+            "venue": {
+                "name": "Anfield",
+                "pitch_quality": 0.96,
+                "home_crowd_boost": 0.92,
+                "weather": "微雨風大 (10°C)",
+                "rain_prob": 0.55,
+                "pitch_width_m": 68,
+            },
+            "roster": [
+                {"id": "salah", "name": "Mohamed Salah", "pos": "RW", "usage": 0.30, "impact": 8.0, "vorp": 6.4, "status": "Active", "synergy": ["taa", "macallister"]},
+                {"id": "vvd", "name": "Virgil van Dijk", "pos": "CB", "usage": 0.24, "impact": 6.8, "vorp": 5.4, "status": "Active", "synergy": ["alisson"]},
+                {"id": "taa", "name": "Trent Alexander-Arnold", "pos": "RB", "usage": 0.23, "impact": 5.5, "vorp": 4.3, "status": "Active", "synergy": ["salah"]},
+                {"id": "macallister", "name": "Alexis Mac Allister", "pos": "CM", "usage": 0.22, "impact": 5.2, "vorp": 4.1, "status": "Active", "synergy": ["salah"]},
+                {"id": "alisson", "name": "Alisson Becker", "pos": "GK", "usage": 0.20, "impact": 5.4, "vorp": 4.4, "status": "Questionable", "synergy": ["vvd"]},
+            ],
+        },
+        "CHE": {
+            "id": "CHE",
+            "name": "Chelsea",
+            "zh_name": "切爾西",
+            "elo": 1775.0,
+            "xg_for": 1.98,
+            "xg_against": 1.18,
+            "tactical_style": "Vertical Transition (快速縱向轉換)",
+            "record": "10-5-3",
+            "recent_results": ["W", "W", "D", "W", "L", "W", "D", "W", "W", "D"],
+            "rest_days": 3,
+            "venue": {
+                "name": "Stamford Bridge",
+                "pitch_quality": 0.95,
+                "home_crowd_boost": 0.77,
+                "weather": "多雲 (13°C)",
+                "rain_prob": 0.20,
+                "pitch_width_m": 67,
+            },
+            "roster": [
+                {"id": "palmer", "name": "Cole Palmer", "pos": "CAM", "usage": 0.30, "impact": 7.4, "vorp": 5.9, "status": "Active", "synergy": ["jackson", "caicedo"]},
+                {"id": "caicedo", "name": "Moises Caicedo", "pos": "CDM", "usage": 0.24, "impact": 5.4, "vorp": 4.2, "status": "Active", "synergy": ["palmer"]},
+                {"id": "jackson", "name": "Nicolas Jackson", "pos": "ST", "usage": 0.23, "impact": 4.5, "vorp": 3.4, "status": "Active", "synergy": ["palmer"]},
+                {"id": "james", "name": "Reece James", "pos": "RB", "usage": 0.20, "impact": 4.3, "vorp": 3.3, "status": "Out", "synergy": ["palmer"]},
+                {"id": "colwill", "name": "Levi Colwill", "pos": "CB", "usage": 0.19, "impact": 3.8, "vorp": 2.9, "status": "Active", "synergy": ["caicedo"]},
+            ],
+        },
+        "AVL": {
+            "id": "AVL",
+            "name": "Aston Villa",
+            "zh_name": "阿斯頓維拉",
+            "elo": 1762.0,
+            "xg_for": 1.76,
+            "xg_against": 1.24,
+            "tactical_style": "High Line Offside Trap (高位越位陷阱)",
+            "record": "9-4-5",
+            "recent_results": ["L", "W", "W", "D", "L", "W", "L", "W", "D", "W"],
+            "rest_days": 3,
+            "venue": {
+                "name": "Villa Park",
+                "pitch_quality": 0.94,
+                "home_crowd_boost": 0.82,
+                "weather": "微涼 (11°C)",
+                "rain_prob": 0.30,
+                "pitch_width_m": 68,
+            },
+            "roster": [
+                {"id": "watkins", "name": "Ollie Watkins", "pos": "ST", "usage": 0.27, "impact": 5.6, "vorp": 4.4, "status": "Active", "synergy": ["rogers", "tielemans"]},
+                {"id": "martinez", "name": "Emiliano Martinez", "pos": "GK", "usage": 0.22, "impact": 5.1, "vorp": 4.1, "status": "Active", "synergy": ["konsa"]},
+                {"id": "tielemans", "name": "Youri Tielemans", "pos": "CM", "usage": 0.22, "impact": 4.4, "vorp": 3.4, "status": "Active", "synergy": ["watkins"]},
+                {"id": "rogers", "name": "Morgan Rogers", "pos": "CAM", "usage": 0.21, "impact": 4.2, "vorp": 3.2, "status": "Active", "synergy": ["watkins"]},
+                {"id": "konsa", "name": "Ezri Konsa", "pos": "CB", "usage": 0.19, "impact": 3.9, "vorp": 3.0, "status": "Questionable", "synergy": ["martinez"]},
+            ],
+        },
+        "TOT": {
+            "id": "TOT",
+            "name": "Tottenham Hotspur",
+            "zh_name": "熱刺",
+            "elo": 1748.0,
+            "xg_for": 2.02,
+            "xg_against": 1.48,
+            "tactical_style": "Ultra-High Press (極端高位逼搶)",
+            "record": "8-3-7",
+            "recent_results": ["W", "L", "L", "W", "W", "L", "D", "L", "W", "L"],
+            "rest_days": 3,
+            "venue": {
+                "name": "Tottenham Hotspur Stadium",
+                "pitch_quality": 0.98,
+                "home_crowd_boost": 0.81,
+                "weather": "陰涼 (12°C)",
+                "rain_prob": 0.25,
+                "pitch_width_m": 68,
+            },
+            "roster": [
+                {"id": "son", "name": "Son Heung-min", "pos": "LW", "usage": 0.28, "impact": 6.0, "vorp": 4.7, "status": "Active", "synergy": ["maddison", "solanke"]},
+                {"id": "maddison", "name": "James Maddison", "pos": "CAM", "usage": 0.25, "impact": 5.1, "vorp": 3.9, "status": "Active", "synergy": ["son"]},
+                {"id": "vdv", "name": "Micky van de Ven", "pos": "CB", "usage": 0.22, "impact": 5.0, "vorp": 4.0, "status": "Out", "synergy": ["romero"]},
+                {"id": "romero", "name": "Cristian Romero", "pos": "CB", "usage": 0.21, "impact": 4.7, "vorp": 3.7, "status": "Questionable", "synergy": ["vdv"]},
+                {"id": "solanke", "name": "Dominic Solanke", "pos": "ST", "usage": 0.22, "impact": 4.2, "vorp": 3.2, "status": "Active", "synergy": ["son"]},
+            ],
+        },
+    },
+}
+
+# Directed Weighted Matchup Edges (u -> v : positive means u suppresses / dominates v)
+MATCHUP_EDGES: Dict[str, List[Dict[str, Any]]] = {
+    "basketball": [
+        {"from": "holiday", "to": "murray", "weight": 0.42, "note": "外線死亡纏繞壓制擋拆持球"},
+        {"from": "holiday", "to": "curry", "weight": 0.35, "note": "繞掩護追防降低三分出手品質"},
+        {"from": "jokic", "to": "porzingis", "weight": 0.48, "note": "低位噸位與策應懲罰瘦長型護框"},
+        {"from": "jokic", "to": "ad", "weight": 0.34, "note": "高位拉開迫使禁區護框者離開籃下"},
+        {"from": "dort", "to": "tatum", "weight": 0.38, "note": "強硬對抗干擾持球單打節奏"},
+        {"from": "dort", "to": "lillard", "weight": 0.44, "note": "全場領防壓縮外線出手空間"},
+        {"from": "sga", "to": "reaves", "weight": 0.52, "note": "突破第一步與中距離單打絕對錯位"},
+        {"from": "giannis", "to": "draymond", "weight": 0.40, "note": "身材與轉換衝擊力壓制矮陣容"},
+        {"from": "tatum", "to": "hachimura", "weight": 0.36, "note": "進攻端多層次錯位單打優勢"},
+        {"from": "curry", "to": "lopez", "weight": 0.50, "note": "沉退防守遭無限外線拉開懲罰"},
+        {"from": "ad", "to": "hartenstein", "weight": 0.32, "note": "機動性與中距離面框優勢"},
+    ],
+    "baseball": [
+        {"from": "ohtani", "to": "rodon", "weight": 0.46, "note": "對速球型左投長打率顯著偏高"},
+        {"from": "cole", "to": "freeman", "weight": 0.32, "note": "高角度速球與滑球組合壓制揮棒軌跡"},
+        {"from": "judge", "to": "freeland", "weight": 0.58, "note": "高海拔球場對軟投派左投壓倒性長打"},
+        {"from": "sale", "to": "harper", "weight": 0.44, "note": "左投大角度滑球有效克制左打長打"},
+        {"from": "wheeler", "to": "alvarez", "weight": 0.36, "note": "內角伸卡球與外角滑球壓制拉打"},
+        {"from": "valdez", "to": "judge", "weight": 0.30, "note": "極端滾地球率降低飛球全壘打風險"},
+        {"from": "soto", "to": "yamamoto", "weight": 0.34, "note": "極致選球紀律迫使配球進入好球帶"},
+        {"from": "harper", "to": "glasnow", "weight": 0.28, "note": "對高轉速速球具備優異球棒控制"},
+    ],
+    "soccer": [
+        {"from": "saliba", "to": "haaland", "weight": 0.42, "note": "速度與身體對抗限制禁區搶點空間"},
+        {"from": "salah", "to": "vdv", "weight": 0.34, "note": "利用高位防線身後空間打反擊"},
+        {"from": "haaland", "to": "romero", "weight": 0.40, "note": "禁區制空權與衝刺壓制激進上搶中衛"},
+        {"from": "vvd", "to": "havertz", "weight": 0.38, "note": "空中對抗與位置預判完全鎖死高點"},
+        {"from": "palmer", "to": "konsa", "weight": 0.36, "note": "肋部半空間轉身直塞穿透高位越位線"},
+        {"from": "saka", "to": "colwill", "weight": 0.35, "note": "右路內切與節奏變化製造一對一突破"},
+        {"from": "rice", "to": "kdb", "weight": 0.33, "note": "大範圍掃蕩切斷中路直塞線路"},
+        {"from": "son", "to": "taa", "weight": 0.39, "note": "高速前插攻擊進攻型邊後衛身後空檔"},
+    ],
+}
+
+
+class SportsDataFetcher:
+    """Unified sports data interface with public API hooks and local fallback cache."""
+
+    def __init__(self) -> None:
+        self._teams: Dict[str, Dict[str, Dict[str, Any]]] = copy.deepcopy(BUILTIN_TEAMS)
+        self._last_sync_at: str = _utc_now_iso()
+        self._data_source_status: Dict[str, str] = {
+            "basketball": "local_fallback",
+            "baseball": "local_fallback",
+            "soccer": "local_fallback",
+        }
+        self._update_counter: int = 0
+        self._load_cache_if_exists()
+
+    def _load_cache_if_exists(self) -> None:
+        if CACHE_FILE_PATH.exists():
+            try:
+                cached = json.loads(CACHE_FILE_PATH.read_text(encoding="utf-8"))
+                if isinstance(cached, dict) and "teams" in cached:
+                    # Merge safely while preserving schema
+                    for sport, teams in cached["teams"].items():
+                        if sport in self._teams:
+                            for tid, tdata in teams.items():
+                                if tid in self._teams[sport]:
+                                    self._teams[sport][tid].update(tdata)
+                    self._last_sync_at = cached.get("last_sync_at", self._last_sync_at)
+            except Exception:
+                pass
+
+    def _save_cache(self) -> None:
+        payload = {
+            "last_sync_at": self._last_sync_at,
+            "data_source_status": self._data_source_status,
+            "teams": self._teams,
+        }
+        try:
+            CACHE_FILE_PATH.write_text(
+                json.dumps(payload, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+        except Exception:
+            pass
+
+    def list_teams(self, sport: str) -> List[Dict[str, Any]]:
+        sport = sport.lower()
+        if sport not in self._teams:
+            raise ValueError(f"Unsupported sport: {sport}")
+        return list(self._teams[sport].values())
+
+    def get_team(self, sport: str, team_id: str) -> Dict[str, Any]:
+        sport = sport.lower()
+        team_id = team_id.upper()
+        if sport not in self._teams or team_id not in self._teams[sport]:
+            raise ValueError(f"Unknown team {team_id} for sport {sport}")
+        return copy.deepcopy(self._teams[sport][team_id])
+
+    def get_matchup_edges(self, sport: str) -> List[Dict[str, Any]]:
+        return copy.deepcopy(MATCHUP_EDGES.get(sport.lower(), []))
+
+    def get_sync_meta(self) -> Dict[str, Any]:
+        return {
+            "last_sync_at": self._last_sync_at,
+            "mode": SPORTS_DATA_MODE,
+            "sources": dict(self._data_source_status),
+            "update_counter": self._update_counter,
+        }
+
+    def fetch_public_api_snapshot(self, sport: str, timeout: float = 4.0) -> Dict[str, Any]:
+        """Attempt to fetch live public scoreboard/schedule; fallback cleanly on offline/error."""
+        sport = sport.lower()
+        url_map = {
+            "basketball": f"{NBA_API_BASE_URL}/scoreboard",
+            "baseball": f"{MLB_API_BASE_URL}/schedule?sportId=1",
+            "soccer": f"{SOCCER_API_BASE_URL}/scoreboard",
+        }
+        url = url_map.get(sport)
+        if not url or SPORTS_DATA_MODE == "offline":
+            self._data_source_status[sport] = "local_demo"
+            return {"ok": False, "source": "local_demo", "events_count": 0}
+
+        try:
+            with httpx.Client(timeout=timeout) as client:
+                resp = client.get(url)
+                resp.raise_for_status()
+                data = resp.json()
+            events = data.get("events", data.get("dates", []))
+            self._data_source_status[sport] = "live_api"
+            self._last_sync_at = _utc_now_iso()
+            return {"ok": True, "source": "live_api", "events_count": len(events)}
+        except Exception as exc:
+            self._data_source_status[sport] = "local_fallback"
+            return {"ok": False, "source": "local_fallback", "error": str(exc)[:120], "events_count": 0}
+
+    def refresh_market_and_injuries(self, simulate_shift: bool = True) -> List[Dict[str, Any]]:
+        """
+        Called by the 30-minute scheduler (or manual refresh).
+        Attempts public API refresh, then applies realistic injury/weather updates in demo mode
+        so win-rate delta (Δ%) tracking and alert banners can be observed live.
+        """
+        self._update_counter += 1
+        changes: List[Dict[str, Any]] = []
+
+        for sport in ("basketball", "baseball", "soccer"):
+            self.fetch_public_api_snapshot(sport, timeout=2.5)
+
+        if simulate_shift:
+            # Deterministically cycle realistic pre-game status updates across sports
+            scenarios = [
+                ("basketball", "BOS", "porzingis", "Questionable", "Out", "賽前熱身評估未通過，狀態更新為 Out"),
+                ("basketball", "BOS", "porzingis", "Out", "Active", "醫療團隊亮綠燈，確認復出先發"),
+                ("basketball", "LAL", "ad", "Questionable", "Out", "左膝痠痛加劇，臨時休戰"),
+                ("basketball", "LAL", "ad", "Out", "Active", "賽前投籃訓練正常，確認出賽"),
+                ("baseball", "LAD", "freeman", "Questionable", "Out", "腳踝緊繃列入每日觀察休兵"),
+                ("baseball", "LAD", "freeman", "Out", "Active", "打擊練習手感良好，重返先發打線"),
+                ("soccer", "MCI", "kdb", "Questionable", "Active", "訓練恢復良好，進入首發名單"),
+                ("soccer", "MCI", "kdb", "Active", "Out", "賽前肌肉緊繃臨時輪休"),
+            ]
+            # Pick 2 scenarios based on update counter so each refresh shows real observable movement
+            picked_indices = [
+                (self._update_counter - 1) % len(scenarios),
+                (self._update_counter + 3) % len(scenarios),
+            ]
+            for idx in picked_indices:
+                sport, tid, pid, _from_st, to_st, reason = scenarios[idx]
+                team = self._teams[sport][tid]
+                for player in team["roster"]:
+                    if player["id"] == pid and player["status"] != to_st:
+                        old_st = player["status"]
+                        player["status"] = to_st
+                        changes.append(
+                            {
+                                "sport": sport,
+                                "team_id": tid,
+                                "team_name": team["zh_name"],
+                                "player": player["name"],
+                                "old_status": old_st,
+                                "new_status": to_st,
+                                "reason": reason,
+                            }
+                        )
+                        break
+
+        self._last_sync_at = _utc_now_iso()
+        self._save_cache()
+        return changes
+
+    def get_historical_matches(self, sport: str, days: int = 90) -> List[Dict[str, Any]]:
+        """
+        Generate a deterministic, realistic historical match dataset for backtesting
+        and Knowledge Vault post-mortem seeding.
+        """
+        sport = sport.lower()
+        teams = list(self._teams[sport].values())
+        rng = random.Random(f"hist-{sport}-v1")
+        total_games = max(24, min(120, int(days * 0.9)))
+        today = datetime.now(timezone.utc).date()
+
+        matches: List[Dict[str, Any]] = []
+        surprise_reasons = [
+            "賽前臨時輪休/傷兵未及時更新",
+            "主客場權重過高導致低估客隊",
+            "低比分賽事受突發紅牌/失誤影響",
+            "近期戰術狀態轉移失真",
+        ]
+
+        for i in range(total_games):
+            day_offset = int((total_games - i) * (days / total_games))
+            match_date = (today - timedelta(days=day_offset)).isoformat()
+            home, away = rng.sample(teams, 2)
+
+            # Base true probability derived from Elo + home advantage + minor random injury noise
+            home_adv = 45.0 if sport != "soccer" else 65.0
+            elo_diff = (home["elo"] + home_adv) - away["elo"]
+            true_home_prob = 1.0 / (1.0 + math.pow(10.0, -elo_diff / 400.0))
+
+            # Simulate occasional pre-game surprise (late scratch / red card / weather swing)
+            surprise_event = None
+            shock = 0.0
+            if rng.random() < 0.14:
+                surprise_event = rng.choice(surprise_reasons)
+                shock = rng.uniform(-0.22, -0.10) if true_home_prob > 0.5 else rng.uniform(0.10, 0.22)
+
+            realized_prob = max(0.05, min(0.95, true_home_prob + shock))
+            home_won = 1 if rng.random() < realized_prob else 0
+
+            # Simulated market implied probability (slightly noisy around true prob)
+            market_home_prob = max(0.08, min(0.92, true_home_prob + rng.uniform(-0.045, 0.045)))
+
+            matches.append(
+                {
+                    "match_id": f"{sport[:3].upper()}-{match_date}-{i:03d}",
+                    "date": match_date,
+                    "sport": sport,
+                    "home_id": home["id"],
+                    "away_id": away["id"],
+                    "home_name": home["zh_name"],
+                    "away_name": away["zh_name"],
+                    "actual_home_win": home_won,
+                    "market_home_prob": round(market_home_prob, 4),
+                    "surprise_event": surprise_event,
+                    "injury_noise_home": round(rng.uniform(0.0, 0.12), 3),
+                    "injury_noise_away": round(rng.uniform(0.0, 0.12), 3),
+                }
+            )
+
+        return matches

@@ -1,0 +1,520 @@
+const state = {
+  sport: "basketball",
+  teams: [],
+  meta: null,
+  lastPrediction: null,
+  secondsRemaining: 1800,
+};
+
+const FACTOR_LABELS = {
+  base_rating: "基礎實力 (Elo / Poisson)",
+  venue: "場館與環境因子",
+  matchup_graph: "球員互剋與協同圖論",
+  injury_set: "傷兵集合折損 (VORP)",
+  markov_form: "近期戰術馬可夫鏈",
+};
+
+async function api(url, options = {}) {
+  const res = await fetch(url, {
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(err.detail || "API Error");
+  }
+  return res.json();
+}
+
+function formatTimer(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function updateSchedulerUI(sched) {
+  if (!sched) return;
+  state.secondsRemaining = sched.seconds_remaining ?? 1800;
+  document.getElementById("countdown-timer").textContent = formatTimer(state.secondsRemaining);
+  document.getElementById("scheduler-briefing").textContent =
+    sched.latest_briefing?.summary || "排程監控中...";
+
+  const banner = document.getElementById("alert-banner");
+  const bannerText = document.getElementById("alert-banner-text");
+  if (sched.significant_alerts && sched.significant_alerts.length > 0) {
+    const items = sched.significant_alerts
+      .map(
+        (a) =>
+          `<strong>${a.matchup}</strong> 主勝率 ${a.prev_home_prob}% → ${a.new_home_prob}% (<strong>${a.delta_home_pct > 0 ? "+" : ""}${a.delta_home_pct}%</strong>)｜原因：${a.reason}`
+      )
+      .join("　•　");
+    bannerText.innerHTML = items;
+    banner.classList.remove("hidden");
+  } else {
+    banner.classList.add("hidden");
+  }
+}
+
+async function loadMeta() {
+  state.meta = await api("/api/meta");
+  updateSchedulerUI(state.meta.scheduler);
+}
+
+async function loadTeamsForSport(sport) {
+  const data = await api(`/api/teams?sport=${sport}`);
+  state.teams = data.teams;
+  const homeSel = document.getElementById("home-select");
+  const awaySel = document.getElementById("away-select");
+
+  const opts = state.teams
+    .map((t) => `<option value="${t.id}">${t.zh_name} (${t.name}) · ${t.record}</option>`)
+    .join("");
+  homeSel.innerHTML = opts;
+  awaySel.innerHTML = opts;
+  if (state.teams.length >= 2) {
+    homeSel.selectedIndex = 0;
+    awaySel.selectedIndex = 1;
+  }
+
+  const sportInfo = state.meta?.sports?.[sport];
+  if (sportInfo) {
+    document.getElementById("sport-meta-line").textContent =
+      `基礎模型：${sportInfo.base_model} ｜ 核心場館參數：${sportInfo.key_venue_factors.join("、")} ｜ 球員指標：${sportInfo.impact_metric}`;
+  }
+}
+
+async function runPrediction() {
+  const homeId = document.getElementById("home-select").value;
+  const awayId = document.getElementById("away-select").value;
+  if (!homeId || !awayId || homeId === awayId) return;
+
+  const pred = await api("/api/predict", {
+    method: "POST",
+    body: JSON.stringify({ sport: state.sport, home_id: homeId, away_id: awayId }),
+  });
+  state.lastPrediction = pred;
+  renderPrediction(pred);
+  document.getElementById("ai-panel").classList.add("hidden");
+  document.getElementById("outcome-feedback-msg").textContent = "";
+}
+
+function renderPrediction(p) {
+  const probs = p.probabilities;
+  const hasDraw = probs.draw > 0;
+  const headline = hasDraw
+    ? `${p.home_team.zh_name} ${probs.home_win}%  ·  和局 ${probs.draw}%  ·  ${p.away_team.zh_name} ${probs.away_win}%`
+    : `${p.home_team.zh_name} ${probs.home_win}%  vs  ${p.away_team.zh_name} ${probs.away_win}%`;
+
+  document.getElementById("hero-headline").textContent = headline;
+  document.getElementById("confidence-val").textContent = `${p.confidence_index} / 100`;
+  document.getElementById("vault-adaptive-val").textContent = p.vault_adaptive_active
+    ? "已套用動態微調"
+    : "預設基準";
+
+  // Probability Bar
+  document.getElementById("bar-home").style.width = `${probs.home_win}%`;
+  document.getElementById("bar-away").style.width = `${probs.away_win}%`;
+  const barDraw = document.getElementById("bar-draw");
+  const lblDraw = document.getElementById("lbl-draw");
+  if (hasDraw) {
+    barDraw.classList.remove("hidden");
+    lblDraw.classList.remove("hidden");
+    barDraw.style.width = `${probs.draw}%`;
+    lblDraw.textContent = `和局 ${probs.draw}%`;
+  } else {
+    barDraw.classList.add("hidden");
+    lblDraw.classList.add("hidden");
+  }
+  document.getElementById("lbl-home").textContent = `主隊 ${p.home_team.zh_name} ${probs.home_win}%`;
+  document.getElementById("lbl-away").textContent = `客隊 ${p.away_team.zh_name} ${probs.away_win}%`;
+
+  // Factor Breakdown Bars
+  const factorBars = document.getElementById("factor-bars");
+  factorBars.innerHTML = Object.entries(p.factor_contributions)
+    .map(([key, val]) => {
+      const widthPct = Math.min(50, Math.abs(val) * 3.2);
+      const cls = val >= 0 ? "factor-pos" : "factor-neg";
+      const sign = val >= 0 ? "+" : "";
+      return `
+        <div class="factor-row">
+          <div class="factor-label-line">
+            <span>${FACTOR_LABELS[key] || key}</span>
+            <strong>${sign}${val.toFixed(2)}%</strong>
+          </div>
+          <div class="factor-track">
+            <div class="factor-center-line"></div>
+            <div class="factor-fill ${cls}" style="width:${widthPct}%"></div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  document.getElementById("weights-strip").innerHTML = Object.entries(p.weights_used)
+    .map(([k, w]) => `<span>${FACTOR_LABELS[k]}: <strong>${(w * 100).toFixed(1)}%</strong></span>`)
+    .join("");
+
+  // Matchup Graph
+  const g = p.factors.matchup_graph;
+  document.getElementById("graph-meta").textContent = `鄰接矩陣 ${g.matrix_size} · 有效邊 ${g.non_zero_edges}`;
+  document.getElementById("graph-summary").innerHTML = `
+    <div class="mini-stat"><span>主隊協同加成</span><strong>+${g.home_synergy}</strong></div>
+    <div class="mini-stat"><span>客隊協同加成</span><strong>+${g.away_synergy}</strong></div>
+    <div class="mini-stat"><span>對位互剋淨值</span><strong>${g.h2h_net >= 0 ? "+" : ""}${g.h2h_net}</strong></div>
+  `;
+  const h2hEl = document.getElementById("h2h-list");
+  if (g.key_matchups && g.key_matchups.length > 0) {
+    h2hEl.innerHTML = g.key_matchups
+      .map(
+        (e) => `
+        <div class="h2h-item">
+          <strong>${e.from} → ${e.to}</strong> (${e.direction} · 權重 ${e.weight})<br/>
+          <span class="muted-sm">${e.note}</span>
+        </div>`
+      )
+      .join("");
+  } else {
+    h2hEl.innerHTML = `<div class="muted-sm">此對戰組合無極端單點互剋邊，主要由雙核協同效率與基礎陣容強度主導。</div>`;
+  }
+
+  // Roster & Injury Set
+  const inj = p.factors.injury_set;
+  document.getElementById("inj-home-title").textContent =
+    `${p.home_team.zh_name}（可用 ${inj.home_injury.available_core} · 折損 ${(inj.home_injury.total_loss * 100).toFixed(1)}%）`;
+  document.getElementById("inj-away-title").textContent =
+    `${p.away_team.zh_name}（可用 ${inj.away_injury.available_core} · 折損 ${(inj.away_injury.total_loss * 100).toFixed(1)}%）`;
+
+  const renderRoster = (roster) =>
+    roster
+      .map(
+        (pl) => `
+      <div class="roster-item">
+        <span><strong>${pl.name}</strong> <small class="muted-sm">${pl.pos} · VORP ${pl.vorp}</small></span>
+        <span class="status-tag st-${pl.status}">${pl.status}</span>
+      </div>`
+      )
+      .join("");
+  document.getElementById("inj-home-list").innerHTML = renderRoster(p.home_team.roster);
+  document.getElementById("inj-away-list").innerHTML = renderRoster(p.away_team.roster);
+
+  // Venue & Markov
+  const v = p.factors.venue;
+  document.getElementById("venue-name-badge").textContent = v.venue_name;
+  document.getElementById("venue-notes").innerHTML = v.notes.map((n) => `• ${n}`).join("<br/>");
+
+  const mc = p.factors.markov_form;
+  const renderMarkov = (title, tactics, m) => `
+    <h4>${title}</h4>
+    <div class="muted-sm" style="margin-bottom:6px">${tactics}</div>
+    <div>當前狀態：<strong>${m.current_state}</strong></div>
+    <div>近 10 場勝率：<strong>${(m.recent_win_rate * 100).toFixed(0)}%</strong></div>
+    <div style="margin-top:6px">下場轉移預測：Hot ${(m.next_state_probs.Hot * 100).toFixed(0)}% / Steady ${(m.next_state_probs.Steady * 100).toFixed(0)}% / Cold ${(m.next_state_probs.Cold * 100).toFixed(0)}%</div>
+  `;
+  document.getElementById("markov-home-box").innerHTML = renderMarkov(
+    p.home_team.zh_name,
+    mc.home_tactics,
+    mc.home_markov
+  );
+  document.getElementById("markov-away-box").innerHTML = renderMarkov(
+    p.away_team.zh_name,
+    mc.away_tactics,
+    mc.away_markov
+  );
+}
+
+async function runAIAnalysis() {
+  const btn = document.getElementById("btn-ai");
+  const panel = document.getElementById("ai-panel");
+  const content = document.getElementById("ai-content");
+  const notice = document.getElementById("ai-notice");
+  const badge = document.getElementById("ai-provider-badge");
+
+  btn.disabled = true;
+  btn.textContent = "⏳ 分析生成中...";
+  try {
+    const homeId = document.getElementById("home-select").value;
+    const awayId = document.getElementById("away-select").value;
+    const res = await api("/api/ai-analyze", {
+      method: "POST",
+      body: JSON.stringify({ sport: state.sport, home_id: homeId, away_id: awayId }),
+    });
+    panel.classList.remove("hidden");
+    badge.textContent = `引擎：${res.provider}`;
+    if (res.notice) {
+      notice.textContent = res.notice;
+      notice.classList.remove("hidden");
+    } else {
+      notice.classList.add("hidden");
+    }
+    content.textContent = res.briefing;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "✨ 一鍵 AI 數據分析";
+  }
+}
+
+async function recordManualOutcome(actualHomeWin) {
+  const homeId = document.getElementById("home-select").value;
+  const awayId = document.getElementById("away-select").value;
+  const res = await api("/api/vault/record", {
+    method: "POST",
+    body: JSON.stringify({
+      sport: state.sport,
+      home_id: homeId,
+      away_id: awayId,
+      actual_home_win: actualHomeWin,
+    }),
+  });
+  const catLabel =
+    res.recorded.category === "verified_hit"
+      ? "🏆 黃金命中盤"
+      : res.recorded.category === "error_postmortem"
+      ? `🔍 失準復盤（${res.recorded.root_cause}）`
+      : "✓ 常規紀錄";
+  document.getElementById("outcome-feedback-msg").textContent =
+    `已寫入知識寶庫：${catLabel}（Brier ${res.recorded.brier_error}）`;
+}
+
+// ---------------------------------------------------------------------------
+// Backtest Tab
+// ---------------------------------------------------------------------------
+async function loadBacktest() {
+  const days = document.getElementById("backtest-days").value;
+  const data = await api(`/api/backtest?sport=${state.sport}&days=${days}`);
+  const m = data.metrics;
+
+  document.getElementById("backtest-kpis").innerHTML = `
+    <div class="kpi-box"><span>回測總場數</span><strong>${data.total_matches}</strong></div>
+    <div class="kpi-box"><span>模型勝率準確率</span><strong style="color:var(--success)">${m.accuracy}%</strong></div>
+    <div class="kpi-box"><span>Brier Score (越低越佳)</span><strong>${m.brier_score}</strong></div>
+    <div class="kpi-box"><span>價值盤 ROI</span><strong style="color:${m.roi_pct >= 0 ? "var(--success)" : "var(--danger)"}">${m.roi_pct >= 0 ? "+" : ""}${m.roi_pct}%</strong></div>
+    <div class="kpi-box"><span>平均期望值 EV</span><strong>${m.avg_ev_pct >= 0 ? "+" : ""}${m.avg_ev_pct}%</strong></div>
+    <div class="kpi-box"><span>Log-Loss</span><strong>${m.log_loss}</strong></div>
+  `;
+
+  // Confusion Matrix
+  const cm = data.confusion_matrix;
+  document.getElementById("confusion-matrix").innerHTML = `
+    <div class="cm-cell cm-good"><span>預測主勝 / 實際主勝 (TP)</span><strong>${cm.tp}</strong></div>
+    <div class="cm-cell cm-bad"><span>預測主勝 / 實際客勝 (FP)</span><strong>${cm.fp}</strong></div>
+    <div class="cm-cell cm-bad"><span>預測客勝 / 實際主勝 (FN)</span><strong>${cm.fn}</strong></div>
+    <div class="cm-cell cm-good"><span>預測客勝 / 實際客勝 (TN)</span><strong>${cm.tn}</strong></div>
+  `;
+
+  // SVG Calibration Curve
+  renderCalibrationSVG(data.calibration_curve);
+
+  // Sample Table
+  document.getElementById("backtest-samples-body").innerHTML = data.recent_samples
+    .map(
+      (s) => `
+      <tr>
+        <td>${s.date}</td>
+        <td>${s.matchup}</td>
+        <td>${s.model_home_prob}%</td>
+        <td>${s.market_home_prob}%</td>
+        <td>${s.actual_winner}</td>
+        <td>${s.correct ? '<span class="status-tag st-Active">命中</span>' : '<span class="status-tag st-Out">失準</span>'}</td>
+      </tr>`
+    )
+    .join("");
+}
+
+function renderCalibrationSVG(bins) {
+  const W = 440, H = 240, pad = 36;
+  const pts = bins
+    .filter((b) => b.count > 0 && b.predicted_avg !== null)
+    .map((b) => {
+      const x = pad + (b.predicted_avg / 100) * (W - pad * 2);
+      const y = H - pad - (b.actual_rate / 100) * (H - pad * 2);
+      return { x, y, ...b };
+    });
+
+  const polyline = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  const circles = pts
+    .map(
+      (p) =>
+        `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#38bdf8" stroke="#0b1120" stroke-width="2">
+          <title>${p.bin}: 預測 ${p.predicted_avg}% vs 實際 ${p.actual_rate}% (n=${p.count})</title>
+        </circle>`
+    )
+    .join("");
+
+  document.getElementById("calibration-chart").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="240">
+      <line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${H - pad}" stroke="#475569" />
+      <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H - pad}" stroke="#475569" />
+      <line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${pad}" stroke="#64748b" stroke-dasharray="5,5" />
+      <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${polyline}" />
+      ${circles}
+      <text x="${W / 2}" y="${H - 8}" fill="#94a3b8" font-size="11" text-anchor="middle">模型預測勝率 (%)</text>
+      <text x="12" y="${H / 2}" fill="#94a3b8" font-size="11" transform="rotate(-90 12 ${H / 2})" text-anchor="middle">實際勝率 (%)</text>
+    </svg>
+  `;
+}
+
+// ---------------------------------------------------------------------------
+// Knowledge Vault Tab
+// ---------------------------------------------------------------------------
+async function loadVault() {
+  const v = await api("/api/vault");
+  document.getElementById("vault-kpis").innerHTML = `
+    <div class="kpi-box"><span>累計預測紀錄</span><strong>${v.total_predictions}</strong></div>
+    <div class="kpi-box"><span>歷史命中率</span><strong style="color:var(--success)">${v.hit_rate}%</strong></div>
+    <div class="kpi-box"><span>黃金命中盤</span><strong>${v.verified_hits_count}</strong></div>
+    <div class="kpi-box"><span>失準復盤數</span><strong style="color:var(--danger)">${v.post_mortem_count}</strong></div>
+    <div class="kpi-box"><span>平均 Brier Score</span><strong>${v.avg_brier_score}</strong></div>
+    <div class="kpi-box"><span>zlib 資料庫大小</span><strong>${v.db_size_kb} KB</strong></div>
+  `;
+
+  const maxCause = Math.max(1, ...(v.cause_breakdown.map((c) => c.count) || [1]));
+  document.getElementById("vault-causes").innerHTML =
+    v.cause_breakdown
+      .map(
+        (c) => `
+      <div class="cause-row">
+        <div style="display:flex;justify-content:space-between">
+          <span>${c.cause}</span><strong>${c.count} 筆</strong>
+        </div>
+        <div class="cause-bar-bg">
+          <div class="cause-bar-fill" style="width:${(c.count / maxCause) * 100}%"></div>
+        </div>
+      </div>`
+      )
+      .join("") || `<div class="muted-sm">尚無失準復盤紀錄。</div>`;
+
+  document.getElementById("vault-rules-body").innerHTML =
+    v.adaptive_rules
+      .map(
+        (r) => `
+      <tr>
+        <td>${r.sport}</td>
+        <td>${FACTOR_LABELS[r.factor_name] || r.factor_name}</td>
+        <td><strong>${r.weight_delta >= 0 ? "+" : ""}${r.weight_delta}</strong></td>
+        <td>${r.rationale}</td>
+      </tr>`
+      )
+      .join("") || `<tr><td colspan="4" class="muted-sm">冷啟動階段：目前採用預設基準權重。</td></tr>`;
+
+  document.getElementById("vault-hits-list").innerHTML =
+    v.verified_hits
+      .map(
+        (h) => `
+      <div class="vault-item hit">
+        <strong>${h.matchup}</strong> (${h.sport}) · 預測主勝 ${h.predicted_home_prob}% · 信心 ${h.confidence}<br/>
+        <span class="muted-sm">${h.lesson}</span>
+      </div>`
+      )
+      .join("") || `<div class="muted-sm">尚無黃金命中盤。</div>`;
+
+  document.getElementById("vault-errors-list").innerHTML =
+    v.error_postmortems
+      .map(
+        (e) => `
+      <div class="vault-item err">
+        <strong>${e.matchup}</strong> (${e.sport}) · 預測主勝 ${e.predicted_home_prob}% · Brier ${e.brier_error}<br/>
+        <span style="color:#fda4af">主因：${e.root_cause}</span><br/>
+        <span class="muted-sm">修正心法：${e.lesson}</span>
+      </div>`
+      )
+      .join("") || `<div class="muted-sm">尚無失準復盤紀錄。</div>`;
+}
+
+async function runVaultDistill() {
+  const btn = document.getElementById("btn-distill-vault");
+  const reportBox = document.getElementById("vault-distill-report");
+  btn.disabled = true;
+  btn.textContent = "⏳ AI 復盤瘦身中...";
+  try {
+    const res = await api("/api/vault/distill", { method: "POST" });
+    reportBox.textContent = `【復盤瘦身完成｜清理 ${res.pruned_records} 筆低訊號常規紀錄｜引擎：${res.provider}】\n${res.report}`;
+    reportBox.classList.remove("hidden");
+    await loadVault();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "✨ 一鍵執行 AI 復盤瘦身";
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Events & Initialization
+// ---------------------------------------------------------------------------
+function bindEvents() {
+  // Sport switcher
+  document.querySelectorAll(".sport-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      document.querySelectorAll(".sport-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.sport = btn.dataset.sport;
+      await loadTeamsForSport(state.sport);
+      await runPrediction();
+      if (document.getElementById("tab-backtest").classList.contains("active")) {
+        await loadBacktest();
+      }
+    });
+  });
+
+  // Main tabs
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      const target = btn.dataset.tab;
+      document.getElementById(`tab-${target}`).classList.add("active");
+      if (target === "backtest") await loadBacktest();
+      if (target === "vault") await loadVault();
+    });
+  });
+
+  document.getElementById("home-select").addEventListener("change", runPrediction);
+  document.getElementById("away-select").addEventListener("change", runPrediction);
+  document.getElementById("btn-predict").addEventListener("click", runPrediction);
+  document.getElementById("btn-ai").addEventListener("click", runAIAnalysis);
+
+  document.getElementById("btn-swap").addEventListener("click", () => {
+    const h = document.getElementById("home-select");
+    const a = document.getElementById("away-select");
+    const tmp = h.value;
+    h.value = a.value;
+    a.value = tmp;
+    runPrediction();
+  });
+
+  document.getElementById("btn-log-home-win").addEventListener("click", () => recordManualOutcome(1));
+  document.getElementById("btn-log-away-win").addEventListener("click", () => recordManualOutcome(0));
+  document.getElementById("btn-run-backtest").addEventListener("click", loadBacktest);
+  document.getElementById("btn-distill-vault").addEventListener("click", runVaultDistill);
+
+  document.getElementById("btn-force-sync").addEventListener("click", async () => {
+    const btn = document.getElementById("btn-force-sync");
+    btn.disabled = true;
+    btn.textContent = "同步中...";
+    try {
+      const sched = await api("/api/scheduler/trigger", { method: "POST" });
+      updateSchedulerUI(sched);
+      await loadTeamsForSport(state.sport);
+      await runPrediction();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "↻ 立即同步";
+    }
+  });
+
+  // Live 1-second countdown tick
+  setInterval(() => {
+    if (state.secondsRemaining > 0) {
+      state.secondsRemaining -= 1;
+      document.getElementById("countdown-timer").textContent = formatTimer(state.secondsRemaining);
+    } else {
+      api("/api/scheduler/status").then(updateSchedulerUI).catch(() => {});
+    }
+  }, 1000);
+}
+
+(async function init() {
+  bindEvents();
+  await loadMeta();
+  await loadTeamsForSport(state.sport);
+  await runPrediction();
+})();
