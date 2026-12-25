@@ -214,7 +214,7 @@ def build_presentation() -> Path:
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
     blank_layout = prs.slide_layouts[6]
-    total_pages = 9
+    total_pages = 10
 
     # =========================================================================
     # SLIDE 1: 封面 (Cover)
@@ -334,10 +334,10 @@ def build_presentation() -> Path:
 
     # 4 horizontal architectural layers
     layers = [
-        ("展示層 (Frontend UI)", "賽博龐克 3D HUD 單頁應用 (HTML5 / CSS3 3D / 60fps 粒子 Canvas / SVG 圖論網路圖與校準曲線)", CYAN, 1.82),
-        ("應用與 API 層 (FastAPI)", "app.py RESTful API：/api/predict · /api/schedule · /api/daily/tomorrow · /api/daily/grading · /api/backtest · /api/vault · /api/ai/config", MAGENTA, 3.02),
-        ("核心運算與排程引擎 (src/)", "math_engine.py (7 因子建模) ｜ backtester.py (Walk-Forward) ｜ daily_tracker.py (3 關串關/對答案) ｜ ai_analyst.py ｜ scheduler.py (30 分鐘 + 每日換日)", VIOLET, 4.22),
-        ("資料與基礎設施層 (Data & Cloud)", "ESPN 公開即時 API (賽程/戰績/傷兵/歷史比分) ｜ SQLite + zlib 壓縮知識寶庫 (data/) ｜ Render Cloud (render.yaml + Dockerfile)", EMERALD, 5.42),
+        ("展示層 (Frontend UI)", "賽博龐克 3D HUD (60fps 霓虹粒子 Canvas / 360° 炫彩邊框 / 手機↔電腦一鍵響應式排版 / 動態發光 SVG 有向圖)", CYAN, 1.82),
+        ("資安與 API 層 (FastAPI)", "security.py (OWASP CSP / 限流 / 管理員鎖 / XSS 防護) + REST API：/api/predict · /api/daily/* · /api/backtest · /api/vault · /api/ai/config", MAGENTA, 3.02),
+        ("核心運算與排程引擎 (src/)", "math_engine.py (7 因子建模) ｜ backtester.py (Walk-Forward 消融) ｜ daily_tracker.py (3 關串關/自動對答案) ｜ ai_analyst.py ｜ scheduler.py", VIOLET, 4.22),
+        ("資料與基礎設施層 (Data & Cloud)", "ESPN 公開即時 API (賽程/盤口/傷兵/歷史比分) ｜ SQLite + zlib 壓縮知識寶庫 (data/) ｜ Render Cloud (render.yaml + Dockerfile)", EMERALD, 5.42),
     ]
     for title, desc, col, ly in layers:
         add_rect(s3, 0.55, ly, 12.23, 0.96, fill_color=CARD_BG, border_color=col, border_pt=1.4)
@@ -366,10 +366,10 @@ def build_presentation() -> Path:
     )
 
     steps = [
-        ("Step 1 · 公開資料抓取", "串接 ESPN Scoreboard、Injuries 與歷史完賽 API，零付費金鑰即可取得即時賽程、戰績與傷兵醫療說明。", CYAN),
+        ("Step 1 · 公開資料抓取", "串接 ESPN Scoreboard、即時盤口 (Spread / O-U)、真實傷兵醫療報告與歷史完賽 API，零付費金鑰即取真數據。", CYAN),
         ("Step 2 · 台北時間對齊", "統一轉換為 UTC+8 台北開賽時間，同步查詢「當日 + 隔日」並自動標記 [今日] / [明日] / [後天]。", MAGENTA),
-        ("Step 3 · 動態球隊補齊", "自動對應 30 支 NBA / MLB 與 20 支英超中文隊名，動態依即時戰績計算基準 Elo 與先發陣容。", VIOLET),
-        ("Step 4 · 離線備援快取", "雙層容錯：寫入 data/ JSON 快取，若遇 API 限流或斷網自動無縫切換備援資料集，Demo 永不中斷。", EMERALD),
+        ("Step 3 · 動態球隊補齊", "自動對應 30 支 NBA / MLB 與 20 支英超中文隊名，動態依即時戰績計算基準 Elo 與傷兵名單。", VIOLET),
+        ("Step 4 · 備援與強制同步", "寫入 data/ 快取防斷網，並具備跨日偵測與手動強制刷新機制，確保對答案不吃舊快取。", EMERALD),
     ]
     for i, (st, sd, sc) in enumerate(steps):
         sx = 0.55 + i * 3.12
@@ -478,14 +478,14 @@ def build_presentation() -> Path:
     # UI feature captions below placeholders
     add_card(
         s6, 0.55, 5.82, 5.95, 1.12,
-        "視覺與互動特色",
-        ["60fps 互動霓虹粒子雷射網格 + 360° 旋轉 RGB 切角邊框 + 滑鼠 3D 傾斜聚光燈。"],
+        "賽博龐克 3D HUD & 跨裝置排版切換",
+        ["60fps 霓虹粒子雷射網格 + 360° 旋轉炫彩邊框 + 手機/電腦一鍵切換按鈕（自動適配防擠壓）。"],
         accent=CYAN, title_size=13.5, body_size=12,
     )
     add_card(
         s6, 6.83, 5.82, 5.95, 1.12,
-        "一鍵 AI 串接與串關決策",
-        ["右上角內建 ⚡ AI API 設定中心（Gemini / OpenAI），支援自動 S 級優先 3 關串關與聯合機率計算。"],
+        "一鍵 AI 串接與 3 關串關決策",
+        ["右上角內建 ⚡ AI API 設定中心（Gemini / OpenAI），支援 S 級優先 3 關串關與即時盤口顯示。"],
         accent=MAGENTA, title_size=13.5, body_size=12,
     )
 
@@ -496,15 +496,15 @@ def build_presentation() -> Path:
     add_header_and_footer(
         s7, 7, total_pages, "06 · KNOWLEDGE VAULT",
         "預測失準復盤與知識寶庫 (knowledge_vault.py)",
-        "透過 SQLite + zlib 壓縮儲存與每日自動對答案機制，實現模型從歷史誤差中自動微調權重的閉環進化",
+        "透過 SQLite + zlib 壓縮儲存與每日自動對答案回寫機制，實現 7 大因子權重自動進化的完整閉環",
     )
 
     # Closed-loop 4 boxes
     vault_steps = [
-        ("1. 每日自動對答案", "daily_tracker.py 自動比對 ESPN 昨日最終比分，記錄命中/失準與昨日 3 關串關結果。", CYAN),
-        ("2. 雙軌分類儲存", "高信心準確場次歸檔「🏆 黃金命中盤」；誤差過大歸檔「🔍 預測失準復盤」，特徵以 zlib 壓縮存 SQLite。", EMERALD),
-        ("3. 失準自動歸因", "自動診斷 5 大失準主因：臨時輪休傷兵、主客場權重過高、低比分紅牌/失誤、馬可夫轉移失真、對位低估。", MAGENTA),
-        ("4. 動態進化心法", "math_engine.py 預測前讀取復盤規則微調 7 因子權重（具冷啟動保護），並支援一鍵 AI 復盤瘦身與 JSON 匯出。", AMBER),
+        ("1. 每日自動對答案 (零重複)", "daily_tracker.py 涵蓋三大運動自動核對 ESPN 真實最終比分，嚴格去重並記錄昨日 3 關串關結果。", CYAN),
+        ("2. 自動回寫雙軌歸檔", "對完答案自動寫入知識寶庫：高信心命中歸檔「🏆 黃金命中盤」，失準歸檔「🔍 失準復盤」(zlib 壓縮)。", EMERALD),
+        ("3. 六大失準原因自動診斷", "自動歸因：臨時輪休傷兵、主客場權重過高、B2B 背靠背疲勞低估、低比分紅牌失誤、馬可夫失真、對位低估。", MAGENTA),
+        ("4. 7 因子動態進化心法", "math_engine.py 預測前讀取復盤規則微調全部 7 大因子權重（具冷啟動保護），並支援一鍵 AI 復盤瘦身。", AMBER),
     ]
     for i, (vt, vd, vc) in enumerate(vault_steps):
         row = i // 2
@@ -514,11 +514,44 @@ def build_presentation() -> Path:
         add_card(s7, vx, vy, 5.95, 2.25, vt, [vd], accent=vc, title_size=16, body_size=13.5)
 
     # =========================================================================
-    # SLIDE 8: 歷史回測實證與未來展望 (backtester.py)
+    # SLIDE 8: 系統資安防護架構 (security.py)
+    # =========================================================================
+    s8_sec = prs.slides.add_slide(blank_layout)
+    add_header_and_footer(
+        s8_sec, 8, total_pages, "07 · WEB SECURITY",
+        "雲端公開網站 6 層資安防護架構 (security.py)",
+        "針對公開部署環境落實 OWASP 防護標準，兼顧「訪客公開展示」與「管理權限與 API 額度安全」",
+    )
+
+    sec_cards = [
+        ("🔒 管理員密碼鎖 (Admin Guard)", [
+            "敏感寫入端點（AI Key 設定、手動復盤、排程觸發）受 ADMIN_ACCESS_TOKEN 保護。",
+            "採常數時間比對 (hmac.compare_digest) 防止時序攻擊。",
+        ], CYAN),
+        ("🛡️ 防刷量限流 (Rate Limiter)", [
+            "Per-IP 滑動視窗限流：一般 API 90 次/分、AI 分析與同步 15 次/分。",
+            "超量回傳 429 Too Many Requests，杜絕機器人刷爆 AI API 額度。",
+        ], MAGENTA),
+        ("🧱 OWASP 安全標頭 & 隱藏端點", [
+            "全站強制 CSP、X-Frame-Options: DENY (防點擊劫持)、nosniff 與 HSTS。",
+            "雲端環境自動關閉 /docs Swagger 端點，防掃描器枚舉後端結構。",
+        ], EMERALD),
+        ("🧹 輸入白名單 & XSS / SQLi 防護", [
+            "SQLite 全面參數化查詢防 SQL Injection；Pydantic 強制隊伍代碼正則白名單。",
+            "前端 escapeHtml() 跳脫外部 ESPN 傷兵文字，封包上限 64KB 防 DoS。",
+        ], AMBER),
+    ]
+    for i, (stitle, sbullets, scol) in enumerate(sec_cards):
+        row = i // 2
+        col = i % 2
+        add_card(s8_sec, 0.55 + col * 6.28, 1.82 + row * 2.48, 5.95, 2.25, stitle, sbullets, accent=scol, title_size=15.5, body_size=13)
+
+    # =========================================================================
+    # SLIDE 9: 歷史回測實證與未來展望 (backtester.py)
     # =========================================================================
     s8 = prs.slides.add_slide(blank_layout)
     add_header_and_footer(
-        s8, 8, total_pages, "07 · BACKTEST & ROADMAP",
+        s8, 9, total_pages, "08 · BACKTEST & ROADMAP",
         "Walk-Forward 真實歷史回測與未來展望",
         "以 ESPN 過去 30 天 192 場真實 NBA 完賽數據執行零未來洩漏滾動驗證，量化證明每階段因子貢獻",
     )
