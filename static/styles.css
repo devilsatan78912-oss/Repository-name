@@ -707,16 +707,25 @@ select:focus, input:focus {
 .footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.4px; }
 
 @media (max-width: 900px) {
-  .selector-grid { grid-template-columns: 1fr; }
-  .two-col, .split-teams, .markov-grid, .modal-row-2 { grid-template-columns: 1fr; }
+  body:not(.desktop-mode) .selector-grid { grid-template-columns: 1fr; }
+  body:not(.desktop-mode) .two-col,
+  body:not(.desktop-mode) .split-teams,
+  body:not(.desktop-mode) .markov-grid,
+  body:not(.desktop-mode) .modal-row-2 { grid-template-columns: 1fr; }
 }
 
 /* =====================================================================
-   DEDICATED MOBILE LAYOUT MODE (body.mobile-mode) — Spacious & Zero-Squish
+   DEDICATED MOBILE LAYOUT MODE (body.mobile-mode) — Spacious & Zero-Overflow
    ===================================================================== */
+body.mobile-mode {
+  overflow-x: hidden;
+}
 body.mobile-mode .app-shell {
+  width: 100%;
   max-width: 460px;
+  margin: 0 auto;
   padding: 12px 12px 44px;
+  overflow-x: hidden;
   border-left: 1px solid rgba(0, 245, 255, 0.22);
   border-right: 1px solid rgba(255, 0, 170, 0.22);
 }
@@ -725,59 +734,86 @@ body.mobile-mode .topbar {
   align-items: stretch;
   gap: 10px;
 }
-body.mobile-mode .brand { gap: 10px; }
+body.mobile-mode .brand { gap: 10px; min-width: 0; }
 body.mobile-mode .brand-logo { width: 40px; height: 40px; font-size: 0.9rem; flex-shrink: 0; }
-body.mobile-mode .brand h1 { font-size: 1.05rem; letter-spacing: 0.4px; line-height: 1.25; }
-body.mobile-mode .subtitle { font-size: 0.78rem; line-height: 1.35; }
+body.mobile-mode .brand h1 { font-size: 1.02rem; letter-spacing: 0.3px; line-height: 1.25; word-break: break-word; }
+body.mobile-mode .subtitle { font-size: 0.76rem; line-height: 1.35; }
 body.mobile-mode .topbar-right {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
+}
+body.mobile-mode .topbar-right .btn {
+  width: 100%;
+  justify-content: center;
+  padding: 8px 6px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 body.mobile-mode .scheduler-pill {
   grid-column: 1 / -1;
   justify-content: space-between;
   padding: 8px 12px;
+  width: 100%;
 }
 body.mobile-mode .ticker-bar {
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
+  width: 100%;
 }
 body.mobile-mode .control-strip {
   flex-direction: column;
   align-items: stretch;
-  gap: 10px;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
 }
 body.mobile-mode .sport-switcher {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
+  width: 100%;
 }
 body.mobile-mode .sport-btn {
-  padding: 8px 6px;
-  font-size: 0.82rem;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 4px;
+  font-size: 0.74rem;
   text-align: center;
   justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 body.mobile-mode .nav-tabs {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
+  width: 100%;
 }
 body.mobile-mode .tab-btn {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 6px;
+  font-size: 0.78rem;
+  text-align: center;
+  justify-content: center;
   white-space: nowrap;
-  flex-shrink: 0;
-  padding: 8px 12px;
-  font-size: 0.84rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.mobile-mode .tab-btn:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 body.mobile-mode .card {
-  padding: 14px 14px;
+  width: 100%;
+  max-width: 100%;
+  padding: 14px 12px;
   margin-bottom: 14px;
   transform: none !important;
 }
@@ -804,7 +840,7 @@ body.mobile-mode .action-col {
   gap: 8px;
 }
 body.mobile-mode .action-col .btn { justify-content: center; width: 100%; }
-body.mobile-mode .hero-headline { font-size: 1.25rem; line-height: 1.38; }
+body.mobile-mode .hero-headline { font-size: 1.22rem; line-height: 1.38; }
 body.mobile-mode .hero-badges { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 body.mobile-mode .prob-labels {
   flex-direction: column;
@@ -815,11 +851,13 @@ body.mobile-mode .kpi-grid {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
-body.mobile-mode .kpi-box strong { font-size: 1.05rem; }
+body.mobile-mode .kpi-box strong { font-size: 1.02rem; }
 body.mobile-mode .mini-stats-row { gap: 6px; }
 body.mobile-mode .mini-stat { padding: 8px 4px; }
-body.mobile-mode .mini-stat strong { font-size: 0.92rem; }
+body.mobile-mode .mini-stat strong { font-size: 0.9rem; }
 body.mobile-mode .table-wrap {
+  width: 100%;
+  overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid rgba(0, 245, 255, 0.2);
 }
@@ -842,7 +880,21 @@ body.mobile-mode .signal-tier-bar {
   font-size: 0.8rem;
 }
 
-/* Forced Desktop Mode override when user clicks "切換電腦排版" on a phone */
+/* =====================================================================
+   FORCED DESKTOP LAYOUT MODE (body.desktop-mode) — Works even on Phones!
+   ===================================================================== */
+body.desktop-mode {
+  overflow-x: auto !important;
+}
 body.desktop-mode .app-shell {
-  min-width: 1120px;
+  min-width: 1160px;
+  max-width: 1340px;
+}
+body.desktop-mode .selector-grid {
+  grid-template-columns: 1fr auto 1fr auto !important;
+}
+body.desktop-mode .two-col,
+body.desktop-mode .split-teams,
+body.desktop-mode .markov-grid {
+  grid-template-columns: 1fr 1fr !important;
 }
