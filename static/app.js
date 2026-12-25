@@ -131,9 +131,13 @@ function init3DTiltEffect() {
     const card = e.target.closest(".card");
     if (!card || card.closest(".modal-backdrop")) return;
     const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(1100px) rotateX(${(-y * 3.2).toFixed(2)}deg) rotateY(${(x * 3.2).toFixed(2)}deg) translateZ(3px)`;
+    const rx = e.clientX - rect.left;
+    const ry = e.clientY - rect.top;
+    const x = rx / rect.width - 0.5;
+    const y = ry / rect.height - 0.5;
+    card.style.setProperty("--mx", `${rx}px`);
+    card.style.setProperty("--my", `${ry}px`);
+    card.style.transform = `perspective(1100px) rotateX(${(-y * 3.6).toFixed(2)}deg) rotateY(${(x * 3.6).toFixed(2)}deg) translateZ(5px)`;
   });
   document.addEventListener(
     "mouseleave",
@@ -144,6 +148,93 @@ function init3DTiltEffect() {
     },
     true
   );
+  initCyberParticleCanvas();
+}
+
+function initCyberParticleCanvas() {
+  const canvas = document.getElementById("cyber-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const colors = ["#00f5ff", "#ff00aa", "#9d4edd", "#00ff9d", "#ffcf00"];
+  let w = 0, h = 0;
+  const mouse = { x: -9999, y: -9999 };
+  const particles = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  window.addEventListener("mousemove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  const count = Math.min(72, Math.max(36, Math.floor(window.innerWidth / 22)));
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.65,
+      vy: (Math.random() - 0.5) * 0.65,
+      r: 1.4 + Math.random() * 2.2,
+      color: colors[i % colors.length],
+    });
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      // Draw glowing node
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = p.color;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Connect nearby particles with prismatic neon laser lines
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const dx = p.x - q.x;
+        const dy = p.y - q.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 135) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = (1 - dist / 135) * 0.28;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // Connect to mouse cursor for interactive cyber-web
+      const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (md < 170) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = "#00f5ff";
+        ctx.globalAlpha = (1 - md / 170) * 0.45;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
 }
 
 async function loadTeamsForSport(sport) {
