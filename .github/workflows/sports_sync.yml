@@ -1,0 +1,44 @@
+name: Sports 30-Min Sync & Daily Auto-Grading
+
+on:
+  schedule:
+    # Run every 30 minutes (decoupled from Render Web server cold starts)
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-grade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run decoupled ESPN sync, auto-grading & Shadow Mode evaluation
+        env:
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+          SPORTS_DATA_MODE: hybrid
+        run: python scripts/sync_worker.py
+
+      - name: Commit updated precomputed cache snapshots (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/sports_cache.json data/real_history_*.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(sync): auto-update ESPN schedule, injuries, and historical cache [skip ci]"
+            git push
+          else
+            echo "No cache changes to commit."
+          fi

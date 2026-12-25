@@ -74,12 +74,17 @@ class SportsBacktester:
         brier_sum = 0.0
         logloss_sum = 0.0
 
-        # Ablation Study accumulators (strictly evaluated on the exact same post-warmup games)
+        # Ablation Study & Market Baseline / CLV accumulators
         abl_elo_hits = 0
         abl_elo_brier = 0.0
+        abl_mkt_hits = 0
+        abl_mkt_brier = 0.0
         abl_3f_hits = 0
         abl_3f_brier = 0.0
         abl_s_brier = 0.0
+        clv_sum = 0.0
+        pos_clv_cnt = 0
+        s_clv_sum = 0.0
 
         # S-Tier High-Confidence tracking (target >= 80% accuracy)
         s_tier_total = 0
@@ -226,9 +231,32 @@ class SportsBacktester:
                 bins[b_idx]["actual_sum"] += actual
                 bins[b_idx]["count"] += 1
 
-                # Simulated ROI on S-Tier and A-Tier high-conviction picks (vs ~50% or Elo baseline market)
-                mkt_home = m.get("market_home_prob") or max(0.15, min(0.85, p_elo))
+                # Market Implied Vig-Removed Baseline (Closing Line / Pre-game Consensus)
+                mkt_home = m.get("market_home_prob")
+                if mkt_home is None:
+                    # Vig-removed market consensus proxy from pre-game season strength + home court
+                    if h_pre is not None and a_pre is not None:
+                        mkt_logit = (h_pre - a_pre) * 3.1 + (0.24 if sport == "basketball" else 0.30)
+                        mkt_home = max(0.12, min(0.88, _sigmoid(mkt_logit)))
+                    else:
+                        mkt_home = max(0.15, min(0.85, p_elo))
                 mkt_away = 1.0 - mkt_home
+
+                if (1 if mkt_home >= 0.5 else 0) == actual:
+                    abl_mkt_hits += 1
+                abl_mkt_brier += (mkt_home - actual) ** 2
+
+                # CLV (Closing Line Value): Model predicted probability edge over vig-removed market line
+                model_pick_p = p_home if p_home >= 0.5 else (1.0 - p_home)
+                mkt_pick_p = mkt_home if p_home >= 0.5 else mkt_away
+                game_clv = (model_pick_p - mkt_pick_p) * 100.0
+                clv_sum += game_clv
+                if game_clv > 0:
+                    pos_clv_cnt += 1
+                if tier == "S":
+                    s_clv_sum += game_clv
+
+                # Simulated ROI on S-Tier and A-Tier high-conviction picks vs vig-removed market line
                 if tier in ("S", "A"):
                     if p_home >= 0.5 and (p_home - mkt_home) >= edge_threshold:
                         odds = (1.0 / max(0.10, mkt_home)) * 0.96
@@ -315,18 +343,30 @@ class SportsBacktester:
         # Show most recent 15 evaluated games first
         sample_logs.reverse()
 
-        # Build Academic Ablation Study comparison table
+        # Build Academic Ablation Study comparison table (including Market Baseline!)
         b1_acc = round(abl_elo_hits / n * 100.0, 1)
+        mkt_acc = round(abl_mkt_hits / n * 100.0, 1)
         b2_acc = round(abl_3f_hits / n * 100.0, 1)
         full_acc = round(accuracy, 1)
         s_acc = round(s_tier_acc, 1)
+        avg_clv = round(clv_sum / n, 2)
+        s_avg_clv = round(s_clv_sum / max(1, s_tier_total), 2) if s_tier_total > 0 else 0.0
+        pos_clv_rate = round(pos_clv_cnt / n * 100.0, 1)
+
         ablation_study = [
             {
-                "stage": "Baseline 1：純 Elo 評分（單因子基準）",
+                "stage": "Baseline 1：純 Elo 評分（單因子統計基準）",
                 "samples": scored_count,
                 "accuracy": b1_acc,
                 "brier_score": round(abl_elo_brier / n, 4),
                 "delta_vs_base": "0.0%",
+            },
+            {
+                "stage": "Market Baseline：去水市場隱含勝率基準線（收盤共識）",
+                "samples": scored_count,
+                "accuracy": mkt_acc,
+                "brier_score": round(abl_mkt_brier / n, 4),
+                "delta_vs_base": f"{mkt_acc - b1_acc:+.1f}%",
             },
             {
                 "stage": "Baseline 2：Elo + 主客場分拆 + B2B 疲勞（3 因子）",
@@ -343,11 +383,11 @@ class SportsBacktester:
                 "delta_vs_base": f"{full_acc - b1_acc:+.1f}%",
             },
             {
-                "stage": "Pro Gate：完整 7 因子 + 🔥 S 級高信心閘門（精選盤）",
+                "stage": "Pro Gate：完整 7 因子 + 🔥 S 級高信心閘門（超越市場精選盤）",
                 "samples": s_tier_total,
                 "accuracy": s_acc,
                 "brier_score": round(abl_s_brier / max(1, s_tier_total), 4) if s_tier_total > 0 else 0.0,
-                "delta_vs_base": f"{s_acc - b1_acc:+.1f}%" if s_tier_total > 0 else "-",
+                "delta_vs_base": f"{s_acc - mkt_acc:+.1f}% (vs 市場)" if s_tier_total > 0 else "-",
             },
         ]
 
@@ -359,6 +399,11 @@ class SportsBacktester:
             "warmup_matches": warmup,
             "metrics": {
                 "accuracy": full_acc,
+                "market_baseline_accuracy": mkt_acc,
+                "market_baseline_brier": round(abl_mkt_brier / n, 4),
+                "avg_clv_pct": avg_clv,
+                "s_tier_avg_clv_pct": s_avg_clv,
+                "positive_clv_rate_pct": pos_clv_rate,
                 "s_tier_accuracy": s_acc,
                 "s_tier_hits": s_tier_hits,
                 "s_tier_total": s_tier_total,

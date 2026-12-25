@@ -6,6 +6,7 @@ import copy
 import json
 import math
 import random
+import threading
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
@@ -620,6 +621,48 @@ ESPN_ABBR_ALIAS: Dict[str, Dict[str, str]] = {
 }
 
 
+def _spread_to_novig_home_prob(odds_obj: Optional[Dict[str, Any]], home_abbr: str, sport: str) -> Optional[float]:
+    """
+    Convert ESPN closing/pre-game odds (moneyline or point spread) into vig-removed
+    implied Home Win Probability (Market Baseline).
+    """
+    if not odds_obj or not isinstance(odds_obj, dict):
+        return None
+    # 1. Prefer vig-removed moneyline if present
+    h_ml = (odds_obj.get("homeTeamOdds") or {}).get("moneyLine")
+    a_ml = (odds_obj.get("awayTeamOdds") or {}).get("moneyLine")
+    if isinstance(h_ml, (int, float)) and isinstance(a_ml, (int, float)) and h_ml != 0 and a_ml != 0:
+        def ml_to_p(ml: float) -> float:
+            return (-ml / (-ml + 100.0)) if ml < 0 else (100.0 / (ml + 100.0))
+        ph_raw, pa_raw = ml_to_p(h_ml), ml_to_p(a_ml)
+        if ph_raw + pa_raw > 0:
+            return round(ph_raw / (ph_raw + pa_raw), 4)
+
+    # 2. Fallback to point spread logistic conversion
+    spread = odds_obj.get("spread")
+    if isinstance(spread, (int, float)):
+        # ESPN `spread` is from home team's perspective (negative = home favored)
+        scale = 5.8 if sport == "basketball" else (1.55 if sport == "baseball" else 1.25)
+        p_home = 1.0 / (1.0 + math.exp(max(-12.0, min(12.0, float(spread) / scale))))
+        return round(max(0.05, min(0.95, p_home)), 4)
+
+    # 3. Parse text details like "SA -5.5" or "BOS -6.5"
+    details = (odds_obj.get("details") or "").strip()
+    parts = details.split()
+    if len(parts) == 2:
+        fav_abbr, num_str = parts[0].upper(), parts[1]
+        try:
+            sp_val = float(num_str)
+            # If away team is listed as favorite, home spread is +abs(sp_val)
+            home_sp = sp_val if fav_abbr == home_abbr.upper() else abs(sp_val)
+            scale = 5.8 if sport == "basketball" else (1.55 if sport == "baseball" else 1.25)
+            p_home = 1.0 / (1.0 + math.exp(max(-12.0, min(12.0, home_sp / scale))))
+            return round(max(0.05, min(0.95, p_home)), 4)
+        except ValueError:
+            pass
+    return None
+
+
 def _pregame_win_rate(record_str: str, won: bool, is_draw: bool) -> Optional[float]:
     """Compute leak-free pre-game season win rate by subtracting the game's own result from post-game record."""
     if not record_str or "-" not in record_str:
@@ -684,9 +727,9 @@ def _format_taipei_time(iso_utc: str) -> tuple[str, str]:
 
 
 class SportsDataFetcher:
-    """Unified sports data interface with live ESPN API sync and local fallback cache."""
+    """Unified sports data interface with non-blocking live ESPN sync and local cache fallback."""
 
-    def __init__(self) -> None:
+    def __init__(self, blocking_startup_sync: bool = False) -> None:
         self._teams: Dict[str, Dict[str, Dict[str, Any]]] = copy.deepcopy(BUILTIN_TEAMS)
         self._live_schedules: Dict[str, List[Dict[str, Any]]] = {
             "basketball": [],
@@ -706,22 +749,35 @@ class SportsDataFetcher:
         }
         self._update_counter: int = 0
         self._load_cache_if_exists()
-        # Immediately try syncing live ESPN schedules & real injuries on startup
+        if blocking_startup_sync:
+            self._sync_all_live()
+        else:
+            # Non-blocking warm-up so Render/FastAPI boots instantly (<0.2s cold start)
+            threading.Thread(target=self._sync_all_live, daemon=True).start()
+
+    def _sync_all_live(self) -> None:
         for sp in ("basketball", "baseball", "soccer"):
             self.fetch_public_api_snapshot(sp, timeout=4.0)
         self.fetch_real_injuries("basketball", timeout=4.5)
+        self._save_cache()
 
     def _load_cache_if_exists(self) -> None:
         if CACHE_FILE_PATH.exists():
             try:
                 cached = json.loads(CACHE_FILE_PATH.read_text(encoding="utf-8"))
                 if isinstance(cached, dict) and "teams" in cached:
-                    # Merge safely while preserving schema
                     for sport, teams in cached["teams"].items():
                         if sport in self._teams:
                             for tid, tdata in teams.items():
                                 if tid in self._teams[sport]:
                                     self._teams[sport][tid].update(tdata)
+                                else:
+                                    self._teams[sport][tid] = tdata
+                    if isinstance(cached.get("live_schedules"), dict):
+                        for sp, games in cached["live_schedules"].items():
+                            if sp in self._live_schedules and games:
+                                self._live_schedules[sp] = games
+                                self._data_source_status[sp] = cached.get("data_source_status", {}).get(sp, "live_api")
                     self._last_sync_at = cached.get("last_sync_at", self._last_sync_at)
             except Exception:
                 pass
@@ -730,6 +786,7 @@ class SportsDataFetcher:
         payload = {
             "last_sync_at": self._last_sync_at,
             "data_source_status": self._data_source_status,
+            "live_schedules": self._live_schedules,
             "teams": self._teams,
         }
         try:
@@ -972,11 +1029,13 @@ class SportsDataFetcher:
 
                 start_tw, day_tag = _format_taipei_time(ev.get("date", ""))
                 odds_list = comp.get("odds") or []
+                odds_first = odds_list[0] if (odds_list and isinstance(odds_list[0], dict)) else None
                 market_line = ""
-                if odds_list and isinstance(odds_list[0], dict):
-                    det = odds_list[0].get("details") or ""
-                    ou = odds_list[0].get("overUnder")
+                if odds_first:
+                    det = odds_first.get("details") or ""
+                    ou = odds_first.get("overUnder")
                     market_line = f"{det} · O/U {ou}" if (det and ou) else (det or (f"O/U {ou}" if ou else ""))
+                mkt_home_prob = _spread_to_novig_home_prob(odds_first, home_c["team"]["abbreviation"], sport)
                 parsed_games.append(
                     {
                         "event_id": ev.get("id", f"{h_id}-{a_id}"),
@@ -986,6 +1045,7 @@ class SportsDataFetcher:
                         "status": (ev.get("status", {}).get("type") or {}).get("shortDetail", "Scheduled"),
                         "venue": venue_name or self._teams[sport][h_id]["venue"]["name"],
                         "market_line": market_line,
+                        "market_home_prob": round(mkt_home_prob * 100.0, 1) if mkt_home_prob is not None else None,
                         "home_id": h_id,
                         "home_zh": self._teams[sport][h_id]["zh_name"],
                         "home_record": self._teams[sport][h_id]["record"],
@@ -1216,6 +1276,9 @@ class SportsDataFetcher:
                             h_won = h_score > a_score
                             h_rec_str = ((h.get("records") or [{}])[0]).get("summary", "")
                             a_rec_str = ((a.get("records") or [{}])[0]).get("summary", "")
+                            odds_list = comp.get("odds") or []
+                            odds_first = odds_list[0] if (odds_list and isinstance(odds_list[0], dict)) else None
+                            mkt_p = _spread_to_novig_home_prob(odds_first, h_raw, sport)
                             real_games.append(
                                 {
                                     "match_id": f"REAL-{sport[:3].upper()}-{eid}",
@@ -1232,6 +1295,7 @@ class SportsDataFetcher:
                                     "is_draw": is_draw,
                                     "home_pre_wr": _pregame_win_rate(h_rec_str, h_won, is_draw),
                                     "away_pre_wr": _pregame_win_rate(a_rec_str, (not h_won) and (not is_draw), is_draw),
+                                    "market_home_prob": mkt_p,
                                 }
                             )
                     except Exception:

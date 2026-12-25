@@ -595,8 +595,8 @@ async function loadTomorrowBoard() {
             <span>第 ${idx + 1} 關 · [${l.day_tag}] ${l.start_time_tw}</span>
             <span class="status-tag ${l.tier === "S" ? "st-Active" : l.tier === "A" ? "st-Questionable" : "st-Out"}">${l.tier} 級</span>
           </div>
-          <div class="leg-pick">推薦勝方：${l.pick_team_zh} (${l.pick_prob}%)</div>
-          <div class="leg-match">主：${l.home_zh} (${l.home_record}) vs 客：${l.away_zh} (${l.away_record})</div>
+          <div class="leg-pick">推薦勝方：${escapeHtml(l.pick_team_zh)} (${l.pick_prob}%)${l.clv_pct !== null && l.clv_pct !== undefined ? ` · <small style="color:${l.clv_pct >= 0 ? "var(--success)" : "var(--warning)"}">CLV ${l.clv_pct >= 0 ? "+" : ""}${l.clv_pct}%</small>` : ""}</div>
+          <div class="leg-match">主：${escapeHtml(l.home_zh)} (${escapeHtml(l.home_record)}) vs 客：${escapeHtml(l.away_zh)} (${escapeHtml(l.away_record)})${l.market_line ? ` · <span style="color:var(--success)">${escapeHtml(l.market_line)}</span>` : ""}</div>
           <div class="leg-reason">${l.key_reason}</div>
         </div>`
       )
@@ -713,12 +713,12 @@ async function loadBacktest() {
     m.s_tier_total > 0 ? `${m.s_tier_accuracy}% (${m.s_tier_hits}/${m.s_tier_total})` : "本區間無 S 級盤";
 
   document.getElementById("backtest-kpis").innerHTML = `
-    <div class="kpi-box" style="border-color:rgba(16,185,129,0.55)"><span>🔥 S 級黃金精選盤準確率</span><strong style="color:var(--success)">${sTierText}</strong></div>
-    <div class="kpi-box"><span>全場次無篩選準確率</span><strong>${m.accuracy}% (${data.total_matches} 場)</strong></div>
-    <div class="kpi-box"><span>Brier Score (越低越佳)</span><strong>${m.brier_score}</strong></div>
+    <div class="kpi-box" style="border-color:rgba(0,255,157,0.55)"><span>🔥 S 級黃金精選盤準確率</span><strong style="color:var(--success)">${sTierText}</strong></div>
+    <div class="kpi-box"><span>市場基準線準確率 (去水)</span><strong>${m.market_baseline_accuracy ?? "--"}% (Brier ${m.market_baseline_brier ?? "--"})</strong></div>
+    <div class="kpi-box"><span>平均 CLV (對收盤線優勢)</span><strong style="color:${(m.avg_clv_pct ?? 0) >= 0 ? "var(--success)" : "var(--warning)"}">${(m.avg_clv_pct ?? 0) >= 0 ? "+" : ""}${m.avg_clv_pct ?? 0}%</strong></div>
+    <div class="kpi-box"><span>S 級平均 CLV</span><strong style="color:var(--primary)">${(m.s_tier_avg_clv_pct ?? 0) >= 0 ? "+" : ""}${m.s_tier_avg_clv_pct ?? 0}%</strong></div>
+    <div class="kpi-box"><span>全場次準確率 / Brier</span><strong>${m.accuracy}% · ${m.brier_score}</strong></div>
     <div class="kpi-box"><span>高信心盤 ROI</span><strong style="color:${m.roi_pct >= 0 ? "var(--success)" : "var(--danger)"}">${m.roi_pct >= 0 ? "+" : ""}${m.roi_pct}%</strong></div>
-    <div class="kpi-box"><span>A 級優勢盤準確率</span><strong>${m.a_tier_accuracy}% (n=${m.a_tier_total})</strong></div>
-    <div class="kpi-box"><span>Log-Loss</span><strong>${m.log_loss}</strong></div>
   `;
 
   // Confusion Matrix
@@ -733,18 +733,19 @@ async function loadBacktest() {
   // SVG Calibration Curve
   renderCalibrationSVG(data.calibration_curve);
 
-  // Academic Ablation Study Table
+  // Academic Ablation Study Table (includes Market Baseline!)
   const ablBody = document.getElementById("ablation-study-body");
   if (ablBody && data.ablation_study) {
+    const lastIdx = data.ablation_study.length - 1;
     ablBody.innerHTML = data.ablation_study
       .map(
         (row, idx) => `
-      <tr style="${idx === 3 ? "background:rgba(0,255,157,0.08)" : ""}">
-        <td><strong>${row.stage}</strong></td>
+      <tr style="${idx === lastIdx ? "background:rgba(0,255,157,0.10)" : idx === 1 ? "background:rgba(0,245,255,0.06)" : ""}">
+        <td><strong>${escapeHtml(row.stage)}</strong></td>
         <td>${row.samples} 場</td>
-        <td><strong style="color:${idx === 3 ? "var(--success)" : "#fff"}">${row.accuracy}%</strong></td>
+        <td><strong style="color:${idx === lastIdx ? "var(--success)" : idx === 1 ? "var(--primary)" : "#fff"}">${row.accuracy}%</strong></td>
         <td>${row.brier_score}</td>
-        <td><strong>${row.delta_vs_base}</strong></td>
+        <td><strong>${escapeHtml(row.delta_vs_base)}</strong></td>
       </tr>`
       )
       .join("");
@@ -880,14 +881,64 @@ function renderCalibrationSVG(bins) {
 // ---------------------------------------------------------------------------
 async function loadVault() {
   const v = await api("/api/vault");
+  const dbEl = document.getElementById("vault-db-backend");
+  if (dbEl && v.db_backend) {
+    dbEl.textContent = `儲存引擎：${v.db_backend.label} ｜ 壓縮：${v.compression}`;
+  }
+
   document.getElementById("vault-kpis").innerHTML = `
     <div class="kpi-box"><span>累計預測紀錄</span><strong>${v.total_predictions}</strong></div>
     <div class="kpi-box"><span>歷史命中率</span><strong style="color:var(--success)">${v.hit_rate}%</strong></div>
     <div class="kpi-box"><span>黃金命中盤</span><strong>${v.verified_hits_count}</strong></div>
     <div class="kpi-box"><span>失準復盤數</span><strong style="color:var(--danger)">${v.post_mortem_count}</strong></div>
     <div class="kpi-box"><span>平均 Brier Score</span><strong>${v.avg_brier_score}</strong></div>
-    <div class="kpi-box"><span>zlib 資料庫大小</span><strong>${v.db_size_kb} KB</strong></div>
+    <div class="kpi-box"><span>資料庫狀態</span><strong>${v.db_backend?.persistent_cloud ? "Turso 雲端" : `${v.db_size_kb} KB`}</strong></div>
   `;
+
+  // Render Statistical Brake & Shadow Mode Governance Panel
+  const gov = v.governance;
+  if (gov) {
+    const metaEl = document.getElementById("governance-meta");
+    if (metaEl) {
+      metaEl.textContent = `防過度擬合保護：單一運動須滿 ${gov.min_samples_for_adaptation} 場始可提案微調 ｜ 單次幅度上限 ±${gov.max_single_step_pct}% ｜ 總偏移上限 ±${gov.max_total_drift_pct}% ｜ 影子測試期 ${gov.shadow_eval_window} 場`;
+    }
+    const brakeBox = document.getElementById("vault-brake-box");
+    if (brakeBox) {
+      brakeBox.innerHTML =
+        `<h4 style="margin:0 0 8px;color:var(--primary)">📊 各運動統計煞車進度（樣本門檻）</h4>` +
+        gov.brake_by_sport
+          .map((b) => {
+            const pct = Math.min(100, Math.round((b.samples / Math.max(1, b.min_required)) * 100));
+            return `
+              <div class="cause-row">
+                <div style="display:flex;justify-content:space-between">
+                  <span><strong>${escapeHtml(b.sport)}</strong> · 學習率衰減 η=${b.lr_decay}</span>
+                  <span>${b.samples}/${b.min_required} 場 (${b.unlocked ? '<strong style="color:var(--success)">🔓 已達門檻</strong>' : '<strong style="color:var(--warning)">🛑 煞車鎖定中</strong>'})</span>
+                </div>
+                <div class="cause-bar-bg"><div class="cause-bar-fill" style="width:${pct}%"></div></div>
+              </div>`;
+          })
+          .join("");
+    }
+    const shadowBox = document.getElementById("vault-shadow-box");
+    if (shadowBox) {
+      const exps = gov.shadow_experiments || [];
+      shadowBox.innerHTML =
+        `<h4 style="margin:0 0 8px;color:var(--magenta)">🧪 影子測試實驗室 (Shadow Mode A/B)</h4>` +
+        (exps.length
+          ? exps
+              .map(
+                (e) => `
+              <div class="vault-item ${e.status === "promoted" ? "hit" : ""}">
+                <strong>${escapeHtml(e.sport)}</strong> · 狀態：<span class="status-tag ${e.status === "promoted" ? "st-Active" : e.status === "observing" ? "st-Questionable" : "st-Out"}">${escapeHtml(e.status)}</span> (${e.eval_samples}/${e.eval_target} 場)<br/>
+                <span class="muted-sm">${escapeHtml(e.rationale)}</span><br/>
+                <span class="muted-sm">線上 Brier: <strong>${e.prod_avg_brier ?? "-"}</strong> vs 影子 Brier: <strong>${e.shadow_avg_brier ?? "-"}</strong></span>
+              </div>`
+              )
+              .join("")
+          : `<div class="muted-sm">目前各運動尚在累積統計煞車樣本（滿 ${gov.min_samples_for_adaptation} 場自動啟動影子對照測試），保護線上模型不受短期爆冷過度擬合。</div>`);
+    }
+  }
 
   const maxCause = Math.max(1, ...(v.cause_breakdown.map((c) => c.count) || [1]));
   document.getElementById("vault-causes").innerHTML =

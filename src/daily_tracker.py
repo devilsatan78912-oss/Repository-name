@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import math
-import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from src.config import VAULT_DB_PATH
 from src.data_fetcher import SportsDataFetcher
+from src.db import DatabaseClient
 from src.knowledge_vault import KnowledgeVault
 from src.math_engine import SportsMathEngine
 
@@ -32,13 +32,11 @@ class DailyPredictionTracker:
 
     def __init__(self, db_path: Path = VAULT_DB_PATH) -> None:
         self.db_path = db_path
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.db = DatabaseClient(local_db_path=db_path)
         self._init_db()
 
-    def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path))
-        conn.row_factory = sqlite3.Row
-        return conn
+    def _connect(self):
+        return self.db.connect()
 
     def _init_db(self) -> None:
         with self._connect() as conn:
@@ -153,7 +151,13 @@ class DailyPredictionTracker:
                     pick_prob = a_p
 
                 tier = pred["signal_tier"]["grade"]
-                # Extract top driving factor for concise card explanation
+                # Compute CLV vs real ESPN vig-removed market implied probability when available
+                mkt_home_p = g.get("market_home_prob")
+                clv_pct = None
+                if mkt_home_p is not None:
+                    mkt_pick_p = mkt_home_p if pick_side == "home" else round(100.0 - mkt_home_p, 1)
+                    clv_pct = round(pick_prob - mkt_pick_p, 1)
+
                 top_f = max(pred["factor_contributions"].items(), key=lambda kv: abs(kv[1]))
                 item = {
                     "event_id": str(g["event_id"]),
@@ -161,6 +165,9 @@ class DailyPredictionTracker:
                     "day_tag": g.get("day_tag", "明日"),
                     "start_time_tw": g["start_time_tw"],
                     "venue": g.get("venue", home["venue"]["name"]),
+                    "market_line": g.get("market_line", ""),
+                    "market_home_prob": mkt_home_p,
+                    "clv_pct": clv_pct,
                     "home_id": home["id"],
                     "home_zh": home["zh_name"],
                     "home_record": home["record"],

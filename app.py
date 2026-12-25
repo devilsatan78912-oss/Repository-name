@@ -106,6 +106,7 @@ def get_meta() -> Dict[str, Any]:
             "csp_enabled": True,
             "rate_limit_enabled": True,
         },
+        "database": vault.db.get_backend_info(),
     }
 
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" id="viewport-meta" content="width=device-width, initial-scale=1.0" />
   <title>Sports Win-Rate Analytics Platform | 多運動勝率數據量化系統</title>
-  <link rel="stylesheet" href="/static/styles.css?v=20261225v3" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261225v4" />
 </head>
 <body>
   <!-- 3D Cyberpunk Animated Background: 3D Grid + 60fps Neon Particle Network Canvas -->
@@ -416,8 +416,8 @@
       <section class="card">
         <div class="card-header">
           <div>
-            <h3>🧠 運動預測知識寶庫 (SQLite + zlib 壓縮儲存)</h3>
-            <p class="muted-sm">自動紀錄黃金命中盤、失準復盤原因，並回饋動態微調 math_engine.py 權重</p>
+            <h3>🧠 運動預測知識寶庫（支援 Turso 雲端永久資料庫 + zlib 壓縮）</h3>
+            <p id="vault-db-backend" class="muted-sm">自動紀錄黃金命中盤、失準復盤原因，並經統計煞車與影子測試驗證後進化權重</p>
           </div>
           <div class="inline-controls">
             <button id="btn-distill-vault" class="btn btn-accent btn-sm">✨ 一鍵執行 AI 復盤瘦身</button>
@@ -427,6 +427,19 @@
 
         <div id="vault-kpis" class="kpi-grid"></div>
         <div id="vault-distill-report" class="notice-box hidden"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3>🛡️ 統計煞車機制 &amp; 影子測試 (Anti-Overfitting &amp; Shadow Mode A/B)</h3>
+            <span id="governance-meta" class="muted-sm">滿 50 場始啟用微調 · 單次上限 ±1.5% · 須通過 14 場影子模式 Brier Score 驗證才取代線上權重</span>
+          </div>
+        </div>
+        <div id="vault-governance-grid" class="two-col">
+          <div id="vault-brake-box"></div>
+          <div id="vault-shadow-box"></div>
+        </div>
       </section>
 
       <div class="two-col">
@@ -545,6 +558,6 @@
     </div>
   </div>
 
-  <script src="/static/app.js?v=20261225v3"></script>
+  <script src="/static/app.js?v=20261225v4"></script>
 </body>
 </html>

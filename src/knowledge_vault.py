@@ -1,16 +1,23 @@
-"""Knowledge Vault: SQLite + zlib compressed storage for Verified Hits, Error Post-Mortems, and Self-Adaptive Rules."""
+"""Knowledge Vault: Cloud Turso / Local SQLite + zlib storage with Statistical Brake & Shadow Mode A/B Governance."""
 
 from __future__ import annotations
 
 import json
-import sqlite3
+import math
 import zlib
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from src.config import VAULT_DB_PATH
+from src.config import (
+    MAX_SINGLE_WEIGHT_STEP,
+    MAX_TOTAL_WEIGHT_DRIFT,
+    MIN_SAMPLES_FOR_ADAPTATION,
+    SHADOW_EVAL_WINDOW,
+    VAULT_DB_PATH,
+)
+from src.db import DatabaseClient
 
 
 def _utc_now() -> str:
@@ -28,27 +35,37 @@ def _decompress_json(blob: Optional[bytes]) -> Any:
     return json.loads(zlib.decompress(blob).decode("utf-8"))
 
 
+def _sigmoid(x: float) -> float:
+    return 1.0 / (1.0 + math.exp(-max(-20.0, min(20.0, x))))
+
+
 class KnowledgeVault:
-    """Persistent self-learning vault storing verified hits, error post-mortems, and adaptive weight rules."""
+    """
+    Persistent self-learning vault with institutional quant safeguards:
+    1. Cloud Turso Edge SQLite (or local SQLite fallback) + zlib compression.
+    2. Statistical Brake: requires >= MIN_SAMPLES_FOR_ADAPTATION samples, decaying learning rate,
+       and strict ±1.5% single-step clamping to prevent overfitting to short-term upsets.
+    3. Shadow Mode A/B Testing: candidate weight adjustments run virtually alongside production
+       weights for SHADOW_EVAL_WINDOW games and are ONLY promoted if shadow Brier Score beats
+       production Brier Score.
+    """
 
     ROOT_CAUSE_WEIGHT_ADJUSTMENTS: Dict[str, Dict[str, float]] = {
-        "賽前臨時輪休/傷兵未及時更新": {"injury_set": 0.035, "base_rating": -0.020, "schedule_fatigue": 0.012},
-        "主客場權重過高導致低估客隊": {"venue": -0.028, "home_away_split": -0.015, "base_rating": 0.022},
-        "背靠背賽程疲勞低估": {"schedule_fatigue": 0.032, "base_rating": -0.018},
-        "低比分賽事受突發紅牌/失誤影響": {"matchup_graph": 0.020, "venue": -0.015},
-        "近期戰術狀態轉移失真": {"markov_form": -0.025, "matchup_graph": 0.020},
-        "對位互剋低估關鍵防守壓制": {"matchup_graph": 0.030, "base_rating": -0.015},
+        "賽前臨時輪休/傷兵未及時更新": {"injury_set": 0.015, "base_rating": -0.010, "schedule_fatigue": 0.008},
+        "主客場權重過高導致低估客隊": {"venue": -0.014, "home_away_split": -0.008, "base_rating": 0.012},
+        "背靠背賽程疲勞低估": {"schedule_fatigue": 0.015, "base_rating": -0.010},
+        "低比分賽事受突發紅牌/失誤影響": {"matchup_graph": 0.010, "venue": -0.008},
+        "近期戰術狀態轉移失真": {"markov_form": -0.012, "matchup_graph": 0.010},
+        "對位互剋低估關鍵防守壓制": {"matchup_graph": 0.014, "base_rating": -0.008},
     }
 
     def __init__(self, db_path: Path = VAULT_DB_PATH) -> None:
         self.db_path = db_path
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.db = DatabaseClient(local_db_path=db_path)
         self._init_db()
 
-    def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path))
-        conn.row_factory = sqlite3.Row
-        return conn
+    def _connect(self):
+        return self.db.connect()
 
     def _init_db(self) -> None:
         with self._connect() as conn:
@@ -64,7 +81,7 @@ class KnowledgeVault:
                     actual_home_win INTEGER NOT NULL,
                     confidence REAL NOT NULL,
                     brier_error REAL NOT NULL,
-                    category TEXT NOT NULL, -- 'verified_hit' | 'error_postmortem' | 'standard'
+                    category TEXT NOT NULL,
                     root_cause TEXT,
                     lesson TEXT,
                     features_zlib BLOB NOT NULL
@@ -77,6 +94,18 @@ class KnowledgeVault:
                     rationale TEXT NOT NULL,
                     updated_at TEXT NOT NULL,
                     PRIMARY KEY (sport, factor_name)
+                );
+
+                CREATE TABLE IF NOT EXISTS shadow_experiments (
+                    sport TEXT PRIMARY KEY,
+                    status TEXT NOT NULL,            -- 'observing' | 'promoted' | 'rejected'
+                    candidate_deltas_json TEXT NOT NULL,
+                    rationale TEXT NOT NULL,
+                    eval_samples INTEGER NOT NULL DEFAULT 0,
+                    prod_brier_sum REAL NOT NULL DEFAULT 0.0,
+                    shadow_brier_sum REAL NOT NULL DEFAULT 0.0,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
                 );
 
                 CREATE TABLE IF NOT EXISTS vault_meta (
@@ -93,13 +122,14 @@ class KnowledgeVault:
         actual_home_win: int,
         explicit_cause: Optional[str] = None,
     ) -> tuple[str, str]:
-        """Automatically infer why a prediction missed based on factor contributions."""
         if explicit_cause:
             cause = explicit_cause
         else:
             contrib = prediction.get("factor_contributions", {})
             if abs(contrib.get("venue", 0.0)) >= 4.5:
                 cause = "主客場權重過高導致低估客隊"
+            elif abs(contrib.get("schedule_fatigue", 0.0)) >= 3.5:
+                cause = "背靠背賽程疲勞低估"
             elif abs(contrib.get("markov_form", 0.0)) >= 4.0:
                 cause = "近期戰術狀態轉移失真"
             elif abs(contrib.get("injury_set", 0.0)) < 1.0:
@@ -110,13 +140,166 @@ class KnowledgeVault:
                 cause = "對位互剋低估關鍵防守壓制"
 
         lesson_map = {
-            "賽前臨時輪休/傷兵未及時更新": "提高傷兵集合折損 (VORP + 組合懲罰) 權重，並強化賽前 30 分鐘排程監控。",
-            "主客場權重過高導致低估客隊": "下調主場環境加成權重，避免過度高估強勢主場對高 Elo 客隊的壓制。",
-            "低比分賽事受突發紅牌/失誤影響": "降低單場主場偏誤並強化球員對位圖與卜瓦松和局區間校準。",
+            "賽前臨時輪休/傷兵未及時更新": "提議微調傷兵集合折損權重（送入影子測試驗證，受 ±1.5% 統計煞車保護）。",
+            "主客場權重過高導致低估客隊": "提議收斂主場環境與主客分拆加成（需通過影子測試 Brier 驗證才上線）。",
+            "背靠背賽程疲勞低估": "提議調升 B2B 疲勞權重並強化強隊連戰過濾。",
+            "低比分賽事受突發紅牌/失誤影響": "降低單場主場偏誤並強化球員對位圖與卜瓦松和局校準。",
             "近期戰術狀態轉移失真": "適度收斂馬可夫鏈連勝動能權重，避免短樣本連勝過度外推。",
-            "對位互剋低估關鍵防守壓制": "調升有向加權圖互剋矩陣權重，放大核心對位鎖防影響力。",
+            "對位互剋低估關鍵防守壓制": "提議小幅調升有向加權圖互剋權重，經影子模式驗證後生效。",
         }
-        return cause, lesson_map.get(cause, "已記錄失準特徵並納入下一輪權重校準。")
+        return cause, lesson_map.get(cause, "已記錄失準特徵並納入統計煞車觀察池。")
+
+    def _evaluate_shadow_experiment(
+        self,
+        sport: str,
+        prediction: Dict[str, Any],
+        actual_home_win: int,
+        prod_brier: float,
+    ) -> None:
+        """
+        Evaluate active Shadow Mode candidate weights virtually on this finished game.
+        Auto-promotes candidate weights ONLY after SHADOW_EVAL_WINDOW games if shadow Brier < prod Brier.
+        """
+        with self._connect() as conn:
+            exp = conn.execute(
+                "SELECT * FROM shadow_experiments WHERE sport = ? AND status = 'observing'",
+                (sport,),
+            ).fetchone()
+            if not exp:
+                return
+
+            candidate_deltas: Dict[str, float] = json.loads(exp["candidate_deltas_json"])
+            factors = prediction.get("factors") or {}
+            # Re-score virtually using candidate delta shift on available factor scores
+            p_prod = max(0.02, min(0.98, prediction["probabilities"]["home_win"] / 100.0))
+            base_logit = math.log(p_prod / (1.0 - p_prod))
+            delta_logit = 0.0
+            for fname, d_w in candidate_deltas.items():
+                f_score = (factors.get(fname) or {}).get("score", 0.0)
+                delta_logit += d_w * float(f_score) * 2.35
+            p_shadow = max(0.02, min(0.98, _sigmoid(base_logit + delta_logit)))
+            shadow_brier = round((p_shadow - actual_home_win) ** 2, 4)
+
+            new_n = int(exp["eval_samples"]) + 1
+            new_prod_sum = float(exp["prod_brier_sum"]) + prod_brier
+            new_shadow_sum = float(exp["shadow_brier_sum"]) + shadow_brier
+            now = _utc_now()
+
+            if new_n >= SHADOW_EVAL_WINDOW:
+                avg_prod = new_prod_sum / new_n
+                avg_shadow = new_shadow_sum / new_n
+                if avg_shadow < avg_prod - 0.002:
+                    # Shadow beat Production! Promote bounded deltas to live adaptive_rules
+                    current_adj = self.get_adaptive_adjustments(sport)
+                    for fname, step in candidate_deltas.items():
+                        new_val = round(
+                            max(-MAX_TOTAL_WEIGHT_DRIFT, min(MAX_TOTAL_WEIGHT_DRIFT, current_adj.get(fname, 0.0) + step)),
+                            4,
+                        )
+                        rationale = (
+                            f"✅ 通過影子測試 ({new_n} 場：Shadow Brier {avg_shadow:.4f} < Prod {avg_prod:.4f}) 正式晉升 {step:+.3f}"
+                        )
+                        conn.execute(
+                            """
+                            INSERT OR REPLACE INTO adaptive_rules (sport, factor_name, weight_delta, rationale, updated_at)
+                            VALUES (?, ?, ?, ?, ?)
+                            """,
+                            (sport, fname, new_val, rationale, now),
+                        )
+                    conn.execute(
+                        """
+                        UPDATE shadow_experiments
+                        SET status = 'promoted', eval_samples = ?, prod_brier_sum = ?, shadow_brier_sum = ?, updated_at = ?
+                        WHERE sport = ?
+                        """,
+                        (new_n, round(new_prod_sum, 4), round(new_shadow_sum, 4), now, sport),
+                    )
+                else:
+                    conn.execute(
+                        """
+                        UPDATE shadow_experiments
+                        SET status = 'rejected', eval_samples = ?, prod_brier_sum = ?, shadow_brier_sum = ?, updated_at = ?
+                        WHERE sport = ?
+                        """,
+                        (new_n, round(new_prod_sum, 4), round(new_shadow_sum, 4), now, sport),
+                    )
+            else:
+                conn.execute(
+                    """
+                    UPDATE shadow_experiments
+                    SET eval_samples = ?, prod_brier_sum = ?, shadow_brier_sum = ?, updated_at = ?
+                    WHERE sport = ?
+                    """,
+                    (new_n, round(new_prod_sum, 4), round(new_shadow_sum, 4), now, sport),
+                )
+
+    def _propose_shadow_candidate(self, sport: str) -> None:
+        """
+        Statistical Brake + Learning Rate Decay:
+        - Requires >= MIN_SAMPLES_FOR_ADAPTATION total graded samples before proposing new candidate weights.
+        - Applies decaying learning rate eta = 1 / sqrt(N / MIN_SAMPLES) and clamps each step to ±MAX_SINGLE_WEIGHT_STEP.
+        - Writes proposal into `shadow_experiments` (observing) instead of mutating live production weights!
+        """
+        with self._connect() as conn:
+            total_row = conn.execute(
+                "SELECT COUNT(*) AS cnt FROM vault_records WHERE sport = ?",
+                (sport,),
+            ).fetchone()
+            total_n = int(total_row["cnt"]) if total_row else 0
+            if total_n < MIN_SAMPLES_FOR_ADAPTATION:
+                return
+
+            # Do not overwrite an actively observing shadow test
+            active_exp = conn.execute(
+                "SELECT 1 FROM shadow_experiments WHERE sport = ? AND status = 'observing'",
+                (sport,),
+            ).fetchone()
+            if active_exp:
+                return
+
+            err_rows = conn.execute(
+                """
+                SELECT root_cause FROM vault_records
+                WHERE sport = ? AND category = 'error_postmortem' AND root_cause IS NOT NULL
+                ORDER BY id DESC LIMIT 40
+                """,
+                (sport,),
+            ).fetchall()
+            if len(err_rows) < 5:
+                return
+
+            counts = Counter(r["root_cause"] for r in err_rows)
+            total_errs = sum(counts.values())
+            # Decaying learning rate to stabilize weights as sample size grows
+            lr_decay = 1.0 / math.sqrt(max(1.0, total_n / float(MIN_SAMPLES_FOR_ADAPTATION)))
+
+            deltas: Dict[str, float] = {}
+            for cause, cnt in counts.items():
+                ratio = cnt / max(1, total_errs)
+                for factor, step in self.ROOT_CAUSE_WEIGHT_ADJUSTMENTS.get(cause, {}).items():
+                    deltas[factor] = deltas.get(factor, 0.0) + step * ratio * lr_decay
+
+            clamped = {
+                k: round(max(-MAX_SINGLE_WEIGHT_STEP, min(MAX_SINGLE_WEIGHT_STEP, v)), 4)
+                for k, v in deltas.items()
+                if abs(v) >= 0.002
+            }
+            if not clamped:
+                return
+
+            top_cause = counts.most_common(1)[0][0]
+            now = _utc_now()
+            rationale = (
+                f"累積 {total_n} 場達統計門檻（學習率衰減 η={lr_decay:.2f}，主因：{top_cause}），進入 {SHADOW_EVAL_WINDOW} 場影子測試觀察"
+            )
+            conn.execute(
+                """
+                INSERT OR REPLACE INTO shadow_experiments
+                (sport, status, candidate_deltas_json, rationale, eval_samples, prod_brier_sum, shadow_brier_sum, created_at, updated_at)
+                VALUES (?, 'observing', ?, ?, 0, 0.0, 0.0, ?, ?)
+                """,
+                (sport, json.dumps(clamped, ensure_ascii=False), rationale, now, now),
+            )
 
     def record_outcome(
         self,
@@ -126,7 +309,7 @@ class KnowledgeVault:
         actual_home_win: int,
         explicit_cause: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Record a finished match into the vault and update adaptive rules if needed."""
+        """Record a finished match, update Shadow Mode A/B evaluation, and check Statistical Brake."""
         p_home = prediction["probabilities"]["home_win"] / 100.0
         confidence = float(prediction.get("confidence_index", 60.0))
         predicted_home_win = 1 if p_home >= 0.5 else 0
@@ -143,7 +326,7 @@ class KnowledgeVault:
             root_cause, lesson = self._diagnose_error(sport, prediction, actual_home_win, explicit_cause)
         else:
             category = "standard"
-            lesson = "常規命中樣本，持續累積校準統計。"
+            lesson = "常規命中樣本，持續累積統計門檻與校準數據。"
 
         matchup = f"{prediction['home_team']['zh_name']} vs {prediction['away_team']['zh_name']}"
         compressed_features = _compress_json(
@@ -151,8 +334,6 @@ class KnowledgeVault:
                 "factor_contributions": prediction.get("factor_contributions", {}),
                 "weights_used": prediction.get("weights_used", {}),
                 "venue_notes": prediction.get("factors", {}).get("venue", {}).get("notes", []),
-                "markov_home": prediction.get("factors", {}).get("markov_form", {}).get("home_markov", {}).get("current_state"),
-                "markov_away": prediction.get("factors", {}).get("markov_form", {}).get("away_markov", {}).get("current_state"),
             }
         )
 
@@ -180,8 +361,11 @@ class KnowledgeVault:
                 ),
             )
 
+        # Step 1: Score active Shadow Mode experiment if running
+        self._evaluate_shadow_experiment(sport, prediction, actual_home_win, brier_error)
+        # Step 2: Only propose a new Shadow Mode candidate when Statistical Brake (>= 50 samples) allows
         if category == "error_postmortem":
-            self._recompute_adaptive_rules(sport)
+            self._propose_shadow_candidate(sport)
 
         return {
             "match_id": match_id,
@@ -192,55 +376,8 @@ class KnowledgeVault:
             "lesson": lesson,
         }
 
-    def _recompute_adaptive_rules(self, sport: str) -> None:
-        """Aggregate error post-mortems for a sport and update bounded self-adaptive weight deltas."""
-        with self._connect() as conn:
-            rows = conn.execute(
-                """
-                SELECT root_cause FROM vault_records
-                WHERE sport = ? AND category = 'error_postmortem' AND root_cause IS NOT NULL
-                ORDER BY id DESC LIMIT 40
-                """,
-                (sport,),
-            ).fetchall()
-
-            if not rows:
-                return
-
-            counts = Counter(r["root_cause"] for r in rows)
-            total_errs = sum(counts.values())
-            deltas: Dict[str, float] = {
-                "base_rating": 0.0,
-                "venue": 0.0,
-                "schedule_fatigue": 0.0,
-                "home_away_split": 0.0,
-                "matchup_graph": 0.0,
-                "injury_set": 0.0,
-                "markov_form": 0.0,
-            }
-
-            for cause, cnt in counts.items():
-                ratio = cnt / max(1, total_errs)
-                for factor, step in self.ROOT_CAUSE_WEIGHT_ADJUSTMENTS.get(cause, {}).items():
-                    deltas[factor] += step * min(1.5, ratio * 2.0)
-
-            now = _utc_now()
-            top_cause = counts.most_common(1)[0][0]
-            for factor, delta in deltas.items():
-                bounded = round(max(-0.06, min(0.06, delta)), 4)
-                if abs(bounded) < 0.002:
-                    continue
-                rationale = f"依據近 {total_errs} 筆失準復盤（主因：{top_cause}）自動微調 {bounded:+.3f}"
-                conn.execute(
-                    """
-                    INSERT OR REPLACE INTO adaptive_rules (sport, factor_name, weight_delta, rationale, updated_at)
-                    VALUES (?, ?, ?, ?, ?)
-                    """,
-                    (sport, factor, bounded, rationale, now),
-                )
-
     def get_adaptive_adjustments(self, sport: str) -> Dict[str, float]:
-        """Return learned weight deltas for math_engine.py; empty dict on cold start."""
+        """Return Shadow-Mode-verified live weight deltas for math_engine.py; empty dict on cold start."""
         with self._connect() as conn:
             rows = conn.execute(
                 "SELECT factor_name, weight_delta FROM adaptive_rules WHERE sport = ?",
@@ -249,15 +386,15 @@ class KnowledgeVault:
         return {r["factor_name"]: float(r["weight_delta"]) for r in rows}
 
     def seed_initial_records_if_empty(self, fetcher: Any, engine: Any) -> int:
-        """Populate initial historical verified hits & post-mortems on first startup."""
         with self._connect() as conn:
-            count = conn.execute("SELECT COUNT(*) FROM vault_records").fetchone()[0]
+            row = conn.execute("SELECT COUNT(*) AS cnt FROM vault_records").fetchone()
+            count = int(row["cnt"]) if row else 0
         if count > 0:
             return 0
 
         inserted = 0
         for sport in ("basketball", "baseball", "soccer"):
-            hist = fetcher.get_historical_matches(sport, days=45)[:14]
+            hist = fetcher.get_historical_matches(sport, days=45)[:12]
             edges = fetcher.get_matchup_edges(sport)
             for m in hist:
                 home = fetcher.get_team(sport, m["home_id"])
@@ -274,7 +411,6 @@ class KnowledgeVault:
         return inserted
 
     def get_summary(self, sport: Optional[str] = None) -> Dict[str, Any]:
-        """Return full Knowledge Vault dashboard statistics, hits, post-mortems, and rules."""
         with self._connect() as conn:
             if sport:
                 rows = conn.execute(
@@ -285,9 +421,14 @@ class KnowledgeVault:
                     "SELECT * FROM adaptive_rules WHERE sport = ? ORDER BY sport, factor_name",
                     (sport.lower(),),
                 ).fetchall()
+                shadow_rows = conn.execute(
+                    "SELECT * FROM shadow_experiments WHERE sport = ?",
+                    (sport.lower(),),
+                ).fetchall()
             else:
                 rows = conn.execute("SELECT * FROM vault_records ORDER BY id DESC").fetchall()
                 rule_rows = conn.execute("SELECT * FROM adaptive_rules ORDER BY sport, factor_name").fetchall()
+                shadow_rows = conn.execute("SELECT * FROM shadow_experiments ORDER BY sport").fetchall()
 
             meta_row = conn.execute(
                 "SELECT value FROM vault_meta WHERE key = 'last_distillation'"
@@ -297,15 +438,17 @@ class KnowledgeVault:
         hits = sum(
             1
             for r in rows
-            if (1 if r["predicted_home_prob"] >= 50.0 else 0) == r["actual_home_win"]
+            if (1 if float(r["predicted_home_prob"]) >= 50.0 else 0) == int(r["actual_home_win"])
         )
-        avg_brier = round(sum(r["brier_error"] for r in rows) / max(1, total), 4)
+        avg_brier = round(sum(float(r["brier_error"]) for r in rows) / max(1, total), 4)
 
         verified_hits: List[Dict[str, Any]] = []
         post_mortems: List[Dict[str, Any]] = []
         cause_counter: Counter[str] = Counter()
+        sport_counts: Counter[str] = Counter()
 
         for r in rows:
+            sport_counts[r["sport"]] += 1
             item = {
                 "id": r["id"],
                 "match_id": r["match_id"],
@@ -328,7 +471,39 @@ class KnowledgeVault:
                 if len(post_mortems) < 12:
                     post_mortems.append(item)
 
-        db_size_kb = round(self.db_path.stat().st_size / 1024.0, 2) if self.db_path.exists() else 0.0
+        db_size_kb = (
+            round(self.db_path.stat().st_size / 1024.0, 2)
+            if (not self.db.is_cloud and self.db_path.exists())
+            else 0.0
+        )
+
+        shadow_list = []
+        for sr in shadow_rows:
+            n_eval = max(1, int(sr["eval_samples"]))
+            shadow_list.append(
+                {
+                    "sport": sr["sport"],
+                    "status": sr["status"],
+                    "candidate_deltas": json.loads(sr["candidate_deltas_json"]),
+                    "rationale": sr["rationale"],
+                    "eval_samples": int(sr["eval_samples"]),
+                    "eval_target": SHADOW_EVAL_WINDOW,
+                    "prod_avg_brier": round(float(sr["prod_brier_sum"]) / n_eval, 4) if int(sr["eval_samples"]) > 0 else None,
+                    "shadow_avg_brier": round(float(sr["shadow_brier_sum"]) / n_eval, 4) if int(sr["eval_samples"]) > 0 else None,
+                    "updated_at": sr["updated_at"],
+                }
+            )
+
+        brake_status = [
+            {
+                "sport": sp,
+                "samples": sport_counts[sp],
+                "min_required": MIN_SAMPLES_FOR_ADAPTATION,
+                "unlocked": sport_counts[sp] >= MIN_SAMPLES_FOR_ADAPTATION,
+                "lr_decay": round(1.0 / math.sqrt(max(1.0, sport_counts[sp] / float(MIN_SAMPLES_FOR_ADAPTATION))), 3),
+            }
+            for sp in ("basketball", "baseball", "soccer")
+        ]
 
         return {
             "total_predictions": total,
@@ -337,10 +512,17 @@ class KnowledgeVault:
             "verified_hits_count": sum(1 for r in rows if r["category"] == "verified_hit"),
             "post_mortem_count": sum(1 for r in rows if r["category"] == "error_postmortem"),
             "db_size_kb": db_size_kb,
-            "compression": "SQLite + zlib (level 6)",
-            "cause_breakdown": [
-                {"cause": c, "count": n} for c, n in cause_counter.most_common()
-            ],
+            "db_backend": self.db.get_backend_info(),
+            "compression": "Turso Edge SQLite / Local SQLite + zlib (level 6)",
+            "governance": {
+                "min_samples_for_adaptation": MIN_SAMPLES_FOR_ADAPTATION,
+                "max_single_step_pct": round(MAX_SINGLE_WEIGHT_STEP * 100, 1),
+                "max_total_drift_pct": round(MAX_TOTAL_WEIGHT_DRIFT * 100, 1),
+                "shadow_eval_window": SHADOW_EVAL_WINDOW,
+                "brake_by_sport": brake_status,
+                "shadow_experiments": shadow_list,
+            },
+            "cause_breakdown": [{"cause": c, "count": n} for c, n in cause_counter.most_common()],
             "verified_hits": verified_hits,
             "error_postmortems": post_mortems,
             "adaptive_rules": [
@@ -357,12 +539,6 @@ class KnowledgeVault:
         }
 
     def distill_and_prune(self, ai_analyst: Any = None) -> Dict[str, Any]:
-        """
-        Execute one-click Knowledge Vault distillation & pruning:
-        1. Prune low-signal 'standard' records beyond the latest 15 per sport.
-        2. Recompute adaptive rules across all sports.
-        3. Generate an AI (or structured rule-based) executive distillation summary.
-        """
         pruned_count = 0
         with self._connect() as conn:
             for sport in ("basketball", "baseball", "soccer"):
@@ -370,7 +546,7 @@ class KnowledgeVault:
                     """
                     SELECT id FROM vault_records
                     WHERE sport = ? AND category = 'standard'
-                    ORDER BY id DESC LIMIT -1 OFFSET 8
+                    ORDER BY id DESC LIMIT -1 OFFSET 15
                     """,
                     (sport,),
                 ).fetchall()
@@ -378,19 +554,17 @@ class KnowledgeVault:
                     ids = [(r["id"],) for r in stale]
                     conn.executemany("DELETE FROM vault_records WHERE id = ?", ids)
                     pruned_count += len(ids)
-            conn.execute("VACUUM")
+            if not self.db.is_cloud:
+                conn.execute("VACUUM")
 
         for sport in ("basketball", "baseball", "soccer"):
-            self._recompute_adaptive_rules(sport)
+            self._propose_shadow_candidate(sport)
 
         summary = self.get_summary()
         if ai_analyst is not None:
             report = ai_analyst.generate_vault_distillation(summary)
         else:
-            report = {
-                "provider": "rule_engine",
-                "summary": "已完成知識寶庫瘦身與規則重算。",
-            }
+            report = {"provider": "rule_engine", "summary": "已完成知識寶庫瘦身與統計煞車/影子測試檢核。"}
 
         distill_record = {
             "distilled_at": _utc_now(),
@@ -406,7 +580,6 @@ class KnowledgeVault:
         return distill_record
 
     def export_json(self) -> Dict[str, Any]:
-        """Export full decompressed Knowledge Vault snapshot as JSON-serializable dict."""
         summary = self.get_summary()
         summary["exported_at"] = _utc_now()
         return summary
