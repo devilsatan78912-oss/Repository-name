@@ -46,11 +46,13 @@ class WinRateScheduler:
         vault: KnowledgeVault,
         analyst: SportsAIAnalyst,
         interval_minutes: int = SCHEDULER_INTERVAL_MINUTES,
+        daily_tracker: Any = None,
     ) -> None:
         self.fetcher = fetcher
         self.engine = engine
         self.vault = vault
         self.analyst = analyst
+        self.daily_tracker = daily_tracker
         self.interval_minutes = max(1, interval_minutes)
 
         self._lock = threading.Lock()
@@ -193,6 +195,15 @@ class WinRateScheduler:
             self._latest_alerts = alerts
             self._latest_changes = changes
             self._latest_briefing = briefing
+
+            # Automatically grade yesterday's finished games & refresh tomorrow's board
+            if self.daily_tracker is not None:
+                for sp in ("basketball", "soccer"):
+                    try:
+                        self.daily_tracker.auto_grade_yesterday(sp, self.fetcher, self.engine, self.vault)
+                        self.daily_tracker.generate_tomorrow_board(sp, self.fetcher, self.engine, self.vault)
+                    except Exception:
+                        pass
 
             return self.get_status()
 

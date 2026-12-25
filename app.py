@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from src.ai_analyst import SportsAIAnalyst
 from src.backtester import SportsBacktester
 from src.config import APP_HOST, APP_PORT, SPORT_METADATA, STATIC_DIR
+from src.daily_tracker import DailyPredictionTracker
 from src.data_fetcher import SportsDataFetcher
 from src.knowledge_vault import KnowledgeVault
 from src.math_engine import SportsMathEngine
@@ -25,7 +26,8 @@ engine = SportsMathEngine()
 vault = KnowledgeVault()
 analyst = SportsAIAnalyst()
 backtester = SportsBacktester(fetcher, engine)
-scheduler = WinRateScheduler(fetcher, engine, vault, analyst)
+daily_tracker = DailyPredictionTracker()
+scheduler = WinRateScheduler(fetcher, engine, vault, analyst, daily_tracker=daily_tracker)
 
 
 @asynccontextmanager
@@ -101,6 +103,28 @@ def get_live_schedule(sport: str = Query("basketball", pattern="^(basketball|bas
         "source": fetcher.get_sync_meta()["sources"].get(sport, "local_fallback"),
         "games": fetcher.get_live_schedule(sport),
     }
+
+
+@app.get("/api/daily/tomorrow")
+def get_tomorrow_predictions(
+    sport: str = Query("basketball", pattern="^(basketball|baseball|soccer)$"),
+) -> Dict[str, Any]:
+    return daily_tracker.generate_tomorrow_board(sport, fetcher, engine, vault)
+
+
+@app.get("/api/daily/grading")
+def get_daily_grading(
+    sport: str = Query("basketball", pattern="^(basketball|baseball|soccer)$"),
+) -> Dict[str, Any]:
+    return daily_tracker.auto_grade_yesterday(sport, fetcher, engine, vault)
+
+
+@app.post("/api/daily/sync-grade")
+def sync_daily_grading(
+    sport: str = Query("basketball", pattern="^(basketball|baseball|soccer)$"),
+) -> Dict[str, Any]:
+    fetcher.fetch_public_api_snapshot(sport, timeout=4.0)
+    return daily_tracker.auto_grade_yesterday(sport, fetcher, engine, vault)
 
 
 @app.post("/api/predict")

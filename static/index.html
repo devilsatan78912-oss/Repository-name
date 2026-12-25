@@ -51,7 +51,9 @@
       </div>
 
       <nav class="nav-tabs" role="tablist">
-        <button class="tab-btn active" data-tab="predict">即時勝率儀表板</button>
+        <button class="tab-btn active" data-tab="predict">即時單場分析</button>
+        <button class="tab-btn" data-tab="tomorrow">🎯 明日預測 &amp; 3 關串關</button>
+        <button class="tab-btn" data-tab="grading">📋 每日對答案紀錄</button>
         <button class="tab-btn" data-tab="backtest">歷史回測驗證</button>
         <button class="tab-btn" data-tab="vault">知識寶庫與復盤</button>
       </nav>
@@ -197,6 +199,105 @@
           </div>
         </section>
       </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1B: TOMORROW PREDICTIONS & AUTO 3-LEG S-TIER PARLAY   -->
+    <!-- ========================================================= -->
+    <main id="tab-tomorrow" class="tab-panel">
+      <section class="card parlay-card">
+        <div class="card-header">
+          <div>
+            <h3>🎯 每日自動 3 關串關推薦（最高等級 S 級優先配單）</h3>
+            <p id="parlay-strategy-note" class="muted-sm">載入中...</p>
+          </div>
+          <div class="hero-badges">
+            <div class="metric-pill">
+              <span>3 關聯合過關機率</span>
+              <strong id="parlay-joint-prob">--%</strong>
+            </div>
+            <div class="metric-pill">
+              <span>平均信心指數</span>
+              <strong id="parlay-avg-conf">--</strong>
+            </div>
+          </div>
+        </div>
+        <div id="parlay-legs-grid" class="parlay-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3>📅 明日與近期全部賽事預測清單</h3>
+            <span id="tomorrow-meta" class="muted-sm"></span>
+          </div>
+          <button id="btn-refresh-tomorrow" class="btn btn-outline btn-sm">↻ 重新計算明日預測</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>開賽時間 (台北)</th>
+                <th>對戰組合 (主 vs 客)</th>
+                <th>盤口分級</th>
+                <th>模型推薦勝方</th>
+                <th>預測勝率</th>
+                <th>信心指數</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="tomorrow-board-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1C: DAILY AUTO-GRADING (YESTERDAY'S RESULTS & LOG)    -->
+    <!-- ========================================================= -->
+    <main id="tab-grading" class="tab-panel">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3>📋 每日自動對昨日答案與歷史戰績紀錄</h3>
+            <span id="grading-meta" class="badge badge-subtle">自動同步 ESPN 真實最終比分</span>
+          </div>
+          <button id="btn-sync-grade" class="btn btn-primary btn-sm">🔄 立即同步 ESPN 對答案</button>
+        </div>
+
+        <div id="grading-kpis" class="kpi-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h3>🎯 昨日 3 關串關自動對答案回顧</h3>
+          <span id="yesterday-parlay-status" class="badge"></span>
+        </div>
+        <div id="yesterday-parlay-grid" class="parlay-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h3>歷史每日對答案完整明細</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>對戰組合</th>
+                <th>分級</th>
+                <th>賽前預測勝方</th>
+                <th>預測勝率</th>
+                <th>ESPN 真實比分</th>
+                <th>實際勝方</th>
+                <th>對答案</th>
+              </tr>
+            </thead>
+            <tbody id="grading-records-body"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
 
     <!-- ========================================================= -->

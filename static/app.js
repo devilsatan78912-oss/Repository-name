@@ -332,6 +332,129 @@ async function recordManualOutcome(actualHomeWin) {
 }
 
 // ---------------------------------------------------------------------------
+// Tomorrow Predictions & Auto 3-Leg Parlay Tab
+// ---------------------------------------------------------------------------
+async function loadTomorrowBoard() {
+  const data = await api(`/api/daily/tomorrow?sport=${state.sport}`);
+  const parlay = data.parlay_3leg;
+
+  document.getElementById("parlay-strategy-note").textContent = parlay.strategy_note;
+  document.getElementById("parlay-joint-prob").textContent = `${parlay.joint_prob_pct}%`;
+  document.getElementById("parlay-avg-conf").textContent = `${parlay.avg_confidence} / 100`;
+  document.getElementById("tomorrow-meta").textContent =
+    `共掃描 ${data.total_games} 場即將開打賽事（其中最高等級 S 級 ${data.s_tier_count} 場），已自動存檔等待明日對答案`;
+
+  const legsEl = document.getElementById("parlay-legs-grid");
+  if (!parlay.legs || parlay.legs.length === 0) {
+    legsEl.innerHTML = `<div class="muted-sm">目前尚無可組成串關的即將開打賽程。</div>`;
+  } else {
+    legsEl.innerHTML = parlay.legs
+      .map(
+        (l, idx) => `
+        <div class="parlay-leg leg-${l.tier}">
+          <div class="leg-head">
+            <span>第 ${idx + 1} 關 · [${l.day_tag}] ${l.start_time_tw}</span>
+            <span class="status-tag ${l.tier === "S" ? "st-Active" : l.tier === "A" ? "st-Questionable" : "st-Out"}">${l.tier} 級</span>
+          </div>
+          <div class="leg-pick">推薦勝方：${l.pick_team_zh} (${l.pick_prob}%)</div>
+          <div class="leg-match">主：${l.home_zh} (${l.home_record}) vs 客：${l.away_zh} (${l.away_record})</div>
+          <div class="leg-reason">${l.key_reason}</div>
+        </div>`
+      )
+      .join("");
+  }
+
+  const tbody = document.getElementById("tomorrow-board-body");
+  tbody.innerHTML =
+    data.games
+      .map(
+        (g) => `
+      <tr>
+        <td><strong>[${g.day_tag}]</strong> ${g.start_time_tw}</td>
+        <td>主：${g.home_zh} (${g.home_record}) vs 客：${g.away_zh} (${g.away_record})</td>
+        <td><span class="status-tag ${g.tier === "S" ? "st-Active" : g.tier === "A" ? "st-Questionable" : "st-Out"}">${g.tier} 級</span></td>
+        <td><strong>${g.pick_team_zh}</strong></td>
+        <td>${g.pick_prob}%</td>
+        <td>${g.confidence}</td>
+        <td><button class="btn btn-xs btn-outline btn-jump-match" data-home="${g.home_id}" data-away="${g.away_id}">深度拆解 →</button></td>
+      </tr>`
+      )
+      .join("") || `<tr><td colspan="7" class="muted-sm">目前無即將開打賽程。</td></tr>`;
+
+  tbody.querySelectorAll(".btn-jump-match").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      document.getElementById("home-select").value = btn.dataset.home;
+      document.getElementById("away-select").value = btn.dataset.away;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      document.querySelector('.tab-btn[data-tab="predict"]').classList.add("active");
+      document.getElementById("tab-predict").classList.add("active");
+      await runPrediction();
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Daily Auto-Grading Tab (Yesterday's Results & History)
+// ---------------------------------------------------------------------------
+async function loadDailyGrading(forceSync = false) {
+  const url = forceSync
+    ? `/api/daily/sync-grade?sport=${state.sport}`
+    : `/api/daily/grading?sport=${state.sport}`;
+  const data = await api(url, forceSync ? { method: "POST" } : {});
+  const s = data.summary;
+
+  document.getElementById("grading-meta").textContent =
+    `最新完賽對答案日期：${data.latest_graded_date || "尚無"} ｜ 資料來源：${data.data_source === "live_espn_history" ? "🟢 ESPN 真實最終比分" : "🟡 備援模式"}`;
+
+  document.getElementById("grading-kpis").innerHTML = `
+    <div class="kpi-box"><span>昨日/最新日命中率</span><strong style="color:var(--success)">${s.yesterday_hit_rate}% (${s.yesterday_hits}/${s.yesterday_total})</strong></div>
+    <div class="kpi-box" style="border-color:rgba(16,185,129,0.5)"><span>累計 S 級命中率</span><strong style="color:var(--success)">${s.s_tier_hit_rate}% (${s.s_tier_hits}/${s.s_tier_total})</strong></div>
+    <div class="kpi-box"><span>昨日 3 關串關結果</span><strong style="color:${s.yesterday_parlay_swept ? "var(--success)" : "var(--warning)"}">${s.yesterday_parlay_hits}/${s.yesterday_parlay_legs} ${s.yesterday_parlay_swept ? "🔥 全過！" : ""}</strong></div>
+    <div class="kpi-box"><span>累計總對答案場數</span><strong>${s.total_graded} 場 (總命中 ${s.overall_hit_rate}%)</strong></div>
+  `;
+
+  const pBadge = document.getElementById("yesterday-parlay-status");
+  pBadge.textContent = s.yesterday_parlay_swept
+    ? `🏆 昨日 3 關串關全數過關 (${s.yesterday_parlay_hits}/${s.yesterday_parlay_legs})`
+    : `昨日 3 關過 ${s.yesterday_parlay_hits} / ${s.yesterday_parlay_legs} 關`;
+
+  const pGrid = document.getElementById("yesterday-parlay-grid");
+  pGrid.innerHTML =
+    (data.yesterday_parlay || [])
+      .map(
+        (r, idx) => `
+      <div class="parlay-leg leg-${r.tier}">
+        <div class="leg-head">
+          <span>第 ${idx + 1} 關 · ${r.game_date}</span>
+          <span class="status-tag ${r.is_hit ? "st-Active" : "st-Out"}">${r.is_hit ? "✅ 過關" : "❌ 倒關"}</span>
+        </div>
+        <div class="leg-pick">賽前預測：${r.pick_team_zh} (${r.pick_prob}% · ${r.tier} 級)</div>
+        <div class="leg-match">主：${r.home_zh} vs 客：${r.away_zh}</div>
+        <div class="leg-reason">ESPN 真實比分：<strong>${r.final_score}</strong>（實際勝方：${r.actual_winner_zh}）</div>
+      </div>`
+      )
+      .join("") || `<div class="muted-sm">尚無昨日串關紀錄。</div>`;
+
+  document.getElementById("grading-records-body").innerHTML =
+    data.records
+      .map(
+        (r) => `
+      <tr>
+        <td>${r.game_date}</td>
+        <td>主：${r.home_zh} vs 客：${r.away_zh}</td>
+        <td><span class="status-tag ${r.tier === "S" ? "st-Active" : r.tier === "A" ? "st-Questionable" : "st-Out"}">${r.tier} 級</span></td>
+        <td><strong>${r.pick_team_zh}</strong></td>
+        <td>${r.pick_prob}%</td>
+        <td><strong>${r.final_score || "-"}</strong></td>
+        <td>${r.actual_winner_zh || "-"}</td>
+        <td>${r.is_hit ? '<span class="status-tag st-Active">✅ 命中</span>' : '<span class="status-tag st-Out">❌ 失準</span>'}</td>
+      </tr>`
+      )
+      .join("") || `<tr><td colspan="8" class="muted-sm">尚無對答案紀錄。</td></tr>`;
+}
+
+// ---------------------------------------------------------------------------
 // Backtest Tab
 // ---------------------------------------------------------------------------
 async function loadBacktest() {
@@ -516,6 +639,12 @@ function bindEvents() {
       state.sport = btn.dataset.sport;
       await loadTeamsForSport(state.sport);
       await runPrediction();
+      if (document.getElementById("tab-tomorrow").classList.contains("active")) {
+        await loadTomorrowBoard();
+      }
+      if (document.getElementById("tab-grading").classList.contains("active")) {
+        await loadDailyGrading(false);
+      }
       if (document.getElementById("tab-backtest").classList.contains("active")) {
         await loadBacktest();
       }
@@ -530,6 +659,8 @@ function bindEvents() {
       btn.classList.add("active");
       const target = btn.dataset.tab;
       document.getElementById(`tab-${target}`).classList.add("active");
+      if (target === "tomorrow") await loadTomorrowBoard();
+      if (target === "grading") await loadDailyGrading(false);
       if (target === "backtest") await loadBacktest();
       if (target === "vault") await loadVault();
     });
@@ -551,6 +682,8 @@ function bindEvents() {
 
   document.getElementById("btn-log-home-win").addEventListener("click", () => recordManualOutcome(1));
   document.getElementById("btn-log-away-win").addEventListener("click", () => recordManualOutcome(0));
+  document.getElementById("btn-refresh-tomorrow").addEventListener("click", loadTomorrowBoard);
+  document.getElementById("btn-sync-grade").addEventListener("click", () => loadDailyGrading(true));
   document.getElementById("btn-run-backtest").addEventListener("click", loadBacktest);
   document.getElementById("btn-distill-vault").addEventListener("click", runVaultDistill);
 
