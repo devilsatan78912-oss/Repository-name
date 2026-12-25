@@ -488,6 +488,11 @@
 
       <div class="modal-grid">
         <div class="field">
+          <label for="cfg-admin-token">🔒 管理員保護密碼 (若於 Render 設定 ADMIN_ACCESS_TOKEN 時必填)</label>
+          <input id="cfg-admin-token" type="password" placeholder="僅管理員修改 AI Key / 復盤寫入時需填入（一般訪客免填）" />
+        </div>
+
+        <div class="field">
           <label for="cfg-provider">AI 引擎模式</label>
           <select id="cfg-provider">
             <option value="auto">自動偵測 (Auto — 優先使用已填入的 Key)</option>

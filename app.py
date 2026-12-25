@@ -6,19 +6,20 @@ from contextlib import asynccontextmanager
 from typing import Any, Dict, Optional
 
 import uvicorn
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src.ai_analyst import SportsAIAnalyst
 from src.backtester import SportsBacktester
-from src.config import APP_HOST, APP_PORT, SPORT_METADATA, STATIC_DIR
+from src.config import ADMIN_ACCESS_TOKEN, APP_HOST, APP_PORT, ENABLE_API_DOCS, SPORT_METADATA, STATIC_DIR
 from src.daily_tracker import DailyPredictionTracker
 from src.data_fetcher import SportsDataFetcher
 from src.knowledge_vault import KnowledgeVault
 from src.math_engine import SportsMathEngine
 from src.scheduler import WinRateScheduler
+from src.security import RateLimitMiddleware, SecurityHeadersMiddleware, verify_admin_token
 
 # Core singletons
 fetcher = SportsDataFetcher()
@@ -44,36 +45,43 @@ app = FastAPI(
     description="多運動勝率數據分析與預測系統（離散數學 + 知識寶庫 + 30 分鐘排程 + AI 簡報）",
     version="1.0.0",
     lifespan=lifespan,
+    docs_url="/docs" if ENABLE_API_DOCS else None,
+    redoc_url="/redoc" if ENABLE_API_DOCS else None,
+    openapi_url="/openapi.json" if ENABLE_API_DOCS else None,
 )
+
+# Security middlewares (OWASP HTTP headers, payload cap, per-IP sliding-window rate limiter)
+app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(RateLimitMiddleware)
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
 # ---------------------------------------------------------------------------
-# Request Schemas
+# Request Schemas (strict input validation)
 # ---------------------------------------------------------------------------
 
 class PredictRequest(BaseModel):
     sport: str = Field(..., pattern="^(basketball|baseball|soccer)$")
-    home_id: str
-    away_id: str
+    home_id: str = Field(..., pattern="^[A-Za-z0-9_-]{2,12}$")
+    away_id: str = Field(..., pattern="^[A-Za-z0-9_-]{2,12}$")
     use_vault_adaptive: bool = True
 
 
 class RecordOutcomeRequest(BaseModel):
     sport: str = Field(..., pattern="^(basketball|baseball|soccer)$")
-    home_id: str
-    away_id: str
+    home_id: str = Field(..., pattern="^[A-Za-z0-9_-]{2,12}$")
+    away_id: str = Field(..., pattern="^[A-Za-z0-9_-]{2,12}$")
     actual_home_win: int = Field(..., ge=0, le=1)
-    explicit_cause: Optional[str] = None
+    explicit_cause: Optional[str] = Field(default=None, max_length=120)
 
 
 class AIConfigRequest(BaseModel):
-    provider_mode: Optional[str] = "auto"
-    gemini_api_key: Optional[str] = None
-    gemini_model: Optional[str] = None
-    openai_api_key: Optional[str] = None
-    openai_model: Optional[str] = None
+    provider_mode: Optional[str] = Field(default="auto", pattern="^(auto|gemini|openai|rule_engine)$")
+    gemini_api_key: Optional[str] = Field(default=None, max_length=256)
+    gemini_model: Optional[str] = Field(default=None, max_length=64)
+    openai_api_key: Optional[str] = Field(default=None, max_length=256)
+    openai_model: Optional[str] = Field(default=None, max_length=64)
     test_connection: bool = True
 
 
@@ -93,6 +101,11 @@ def get_meta() -> Dict[str, Any]:
         "ai_status": analyst.get_provider_status(),
         "sync_meta": fetcher.get_sync_meta(),
         "scheduler": scheduler.get_status(),
+        "security": {
+            "admin_guard_enabled": bool(ADMIN_ACCESS_TOKEN),
+            "csp_enabled": True,
+            "rate_limit_enabled": True,
+        },
     }
 
 
@@ -162,7 +175,7 @@ def get_ai_config() -> Dict[str, Any]:
     return analyst.get_provider_status()
 
 
-@app.post("/api/ai/config")
+@app.post("/api/ai/config", dependencies=[Depends(verify_admin_token)])
 def update_ai_config(req: AIConfigRequest) -> Dict[str, Any]:
     status = analyst.update_config(
         provider_mode=req.provider_mode,
@@ -175,7 +188,7 @@ def update_ai_config(req: AIConfigRequest) -> Dict[str, Any]:
     return {"status": status, "test": test_result}
 
 
-@app.post("/api/ai/config/clear")
+@app.post("/api/ai/config/clear", dependencies=[Depends(verify_admin_token)])
 def clear_ai_config() -> Dict[str, Any]:
     return {"status": analyst.clear_keys()}
 
@@ -196,7 +209,7 @@ def get_vault_summary(sport: Optional[str] = Query(None)) -> Dict[str, Any]:
     return vault.get_summary(sport)
 
 
-@app.post("/api/vault/record")
+@app.post("/api/vault/record", dependencies=[Depends(verify_admin_token)])
 def record_vault_outcome(req: RecordOutcomeRequest) -> Dict[str, Any]:
     pred = predict_match(
         PredictRequest(sport=req.sport, home_id=req.home_id, away_id=req.away_id, use_vault_adaptive=True)
@@ -212,7 +225,7 @@ def record_vault_outcome(req: RecordOutcomeRequest) -> Dict[str, Any]:
     return {"recorded": res, "updated_weights": engine.get_effective_weights(req.sport, vault.get_adaptive_adjustments(req.sport))}
 
 
-@app.post("/api/vault/distill")
+@app.post("/api/vault/distill", dependencies=[Depends(verify_admin_token)])
 def distill_vault() -> Dict[str, Any]:
     return vault.distill_and_prune(ai_analyst=analyst)
 
@@ -231,7 +244,7 @@ def get_scheduler_status() -> Dict[str, Any]:
     return scheduler.get_status()
 
 
-@app.post("/api/scheduler/trigger")
+@app.post("/api/scheduler/trigger", dependencies=[Depends(verify_admin_token)])
 def trigger_scheduler_now() -> Dict[str, Any]:
     return scheduler.run_update_cycle(simulate_shift=True)
 

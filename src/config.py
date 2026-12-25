@@ -30,6 +30,12 @@ APP_PORT: int = int(os.getenv("PORT", os.getenv("APP_PORT", "8000")))
 SCHEDULER_INTERVAL_MINUTES: int = int(os.getenv("SCHEDULER_INTERVAL_MINUTES", "30"))
 SIGNIFICANT_DELTA_THRESHOLD: float = float(os.getenv("SIGNIFICANT_DELTA_THRESHOLD", "3.0"))
 
+# Security settings
+ADMIN_ACCESS_TOKEN: str = os.getenv("ADMIN_ACCESS_TOKEN", "").strip()
+ENABLE_API_DOCS: bool = os.getenv("ENABLE_API_DOCS", "false" if _IS_CLOUD else "true").strip().lower() == "true"
+RATE_LIMIT_PER_MIN: int = int(os.getenv("RATE_LIMIT_PER_MIN", "90"))
+RATE_LIMIT_AI_PER_MIN: int = int(os.getenv("RATE_LIMIT_AI_PER_MIN", "15"))
+
 # AI settings (never hardcoded; always loaded from environment)
 AI_PROVIDER: str = os.getenv("AI_PROVIDER", "auto").strip().lower()
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()

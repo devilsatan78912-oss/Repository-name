@@ -16,11 +16,20 @@ const FACTOR_LABELS = {
   markov_form: "近期戰術馬可夫鏈",
 };
 
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 async function api(url, options = {}) {
-  const res = await fetch(url, {
-    headers: { "Content-Type": "application/json" },
-    ...options,
-  });
+  const adminToken = sessionStorage.getItem("sw_admin_token") || "";
+  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+  if (adminToken) headers["X-Admin-Token"] = adminToken;
+  const res = await fetch(url, { ...options, headers });
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: res.statusText }));
     throw new Error(err.detail || "API Error");
@@ -78,6 +87,8 @@ function updateAIStatusBadge(aiStatus) {
 
 async function openAIConfigModal() {
   const cfg = await api("/api/ai/config");
+  const tokenEl = document.getElementById("cfg-admin-token");
+  if (tokenEl) tokenEl.value = sessionStorage.getItem("sw_admin_token") || "";
   document.getElementById("cfg-provider").value = cfg.configured_mode || "auto";
   document.getElementById("cfg-gemini-model").value = cfg.gemini_model || "gemini-2.0-flash";
   document.getElementById("cfg-openai-model").value = cfg.openai_model || "gpt-4o-mini";
@@ -92,6 +103,10 @@ async function openAIConfigModal() {
 async function saveAIConfig() {
   const btn = document.getElementById("btn-save-ai-config");
   const resBox = document.getElementById("ai-config-test-result");
+  const tokenVal = (document.getElementById("cfg-admin-token")?.value || "").trim();
+  if (tokenVal) {
+    sessionStorage.setItem("sw_admin_token", tokenVal);
+  }
   btn.disabled = true;
   btn.textContent = "⏳ 測試連線中...";
   try {
@@ -110,6 +125,10 @@ async function saveAIConfig() {
     resBox.textContent = res.test?.message || "設定已儲存。";
     document.getElementById("cfg-gemini-mask").textContent = res.status.gemini_key_masked ? `(已存：${res.status.gemini_key_masked})` : "";
     document.getElementById("cfg-openai-mask").textContent = res.status.openai_key_masked ? `(已存：${res.status.openai_key_masked})` : "";
+  } catch (err) {
+    resBox.classList.remove("hidden", "test-ok", "test-err");
+    resBox.classList.add("test-err");
+    resBox.textContent = err.message || "儲存失敗";
   } finally {
     btn.disabled = false;
     btn.textContent = "⚡ 儲存並測試連線";
@@ -287,12 +306,13 @@ function renderLiveSchedule(schedData) {
     .slice(0, 14)
     .map(
       (g, idx) => `
-      <button class="schedule-item ${idx === 0 ? "active" : ""}" data-home="${g.home_id}" data-away="${g.away_id}">
-        <div class="schedule-time"><strong>[${g.day_tag || "即將"}]</strong> ${g.start_time_tw}</div>
+      <button class="schedule-item ${idx === 0 ? "active" : ""}" data-home="${escapeHtml(g.home_id)}" data-away="${escapeHtml(g.away_id)}">
+        <div class="schedule-time"><strong>[${escapeHtml(g.day_tag || "即將")}]</strong> ${escapeHtml(g.start_time_tw)}</div>
         <div class="schedule-teams">
-          主：${g.home_zh} <span class="schedule-rec">(${g.home_record})</span><br/>
-          客：${g.away_zh} <span class="schedule-rec">(${g.away_record})</span>
+          主：${escapeHtml(g.home_zh)} <span class="schedule-rec">(${escapeHtml(g.home_record)})</span><br/>
+          客：${escapeHtml(g.away_zh)} <span class="schedule-rec">(${escapeHtml(g.away_record)})</span>
         </div>
+        ${g.market_line ? `<div class="muted-sm" style="font-size:0.72rem;color:#00ff9d;margin-top:3px">盤口：${escapeHtml(g.market_line)}</div>` : ""}
       </button>`
     )
     .join("");
@@ -420,13 +440,13 @@ function renderPrediction(p) {
     roster
       .map(
         (pl) => `
-      <div class="roster-item" title="${pl.injury_note || ""}">
+      <div class="roster-item" title="${escapeHtml(pl.injury_note || "")}">
         <span>
-          <strong>${pl.name}</strong>
-          <small class="muted-sm">${pl.pos} · VORP ${pl.vorp}${pl.from_espn_injury ? " · ESPN即時傷兵" : ""}</small>
-          ${pl.injury_note ? `<div class="muted-sm" style="font-size:0.74rem;color:#ff9ec4">${pl.injury_note}</div>` : ""}
+          <strong>${escapeHtml(pl.name)}</strong>
+          <small class="muted-sm">${escapeHtml(pl.pos)} · VORP ${escapeHtml(pl.vorp)}${pl.from_espn_injury ? " · ESPN即時傷兵" : ""}</small>
+          ${pl.injury_note ? `<div class="muted-sm" style="font-size:0.74rem;color:#ff9ec4">${escapeHtml(pl.injury_note)}</div>` : ""}
         </span>
-        <span class="status-tag st-${pl.status}">${pl.status}</span>
+        <span class="status-tag st-${escapeHtml(pl.status)}">${escapeHtml(pl.status)}</span>
       </div>`
       )
       .join("");

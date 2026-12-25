@@ -32,8 +32,9 @@ class KnowledgeVault:
     """Persistent self-learning vault storing verified hits, error post-mortems, and adaptive weight rules."""
 
     ROOT_CAUSE_WEIGHT_ADJUSTMENTS: Dict[str, Dict[str, float]] = {
-        "賽前臨時輪休/傷兵未及時更新": {"injury_set": 0.035, "base_rating": -0.020},
-        "主客場權重過高導致低估客隊": {"venue": -0.030, "base_rating": 0.020},
+        "賽前臨時輪休/傷兵未及時更新": {"injury_set": 0.035, "base_rating": -0.020, "schedule_fatigue": 0.012},
+        "主客場權重過高導致低估客隊": {"venue": -0.028, "home_away_split": -0.015, "base_rating": 0.022},
+        "背靠背賽程疲勞低估": {"schedule_fatigue": 0.032, "base_rating": -0.018},
         "低比分賽事受突發紅牌/失誤影響": {"matchup_graph": 0.020, "venue": -0.015},
         "近期戰術狀態轉移失真": {"markov_form": -0.025, "matchup_graph": 0.020},
         "對位互剋低估關鍵防守壓制": {"matchup_graph": 0.030, "base_rating": -0.015},
@@ -211,6 +212,8 @@ class KnowledgeVault:
             deltas: Dict[str, float] = {
                 "base_rating": 0.0,
                 "venue": 0.0,
+                "schedule_fatigue": 0.0,
+                "home_away_split": 0.0,
                 "matchup_graph": 0.0,
                 "injury_set": 0.0,
                 "markov_form": 0.0,

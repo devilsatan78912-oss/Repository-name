@@ -971,6 +971,12 @@ class SportsDataFetcher:
                 )
 
                 start_tw, day_tag = _format_taipei_time(ev.get("date", ""))
+                odds_list = comp.get("odds") or []
+                market_line = ""
+                if odds_list and isinstance(odds_list[0], dict):
+                    det = odds_list[0].get("details") or ""
+                    ou = odds_list[0].get("overUnder")
+                    market_line = f"{det} · O/U {ou}" if (det and ou) else (det or (f"O/U {ou}" if ou else ""))
                 parsed_games.append(
                     {
                         "event_id": ev.get("id", f"{h_id}-{a_id}"),
@@ -979,6 +985,7 @@ class SportsDataFetcher:
                         "day_tag": day_tag,
                         "status": (ev.get("status", {}).get("type") or {}).get("shortDetail", "Scheduled"),
                         "venue": venue_name or self._teams[sport][h_id]["venue"]["name"],
+                        "market_line": market_line,
                         "home_id": h_id,
                         "home_zh": self._teams[sport][h_id]["zh_name"],
                         "home_record": self._teams[sport][h_id]["record"],
