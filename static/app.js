@@ -149,6 +149,18 @@ function applyLayoutMode(mode) {
   const isMobile = mode === "mobile";
   document.body.classList.toggle("mobile-mode", isMobile);
   document.body.classList.toggle("desktop-mode", !isMobile);
+
+  // Dynamically adjust viewport meta on narrow mobile screens so desktop mode zooms out cleanly
+  const vp = document.getElementById("viewport-meta") || document.querySelector('meta[name="viewport"]');
+  if (vp) {
+    const isSmallScreen = window.screen && window.screen.width <= 820;
+    if (!isMobile && isSmallScreen) {
+      vp.setAttribute("content", "width=1180");
+    } else {
+      vp.setAttribute("content", "width=device-width, initial-scale=1.0");
+    }
+  }
+
   const btn = document.getElementById("btn-toggle-layout");
   if (btn) {
     btn.textContent = isMobile ? "🖥️ 切換電腦排版" : "📱 切換手機排版";

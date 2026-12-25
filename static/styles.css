@@ -715,8 +715,10 @@ select:focus, input:focus {
    DEDICATED MOBILE LAYOUT MODE (body.mobile-mode) — Spacious & Zero-Squish
    ===================================================================== */
 body.mobile-mode .app-shell {
-  max-width: 540px;
+  max-width: 460px;
   padding: 12px 12px 44px;
+  border-left: 1px solid rgba(0, 245, 255, 0.22);
+  border-right: 1px solid rgba(255, 0, 170, 0.22);
 }
 body.mobile-mode .topbar {
   flex-direction: column;
