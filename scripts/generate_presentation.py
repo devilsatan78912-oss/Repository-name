@@ -482,14 +482,14 @@ def build_presentation() -> Path:
 
     assets_dir = BASE_DIR / "docs" / "assets"
     img1 = assets_dir / "desktop_dashboard.jpg"
-    img2 = assets_dir / "factors_and_graph.jpg"
+    img2 = assets_dir / "tomorrow_parlay.jpg"
 
     # Left Frame: Desktop Cyberpunk 3D HUD + Live 13-Game Schedule
     add_rect(s6, 0.55, 1.76, 5.95, 3.88, fill_color=CARD_BG_ALT, border_color=CYAN, border_pt=1.8)
     if img1.exists():
         add_picture_fit(s6, img1, 0.55, 1.76, 5.95, 3.88, pad=0.07)
 
-    # Right Frame: Multi-Factor Breakdown + Directed Weighted Graph
+    # Right Frame: Tomorrow Predictions & Auto 3-Leg Parlay + Live CLV
     add_rect(s6, 6.83, 1.76, 5.95, 3.88, fill_color=CARD_BG_ALT, border_color=MAGENTA, border_pt=1.8)
     if img2.exists():
         add_picture_fit(s6, img2, 6.83, 1.76, 5.95, 3.88, pad=0.07)
@@ -503,8 +503,8 @@ def build_presentation() -> Path:
     )
     add_card(
         s6, 6.83, 5.80, 5.95, 1.14,
-        "右圖：量化因子拆解 & 有向加權圖互剋矩陣",
-        ["即時拆解主客隊淨優勢貢獻度與球員對位壓制權重，右上角內建 ⚡ AI API 設定中心與 3 關串關。"],
+        "右圖：明日預測總覽 & 自動 3 關串關 (含即時 CLV)",
+        ["自動依最高分級挑選 3 關組合並計算聯合過關機率與對收盤線優勢 (CLV)，右上角內建 ⚡ AI API 設定中心。"],
         accent=MAGENTA, title_size=13.5, body_size=11.5,
     )
 
