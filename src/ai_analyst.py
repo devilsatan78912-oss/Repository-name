@@ -17,27 +17,98 @@ from src.config import (
 
 
 class SportsAIAnalyst:
-    """Packages discrete math indicators into AI prompts; falls back cleanly when no API key is configured."""
+    """Packages discrete math indicators into AI prompts; supports runtime API key configuration."""
+
+    def __init__(self) -> None:
+        self.provider_mode: str = AI_PROVIDER
+        self.gemini_api_key: str = GEMINI_API_KEY
+        self.gemini_model: str = GEMINI_MODEL
+        self.openai_api_key: str = OPENAI_API_KEY
+        self.openai_model: str = OPENAI_MODEL
+
+    @staticmethod
+    def _mask_key(key: str) -> str:
+        if not key:
+            return ""
+        if len(key) <= 8:
+            return "*" * len(key)
+        return f"{key[:4]}...{key[-4:]}"
+
+    def update_config(
+        self,
+        provider_mode: Optional[str] = None,
+        gemini_api_key: Optional[str] = None,
+        gemini_model: Optional[str] = None,
+        openai_api_key: Optional[str] = None,
+        openai_model: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        if provider_mode is not None and provider_mode.strip().lower() in ("auto", "gemini", "openai", "rule_engine"):
+            self.provider_mode = provider_mode.strip().lower()
+        if gemini_api_key is not None and gemini_api_key.strip() != "":
+            self.gemini_api_key = gemini_api_key.strip()
+        if gemini_model is not None and gemini_model.strip() != "":
+            self.gemini_model = gemini_model.strip()
+        if openai_api_key is not None and openai_api_key.strip() != "":
+            self.openai_api_key = openai_api_key.strip()
+        if openai_model is not None and openai_model.strip() != "":
+            self.openai_model = openai_model.strip()
+        return self.get_provider_status()
+
+    def clear_keys(self) -> Dict[str, Any]:
+        self.gemini_api_key = ""
+        self.openai_api_key = ""
+        self.provider_mode = "auto"
+        return self.get_provider_status()
+
+    def test_connection(self) -> Dict[str, Any]:
+        active = self._resolve_provider()
+        if active == "rule_engine":
+            return {
+                "ok": False,
+                "provider": "rule_engine",
+                "message": "尚未填入有效的 Gemini 或 OpenAI API Key，目前維持內建規則引擎模式。",
+            }
+        res = self._call_llm(
+            "You are a connectivity test.",
+            "Reply with exactly: OK_CONNECTED",
+        )
+        if res:
+            return {
+                "ok": True,
+                "provider": res[0],
+                "message": f"✅ {res[0].upper()} API 連線成功！已啟用真實 AI 深度分析與異動簡報。",
+            }
+        return {
+            "ok": False,
+            "provider": active,
+            "message": f"❌ {active.upper()} API 連線失敗，請確認 API Key 是否正確或額度是否足夠。",
+        }
 
     def get_provider_status(self) -> Dict[str, Any]:
         active = self._resolve_provider()
         return {
-            "configured_mode": AI_PROVIDER,
+            "configured_mode": self.provider_mode,
             "active_provider": active,
-            "has_gemini_key": bool(GEMINI_API_KEY),
-            "has_openai_key": bool(OPENAI_API_KEY),
+            "has_gemini_key": bool(self.gemini_api_key),
+            "gemini_key_masked": self._mask_key(self.gemini_api_key),
+            "gemini_model": self.gemini_model,
+            "has_openai_key": bool(self.openai_api_key),
+            "openai_key_masked": self._mask_key(self.openai_api_key),
+            "openai_model": self.openai_model,
             "fallback_mode": active == "rule_engine",
         }
 
     def _resolve_provider(self) -> str:
-        if AI_PROVIDER == "gemini" and GEMINI_API_KEY:
+        if self.provider_mode == "gemini" and self.gemini_api_key:
             return "gemini"
-        if AI_PROVIDER == "openai" and OPENAI_API_KEY:
+        if self.provider_mode == "openai" and self.openai_api_key:
             return "openai"
-        if AI_PROVIDER == "auto":
-            if GEMINI_API_KEY:
+        if self.provider_mode == "rule_engine":
+            return "rule_engine"
+        if self.provider_mode == "auto":
+            if self.gemini_api_key:
                 return "gemini"
-            if OPENAI_API_KEY:
+            if self.openai_api_key:
                 return "openai"
         return "rule_engine"
 
@@ -47,7 +118,7 @@ class SportsAIAnalyst:
             try:
                 url = (
                     f"https://generativelanguage.googleapis.com/v1beta/models/"
-                    f"{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
+                    f"{self.gemini_model}:generateContent?key={self.gemini_api_key}"
                 )
                 payload = {
                     "contents": [
@@ -71,11 +142,11 @@ class SportsAIAnalyst:
             try:
                 url = "https://api.openai.com/v1/chat/completions"
                 headers = {
-                    "Authorization": f"Bearer {OPENAI_API_KEY}",
+                    "Authorization": f"Bearer {self.openai_api_key}",
                     "Content-Type": "application/json",
                 }
                 payload = {
-                    "model": OPENAI_MODEL,
+                    "model": self.openai_model,
                     "temperature": 0.35,
                     "messages": [
                         {"role": "system", "content": system_prompt},

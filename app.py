@@ -68,6 +68,15 @@ class RecordOutcomeRequest(BaseModel):
     explicit_cause: Optional[str] = None
 
 
+class AIConfigRequest(BaseModel):
+    provider_mode: Optional[str] = "auto"
+    gemini_api_key: Optional[str] = None
+    gemini_model: Optional[str] = None
+    openai_api_key: Optional[str] = None
+    openai_model: Optional[str] = None
+    test_connection: bool = True
+
+
 # ---------------------------------------------------------------------------
 # Routes
 # ---------------------------------------------------------------------------
@@ -146,6 +155,29 @@ def ai_analyze(req: PredictRequest) -> Dict[str, Any]:
     pred = predict_match(req)
     vault_summary = vault.get_summary(req.sport)
     return analyst.generate_pregame_briefing(pred, vault_summary)
+
+
+@app.get("/api/ai/config")
+def get_ai_config() -> Dict[str, Any]:
+    return analyst.get_provider_status()
+
+
+@app.post("/api/ai/config")
+def update_ai_config(req: AIConfigRequest) -> Dict[str, Any]:
+    status = analyst.update_config(
+        provider_mode=req.provider_mode,
+        gemini_api_key=req.gemini_api_key,
+        gemini_model=req.gemini_model,
+        openai_api_key=req.openai_api_key,
+        openai_model=req.openai_model,
+    )
+    test_result = analyst.test_connection() if req.test_connection else None
+    return {"status": status, "test": test_result}
+
+
+@app.post("/api/ai/config/clear")
+def clear_ai_config() -> Dict[str, Any]:
+    return {"status": analyst.clear_keys()}
 
 
 @app.get("/api/backtest")

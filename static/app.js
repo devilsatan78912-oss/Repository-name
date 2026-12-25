@@ -60,6 +60,90 @@ function updateSchedulerUI(sched) {
 async function loadMeta() {
   state.meta = await api("/api/meta");
   updateSchedulerUI(state.meta.scheduler);
+  updateAIStatusBadge(state.meta.ai_status);
+}
+
+function updateAIStatusBadge(aiStatus) {
+  if (!aiStatus) return;
+  const el = document.getElementById("top-ai-status");
+  if (!el) return;
+  if (aiStatus.active_provider === "gemini") {
+    el.textContent = "🟢 GEMINI 已連線";
+  } else if (aiStatus.active_provider === "openai") {
+    el.textContent = "🟢 OPENAI 已連線";
+  } else {
+    el.textContent = "🟡 規則模式";
+  }
+}
+
+async function openAIConfigModal() {
+  const cfg = await api("/api/ai/config");
+  document.getElementById("cfg-provider").value = cfg.configured_mode || "auto";
+  document.getElementById("cfg-gemini-model").value = cfg.gemini_model || "gemini-2.0-flash";
+  document.getElementById("cfg-openai-model").value = cfg.openai_model || "gpt-4o-mini";
+  document.getElementById("cfg-gemini-key").value = "";
+  document.getElementById("cfg-openai-key").value = "";
+  document.getElementById("cfg-gemini-mask").textContent = cfg.gemini_key_masked ? `(已存：${cfg.gemini_key_masked})` : "";
+  document.getElementById("cfg-openai-mask").textContent = cfg.openai_key_masked ? `(已存：${cfg.openai_key_masked})` : "";
+  document.getElementById("ai-config-test-result").classList.add("hidden");
+  document.getElementById("ai-config-modal").classList.remove("hidden");
+}
+
+async function saveAIConfig() {
+  const btn = document.getElementById("btn-save-ai-config");
+  const resBox = document.getElementById("ai-config-test-result");
+  btn.disabled = true;
+  btn.textContent = "⏳ 測試連線中...";
+  try {
+    const payload = {
+      provider_mode: document.getElementById("cfg-provider").value,
+      gemini_api_key: document.getElementById("cfg-gemini-key").value || null,
+      gemini_model: document.getElementById("cfg-gemini-model").value,
+      openai_api_key: document.getElementById("cfg-openai-key").value || null,
+      openai_model: document.getElementById("cfg-openai-model").value,
+      test_connection: true,
+    };
+    const res = await api("/api/ai/config", { method: "POST", body: JSON.stringify(payload) });
+    updateAIStatusBadge(res.status);
+    resBox.classList.remove("hidden", "test-ok", "test-err");
+    resBox.classList.add(res.test?.ok ? "test-ok" : "test-err");
+    resBox.textContent = res.test?.message || "設定已儲存。";
+    document.getElementById("cfg-gemini-mask").textContent = res.status.gemini_key_masked ? `(已存：${res.status.gemini_key_masked})` : "";
+    document.getElementById("cfg-openai-mask").textContent = res.status.openai_key_masked ? `(已存：${res.status.openai_key_masked})` : "";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "⚡ 儲存並測試連線";
+  }
+}
+
+async function clearAIKeys() {
+  const res = await api("/api/ai/config/clear", { method: "POST" });
+  updateAIStatusBadge(res.status);
+  document.getElementById("cfg-gemini-mask").textContent = "";
+  document.getElementById("cfg-openai-mask").textContent = "";
+  const resBox = document.getElementById("ai-config-test-result");
+  resBox.classList.remove("hidden", "test-ok", "test-err");
+  resBox.textContent = "已清除所有 API Key，切回內建規則引擎模式。";
+}
+
+function init3DTiltEffect() {
+  document.addEventListener("mousemove", (e) => {
+    const card = e.target.closest(".card");
+    if (!card || card.closest(".modal-backdrop")) return;
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(1100px) rotateX(${(-y * 3.2).toFixed(2)}deg) rotateY(${(x * 3.2).toFixed(2)}deg) translateZ(3px)`;
+  });
+  document.addEventListener(
+    "mouseleave",
+    (e) => {
+      if (e.target && e.target.classList && e.target.classList.contains("card")) {
+        e.target.style.transform = "";
+      }
+    },
+    true
+  );
 }
 
 async function loadTeamsForSport(sport) {
@@ -686,6 +770,21 @@ function bindEvents() {
   document.getElementById("btn-sync-grade").addEventListener("click", () => loadDailyGrading(true));
   document.getElementById("btn-run-backtest").addEventListener("click", loadBacktest);
   document.getElementById("btn-distill-vault").addEventListener("click", runVaultDistill);
+
+  // AI API Config Modal events
+  document.getElementById("btn-open-ai-modal").addEventListener("click", openAIConfigModal);
+  document.getElementById("btn-close-ai-modal").addEventListener("click", () => {
+    document.getElementById("ai-config-modal").classList.add("hidden");
+  });
+  document.getElementById("ai-config-modal").addEventListener("click", (e) => {
+    if (e.target.id === "ai-config-modal") {
+      document.getElementById("ai-config-modal").classList.add("hidden");
+    }
+  });
+  document.getElementById("btn-save-ai-config").addEventListener("click", saveAIConfig);
+  document.getElementById("btn-clear-ai-keys").addEventListener("click", clearAIKeys);
+
+  init3DTiltEffect();
 
   document.getElementById("btn-force-sync").addEventListener("click", async () => {
     const btn = document.getElementById("btn-force-sync");
