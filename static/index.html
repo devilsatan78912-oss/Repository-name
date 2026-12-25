@@ -61,6 +61,15 @@
     <!-- TAB 1: LIVE PREDICTION & DISCRETE MATH DASHBOARD          -->
     <!-- ========================================================= -->
     <main id="tab-predict" class="tab-panel active">
+      <!-- Live Real-World Schedule Quick Picker -->
+      <section class="card schedule-card">
+        <div class="card-header" style="margin-bottom:10px">
+          <h3>📅 即時真實賽程快選（點擊比賽直接載入對戰分析）</h3>
+          <span id="schedule-source-badge" class="badge badge-subtle">同步中...</span>
+        </div>
+        <div id="live-schedule-strip" class="schedule-strip"></div>
+      </section>
+
       <!-- Matchup Selector -->
       <section class="card selector-card">
         <div class="selector-grid">

@@ -100,6 +100,16 @@ class WinRateScheduler:
                 id="sports_30min_refresh",
                 replace_existing=True,
             )
+            # Daily rollover sync (00:05 and 08:00 Taipei time = 16:05 and 00:00 UTC)
+            # to guarantee next-day schedules are always fetched every single day.
+            self._scheduler.add_job(
+                self.run_update_cycle,
+                "cron",
+                hour="0,16",
+                minute=5,
+                id="sports_daily_nextday_sync",
+                replace_existing=True,
+            )
             self._scheduler.start()
         else:
             self._schedule_fallback_timer()

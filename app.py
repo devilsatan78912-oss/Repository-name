@@ -94,6 +94,15 @@ def list_teams(sport: str = Query("basketball", pattern="^(basketball|baseball|s
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@app.get("/api/schedule")
+def get_live_schedule(sport: str = Query("basketball", pattern="^(basketball|baseball|soccer)$")) -> Dict[str, Any]:
+    return {
+        "sport": sport,
+        "source": fetcher.get_sync_meta()["sources"].get(sport, "local_fallback"),
+        "games": fetcher.get_live_schedule(sport),
+    }
+
+
 @app.post("/api/predict")
 def predict_match(req: PredictRequest) -> Dict[str, Any]:
     if req.home_id.upper() == req.away_id.upper():

@@ -61,7 +61,10 @@ async function loadMeta() {
 }
 
 async function loadTeamsForSport(sport) {
-  const data = await api(`/api/teams?sport=${sport}`);
+  const [data, schedData] = await Promise.all([
+    api(`/api/teams?sport=${sport}`),
+    api(`/api/schedule?sport=${sport}`),
+  ]);
   state.teams = data.teams;
   const homeSel = document.getElementById("home-select");
   const awaySel = document.getElementById("away-select");
@@ -71,7 +74,14 @@ async function loadTeamsForSport(sport) {
     .join("");
   homeSel.innerHTML = opts;
   awaySel.innerHTML = opts;
-  if (state.teams.length >= 2) {
+
+  renderLiveSchedule(schedData);
+
+  // Default to the first live scheduled game if available
+  if (schedData.games && schedData.games.length > 0) {
+    homeSel.value = schedData.games[0].home_id;
+    awaySel.value = schedData.games[0].away_id;
+  } else if (state.teams.length >= 2) {
     homeSel.selectedIndex = 0;
     awaySel.selectedIndex = 1;
   }
@@ -81,6 +91,44 @@ async function loadTeamsForSport(sport) {
     document.getElementById("sport-meta-line").textContent =
       `基礎模型：${sportInfo.base_model} ｜ 核心場館參數：${sportInfo.key_venue_factors.join("、")} ｜ 球員指標：${sportInfo.impact_metric}`;
   }
+}
+
+function renderLiveSchedule(schedData) {
+  const badge = document.getElementById("schedule-source-badge");
+  const strip = document.getElementById("live-schedule-strip");
+  const isLive = schedData.source === "live_api";
+  badge.textContent = isLive
+    ? `🟢 每日自動同步隔日賽程 · 共 ${schedData.games.length} 場`
+    : "🟡 離線備援模式";
+
+  if (!schedData.games || schedData.games.length === 0) {
+    strip.innerHTML = `<div class="muted-sm">目前無即時排定賽程，請直接從下方下拉選單任選隊伍對戰分析。</div>`;
+    return;
+  }
+
+  strip.innerHTML = schedData.games
+    .slice(0, 14)
+    .map(
+      (g, idx) => `
+      <button class="schedule-item ${idx === 0 ? "active" : ""}" data-home="${g.home_id}" data-away="${g.away_id}">
+        <div class="schedule-time"><strong>[${g.day_tag || "即將"}]</strong> ${g.start_time_tw}</div>
+        <div class="schedule-teams">
+          主：${g.home_zh} <span class="schedule-rec">(${g.home_record})</span><br/>
+          客：${g.away_zh} <span class="schedule-rec">(${g.away_record})</span>
+        </div>
+      </button>`
+    )
+    .join("");
+
+  strip.querySelectorAll(".schedule-item").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      strip.querySelectorAll(".schedule-item").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("home-select").value = btn.dataset.home;
+      document.getElementById("away-select").value = btn.dataset.away;
+      await runPrediction();
+    });
+  });
 }
 
 async function runPrediction() {

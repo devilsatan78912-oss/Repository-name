@@ -579,11 +579,97 @@ MATCHUP_EDGES: Dict[str, List[Dict[str, Any]]] = {
 }
 
 
+# Traditional Chinese team names for live ESPN API synchronization
+ZH_TEAM_NAMES: Dict[str, Dict[str, str]] = {
+    "basketball": {
+        "ATL": "亞特蘭大老鷹", "BOS": "波士頓塞爾提克", "BKN": "布魯克林籃網", "CHA": "夏洛特黃蜂",
+        "CHI": "芝加哥公牛", "CLE": "克里夫蘭騎士", "DAL": "達拉斯獨行俠", "DEN": "丹佛金塊",
+        "DET": "底特律活塞", "GS": "金州勇士", "GSW": "金州勇士", "HOU": "休士頓火箭",
+        "IND": "印第安納溜馬", "LAC": "洛杉磯快艇", "LAL": "洛杉磯湖人", "MEM": "曼斐斯灰熊",
+        "MIA": "邁阿密熱火", "MIL": "密爾瓦基公鹿", "MIN": "明尼蘇達灰狼", "NO": "紐奧良鵜鶘",
+        "NOP": "紐奧良鵜鶘", "NY": "紐約尼克", "NYK": "紐約尼克", "OKC": "奧克拉荷馬雷霆",
+        "ORL": "奧蘭多魔術", "PHI": "費城 76 人", "PHX": "鳳凰城太陽", "POR": "波特蘭拓荒者",
+        "SAC": "沙加緬度國王", "SA": "聖安東尼奧馬刺", "SAS": "聖安東尼奧馬刺", "TOR": "多倫多暴龍",
+        "UTAH": "猶他爵士", "UTA": "猶他爵士", "WSH": "華盛頓巫師", "WAS": "華盛頓巫師",
+    },
+    "baseball": {
+        "ARI": "亞利桑那響尾蛇", "ATL": "亞特蘭大勇士", "BAL": "巴爾的摩金鶯", "BOS": "波士頓紅襪",
+        "CHC": "芝加哥小熊", "CHW": "芝加哥白襪", "CIN": "辛辛那提紅人", "CLE": "克里夫蘭守護者",
+        "COL": "科羅拉多洛磯", "DET": "底特律老虎", "HOU": "休士頓太空人", "KC": "堪薩斯市皇家",
+        "LAA": "洛杉磯天使", "LAD": "洛杉磯道奇", "MIA": "邁阿密馬林魚", "MIL": "密爾瓦基釀酒人",
+        "MIN": "明尼蘇達雙城", "NYM": "紐約大都會", "NYY": "紐約洋基", "OAK": "奧克蘭運動家",
+        "ATH": "運動家", "PHI": "費城費城人", "PIT": "匹茲堡海盜", "SD": "聖地牙哥教士",
+        "SF": "舊金山巨人", "SEA": "西雅圖水手", "STL": "聖路易紅雀", "TB": "坦帕灣光芒",
+        "TEX": "德州遊騎兵", "TOR": "多倫多藍鳥", "WSH": "華盛頓國民",
+    },
+    "soccer": {
+        "ARS": "兵工廠 (阿森納)", "AVL": "阿斯頓維拉", "BHA": "布萊頓", "BOU": "伯恩茅斯",
+        "BRE": "布倫特福德", "CHE": "切爾西", "CRY": "水晶宮", "EVE": "艾佛頓",
+        "FUL": "富勒姆", "IPS": "伊普斯威奇", "LEE": "里茲聯", "LEI": "萊斯特城",
+        "LIV": "利物浦", "MCI": "曼城", "MUN": "曼聯", "NEW": "紐卡索聯",
+        "NFO": "諾丁漢森林", "SOU": "南安普頓", "SUN": "桑德蘭", "TOT": "熱刺",
+        "WHU": "西漢姆聯", "WOL": "狼隊", "BUR": "伯恩利",
+    },
+}
+
+# Normalize ESPN abbreviations to our built-in IDs where they differ
+ESPN_ABBR_ALIAS: Dict[str, Dict[str, str]] = {
+    "basketball": {"GS": "GSW", "NY": "NYK", "SA": "SAS", "NO": "NOP", "UTAH": "UTA", "WSH": "WAS"},
+    "baseball": {},
+    "soccer": {"MNC": "MCI"},
+}
+
+
+def _parse_record_win_rate(record_str: str) -> Optional[float]:
+    if not record_str or "-" not in record_str:
+        return None
+    parts = [p for p in record_str.split("-") if p.isdigit()]
+    if len(parts) == 2:
+        w, l = int(parts[0]), int(parts[1])
+        return w / max(1, w + l)
+    if len(parts) == 3:
+        w, d, l = int(parts[0]), int(parts[1]), int(parts[2])
+        return (w + 0.5 * d) / max(1, w + d + l)
+    return None
+
+
+def _format_taipei_time(iso_utc: str) -> tuple[str, str]:
+    try:
+        dt = datetime.fromisoformat(iso_utc.replace("Z", "+00:00"))
+        tw_tz = timezone(timedelta(hours=8))
+        tw = dt.astimezone(tw_tz)
+        today_tw = datetime.now(tw_tz).date()
+        delta_days = (tw.date() - today_tw).days
+        if delta_days == 0:
+            day_tag = "今日"
+        elif delta_days == 1:
+            day_tag = "明日"
+        elif delta_days == 2:
+            day_tag = "後天"
+        elif delta_days < 0:
+            day_tag = "近期"
+        else:
+            day_tag = f"{tw.month}/{tw.day}"
+        return tw.strftime("%m/%d %H:%M (台北)"), day_tag
+    except Exception:
+        return iso_utc, "即將開賽"
+
+
 class SportsDataFetcher:
-    """Unified sports data interface with public API hooks and local fallback cache."""
+    """Unified sports data interface with live ESPN API sync and local fallback cache."""
 
     def __init__(self) -> None:
         self._teams: Dict[str, Dict[str, Dict[str, Any]]] = copy.deepcopy(BUILTIN_TEAMS)
+        self._live_schedules: Dict[str, List[Dict[str, Any]]] = {
+            "basketball": [],
+            "baseball": [],
+            "soccer": [],
+        }
+        self._schedule_synced_at: Dict[str, Optional[datetime]] = {
+            "basketball": None,
+            "baseball": None,
+            "soccer": None,
+        }
         self._last_sync_at: str = _utc_now_iso()
         self._data_source_status: Dict[str, str] = {
             "basketball": "local_fallback",
@@ -592,6 +678,9 @@ class SportsDataFetcher:
         }
         self._update_counter: int = 0
         self._load_cache_if_exists()
+        # Immediately try syncing live ESPN schedules on startup (falls back gracefully if offline)
+        for sp in ("basketball", "baseball", "soccer"):
+            self.fetch_public_api_snapshot(sp, timeout=4.0)
 
     def _load_cache_if_exists(self) -> None:
         if CACHE_FILE_PATH.exists():
@@ -646,12 +735,148 @@ class SportsDataFetcher:
             "update_counter": self._update_counter,
         }
 
+    def get_live_schedule(self, sport: str) -> List[Dict[str, Any]]:
+        sport = sport.lower()
+        last_ts = self._schedule_synced_at.get(sport)
+        now_utc = datetime.now(timezone.utc)
+        # Auto-refresh if > 30 mins old or if a new Taipei calendar day has started
+        tw_tz = timezone(timedelta(hours=8))
+        needs_refresh = (
+            last_ts is None
+            or (now_utc - last_ts).total_seconds() >= 1800
+            or last_ts.astimezone(tw_tz).date() != now_utc.astimezone(tw_tz).date()
+        )
+        if needs_refresh and SPORTS_DATA_MODE != "offline":
+            self.fetch_public_api_snapshot(sport, timeout=4.0)
+        return copy.deepcopy(self._live_schedules.get(sport, []))
+
+    def _upsert_live_team(
+        self,
+        sport: str,
+        raw_abbr: str,
+        display_name: str,
+        record_str: str,
+        venue_name: Optional[str] = None,
+    ) -> str:
+        """Update existing team with live record/Elo, or synthesize a full profile for a new team."""
+        tid = ESPN_ABBR_ALIAS.get(sport, {}).get(raw_abbr.upper(), raw_abbr.upper())
+        win_rate = _parse_record_win_rate(record_str)
+        zh_name = ZH_TEAM_NAMES.get(sport, {}).get(tid) or ZH_TEAM_NAMES.get(sport, {}).get(raw_abbr.upper()) or display_name
+
+        if tid in self._teams[sport]:
+            team = self._teams[sport][tid]
+            if record_str:
+                team["record"] = record_str
+            if win_rate is not None:
+                base_elo = 1750.0 if sport == "soccer" else 1550.0
+                live_elo = base_elo + (win_rate - 0.5) * 320.0
+                team["elo"] = round(0.55 * team["elo"] + 0.45 * live_elo, 1)
+            return tid
+
+        # Build a consistent profile for teams dynamically discovered from ESPN live schedule
+        wr = win_rate if win_rate is not None else 0.50
+        base_elo = 1740.0 if sport == "soccer" else 1545.0
+        elo = round(base_elo + (wr - 0.5) * 340.0, 1)
+
+        # Deterministic recent 10-game sequence matching live win rate
+        wins_10 = max(1, min(9, int(round(wr * 10))))
+        recent = ["W" if (i * wins_10) % 10 < wins_10 else "L" for i in range(10)]
+
+        star_vorp = round(2.5 + wr * 3.8, 1)
+        sec_vorp = round(1.8 + wr * 2.6, 1)
+        pos_list = (
+            ["PG", "SG", "SF", "PF", "C"]
+            if sport == "basketball"
+            else (["SP", "DH", "SS", "1B", "CF"] if sport == "baseball" else ["ST", "CAM", "RW", "CDM", "CB"])
+        )
+
+        roster = [
+            {"id": f"{tid.lower()}_1", "name": f"{display_name.split()[-1]} 核心主力 #1", "pos": pos_list[0], "usage": 0.29, "impact": round(star_vorp * 1.25, 1), "vorp": star_vorp, "status": "Active", "synergy": [f"{tid.lower()}_2", f"{tid.lower()}_3"]},
+            {"id": f"{tid.lower()}_2", "name": f"{display_name.split()[-1]} 副核心 #2", "pos": pos_list[1], "usage": 0.25, "impact": round(sec_vorp * 1.2, 1), "vorp": sec_vorp, "status": "Active", "synergy": [f"{tid.lower()}_1"]},
+            {"id": f"{tid.lower()}_3", "name": f"{display_name.split()[-1]} 先發主力 #3", "pos": pos_list[2], "usage": 0.21, "impact": round(sec_vorp * 0.95, 1), "vorp": round(sec_vorp * 0.8, 1), "status": "Active", "synergy": [f"{tid.lower()}_1"]},
+            {"id": f"{tid.lower()}_4", "name": f"{display_name.split()[-1]} 輪換先發 #4", "pos": pos_list[3], "usage": 0.18, "impact": round(sec_vorp * 0.75, 1), "vorp": round(sec_vorp * 0.65, 1), "status": "Active", "synergy": []},
+            {"id": f"{tid.lower()}_5", "name": f"{display_name.split()[-1]} 防守大鎖 #5", "pos": pos_list[4], "usage": 0.16, "impact": round(sec_vorp * 0.7, 1), "vorp": round(sec_vorp * 0.6, 1), "status": "Active", "synergy": []},
+        ]
+
+        if sport == "basketball":
+            team_obj: Dict[str, Any] = {
+                "id": tid,
+                "name": display_name,
+                "zh_name": zh_name,
+                "elo": elo,
+                "off_rating": round(112.0 + wr * 10.5, 1),
+                "def_rating": round(118.0 - wr * 8.5, 1),
+                "pace": 99.0,
+                "tactical_style": "Live Synced Balanced (即時戰績同步)",
+                "record": record_str or "即時賽程",
+                "recent_results": recent,
+                "rest_days": 1,
+                "venue": {
+                    "name": venue_name or f"{display_name} Home Arena",
+                    "altitude_ft": 500,
+                    "indoor": True,
+                    "home_crowd_boost": 0.75,
+                    "pace_factor": 1.00,
+                    "weather": "室內恆溫",
+                },
+                "roster": roster,
+            }
+        elif sport == "baseball":
+            team_obj = {
+                "id": tid,
+                "name": display_name,
+                "zh_name": zh_name,
+                "elo": elo,
+                "runs_per_game": round(4.0 + wr * 1.4, 2),
+                "runs_allowed": round(5.0 - wr * 1.3, 2),
+                "tactical_style": "Live Synced Lineup (即時賽程同步)",
+                "record": record_str or "季前/例行賽",
+                "recent_results": recent,
+                "rest_days": 1,
+                "venue": {
+                    "name": venue_name or f"{display_name} Ballpark",
+                    "park_factor": 1.00,
+                    "altitude_ft": 350,
+                    "roof_type": "Open",
+                    "wind_mph": 6,
+                    "wind_direction": "Crosswind",
+                    "temp_f": 70,
+                    "home_crowd_boost": 0.72,
+                },
+                "roster": roster,
+            }
+        else:
+            team_obj = {
+                "id": tid,
+                "name": display_name,
+                "zh_name": zh_name,
+                "elo": elo,
+                "xg_for": round(1.2 + wr * 1.15, 2),
+                "xg_against": round(1.7 - wr * 0.8, 2),
+                "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
+                "record": record_str or "即時賽程",
+                "recent_results": recent,
+                "rest_days": 3,
+                "venue": {
+                    "name": venue_name or f"{display_name} Stadium",
+                    "pitch_quality": 0.95,
+                    "home_crowd_boost": 0.78,
+                    "weather": "多雲 (12°C)",
+                    "rain_prob": 0.25,
+                    "pitch_width_m": 68,
+                },
+                "roster": roster,
+            }
+
+        self._teams[sport][tid] = team_obj
+        return tid
+
     def fetch_public_api_snapshot(self, sport: str, timeout: float = 4.0) -> Dict[str, Any]:
-        """Attempt to fetch live public scoreboard/schedule; fallback cleanly on offline/error."""
+        """Fetch live public ESPN scoreboard & parse real upcoming matchups, records, and teams."""
         sport = sport.lower()
         url_map = {
             "basketball": f"{NBA_API_BASE_URL}/scoreboard",
-            "baseball": f"{MLB_API_BASE_URL}/schedule?sportId=1",
+            "baseball": "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/scoreboard",
             "soccer": f"{SOCCER_API_BASE_URL}/scoreboard",
         }
         url = url_map.get(sport)
@@ -660,14 +885,87 @@ class SportsDataFetcher:
             return {"ok": False, "source": "local_demo", "events_count": 0}
 
         try:
+            # Query default slate + today & tomorrow (single-day ?dates=YYYYMMDD)
+            # so we always capture both today's and tomorrow's games every day.
+            tw_tz = timezone(timedelta(hours=8))
+            today_tw = datetime.now(tw_tz).date()
+            query_urls = [
+                url,
+                f"{url}?dates={today_tw.strftime('%Y%m%d')}",
+                f"{url}?dates={(today_tw + timedelta(days=1)).strftime('%Y%m%d')}",
+            ]
+
+            seen_ids = set()
+            raw_events: List[Dict[str, Any]] = []
             with httpx.Client(timeout=timeout) as client:
-                resp = client.get(url)
-                resp.raise_for_status()
-                data = resp.json()
-            events = data.get("events", data.get("dates", []))
+                for q_url in query_urls:
+                    try:
+                        resp = client.get(q_url)
+                        resp.raise_for_status()
+                        for ev in resp.json().get("events", []):
+                            eid = ev.get("id")
+                            if eid and eid not in seen_ids:
+                                seen_ids.add(eid)
+                                raw_events.append(ev)
+                    except Exception:
+                        continue
+
+            raw_events.sort(key=lambda e: e.get("date", ""))
+            parsed_games: List[Dict[str, Any]] = []
+            for ev in raw_events[:18]:
+                comps = ev.get("competitions") or []
+                if not comps:
+                    continue
+                comp = comps[0]
+                competitors = comp.get("competitors") or []
+                home_c = next((c for c in competitors if c.get("homeAway") == "home"), None)
+                away_c = next((c for c in competitors if c.get("homeAway") == "away"), None)
+                if not home_c or not away_c:
+                    continue
+
+                venue_name = (comp.get("venue") or {}).get("fullName")
+                h_rec = ((home_c.get("records") or [{}])[0]).get("summary", "")
+                a_rec = ((away_c.get("records") or [{}])[0]).get("summary", "")
+
+                h_id = self._upsert_live_team(
+                    sport,
+                    home_c["team"]["abbreviation"],
+                    home_c["team"]["displayName"],
+                    h_rec,
+                    venue_name=venue_name,
+                )
+                a_id = self._upsert_live_team(
+                    sport,
+                    away_c["team"]["abbreviation"],
+                    away_c["team"]["displayName"],
+                    a_rec,
+                )
+
+                start_tw, day_tag = _format_taipei_time(ev.get("date", ""))
+                parsed_games.append(
+                    {
+                        "event_id": ev.get("id", f"{h_id}-{a_id}"),
+                        "sport": sport,
+                        "start_time_tw": start_tw,
+                        "day_tag": day_tag,
+                        "status": (ev.get("status", {}).get("type") or {}).get("shortDetail", "Scheduled"),
+                        "venue": venue_name or self._teams[sport][h_id]["venue"]["name"],
+                        "home_id": h_id,
+                        "home_zh": self._teams[sport][h_id]["zh_name"],
+                        "home_record": self._teams[sport][h_id]["record"],
+                        "away_id": a_id,
+                        "away_zh": self._teams[sport][a_id]["zh_name"],
+                        "away_record": self._teams[sport][a_id]["record"],
+                    }
+                )
+
+            if parsed_games:
+                self._live_schedules[sport] = parsed_games
+
+            self._schedule_synced_at[sport] = datetime.now(timezone.utc)
             self._data_source_status[sport] = "live_api"
             self._last_sync_at = _utc_now_iso()
-            return {"ok": True, "source": "live_api", "events_count": len(events)}
+            return {"ok": True, "source": "live_api", "events_count": len(parsed_games)}
         except Exception as exc:
             self._data_source_status[sport] = "local_fallback"
             return {"ok": False, "source": "local_fallback", "error": str(exc)[:120], "events_count": 0}
