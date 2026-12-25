@@ -133,7 +133,7 @@ def sync_daily_grading(
     sport: str = Query("basketball", pattern="^(basketball|baseball|soccer)$"),
 ) -> Dict[str, Any]:
     fetcher.fetch_public_api_snapshot(sport, timeout=4.0)
-    return daily_tracker.auto_grade_yesterday(sport, fetcher, engine, vault)
+    return daily_tracker.auto_grade_yesterday(sport, fetcher, engine, vault, force_refresh=True)
 
 
 @app.post("/api/predict")

@@ -1125,7 +1125,12 @@ class SportsDataFetcher:
         self._save_cache()
         return changes
 
-    def fetch_real_historical_games(self, sport: str, days: int = 30) -> Dict[str, Any]:
+    def fetch_real_historical_games(
+        self,
+        sport: str,
+        days: int = 30,
+        force_refresh: bool = False,
+    ) -> Dict[str, Any]:
         """
         Fetch real completed historical games from ESPN API (cached locally in data/).
         Returns chronologically sorted finished games with real scores for walk-forward backtesting.
@@ -1133,13 +1138,15 @@ class SportsDataFetcher:
         sport = sport.lower()
         cache_path = CACHE_FILE_PATH.parent / f"real_history_{sport}.json"
         now_utc = datetime.now(timezone.utc)
+        tw_tz = timezone(timedelta(hours=8))
 
-        # Return fresh cache if < 6 hours old and covers requested window
-        if cache_path.exists():
+        # Return fresh cache if < 6 hours old, same Taipei calendar day, and not forced
+        if not force_refresh and cache_path.exists():
             try:
                 cached = json.loads(cache_path.read_text(encoding="utf-8"))
                 fetched_at = datetime.fromisoformat(cached.get("fetched_at", "2000-01-01T00:00:00+00:00"))
-                if (now_utc - fetched_at).total_seconds() < 21600 and cached.get("days", 0) >= min(days, 30):
+                same_tw_day = fetched_at.astimezone(tw_tz).date() == now_utc.astimezone(tw_tz).date()
+                if same_tw_day and (now_utc - fetched_at).total_seconds() < 21600 and cached.get("days", 0) >= min(days, 30):
                     games = cached.get("games", [])
                     if len(games) >= 12:
                         return {"source": "live_espn_history", "games": games}

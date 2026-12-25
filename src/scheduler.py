@@ -196,11 +196,13 @@ class WinRateScheduler:
             self._latest_changes = changes
             self._latest_briefing = briefing
 
-            # Automatically grade yesterday's finished games & refresh tomorrow's board
+            # Automatically grade yesterday's finished games & refresh tomorrow's board (all 3 sports)
             if self.daily_tracker is not None:
-                for sp in ("basketball", "soccer"):
+                for sp in ("basketball", "baseball", "soccer"):
                     try:
-                        self.daily_tracker.auto_grade_yesterday(sp, self.fetcher, self.engine, self.vault)
+                        self.daily_tracker.auto_grade_yesterday(
+                            sp, self.fetcher, self.engine, self.vault, force_refresh=False
+                        )
                         self.daily_tracker.generate_tomorrow_board(sp, self.fetcher, self.engine, self.vault)
                     except Exception:
                         pass
