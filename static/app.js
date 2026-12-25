@@ -145,8 +145,35 @@ async function clearAIKeys() {
   resBox.textContent = "已清除所有 API Key，切回內建規則引擎模式。";
 }
 
+function applyLayoutMode(mode) {
+  const isMobile = mode === "mobile";
+  document.body.classList.toggle("mobile-mode", isMobile);
+  document.body.classList.toggle("desktop-mode", !isMobile);
+  const btn = document.getElementById("btn-toggle-layout");
+  if (btn) {
+    btn.textContent = isMobile ? "🖥️ 切換電腦排版" : "📱 切換手機排版";
+    btn.title = isMobile ? "目前為手機排版，點擊切換為電腦排版" : "目前為電腦排版，點擊切換為手機排版";
+  }
+}
+
+function initLayoutMode() {
+  const saved = localStorage.getItem("sw_layout_mode");
+  const initialMode = saved || (window.innerWidth <= 820 ? "mobile" : "desktop");
+  applyLayoutMode(initialMode);
+
+  const btn = document.getElementById("btn-toggle-layout");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const next = document.body.classList.contains("mobile-mode") ? "desktop" : "mobile";
+      localStorage.setItem("sw_layout_mode", next);
+      applyLayoutMode(next);
+    });
+  }
+}
+
 function init3DTiltEffect() {
   document.addEventListener("mousemove", (e) => {
+    if (document.body.classList.contains("mobile-mode")) return;
     const card = e.target.closest(".card");
     if (!card || card.closest(".modal-backdrop")) return;
     const rect = card.getBoundingClientRect();
@@ -992,6 +1019,7 @@ function bindEvents() {
   document.getElementById("btn-save-ai-config").addEventListener("click", saveAIConfig);
   document.getElementById("btn-clear-ai-keys").addEventListener("click", clearAIKeys);
 
+  initLayoutMode();
   init3DTiltEffect();
 
   document.getElementById("btn-force-sync").addEventListener("click", async () => {

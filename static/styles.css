@@ -710,3 +710,137 @@ select:focus, input:focus {
   .selector-grid { grid-template-columns: 1fr; }
   .two-col, .split-teams, .markov-grid, .modal-row-2 { grid-template-columns: 1fr; }
 }
+
+/* =====================================================================
+   DEDICATED MOBILE LAYOUT MODE (body.mobile-mode) — Spacious & Zero-Squish
+   ===================================================================== */
+body.mobile-mode .app-shell {
+  max-width: 540px;
+  padding: 12px 12px 44px;
+}
+body.mobile-mode .topbar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+body.mobile-mode .brand { gap: 10px; }
+body.mobile-mode .brand-logo { width: 40px; height: 40px; font-size: 0.9rem; flex-shrink: 0; }
+body.mobile-mode .brand h1 { font-size: 1.05rem; letter-spacing: 0.4px; line-height: 1.25; }
+body.mobile-mode .subtitle { font-size: 0.78rem; line-height: 1.35; }
+body.mobile-mode .topbar-right {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+body.mobile-mode .scheduler-pill {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+body.mobile-mode .ticker-bar {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+body.mobile-mode .control-strip {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+body.mobile-mode .sport-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+body.mobile-mode .sport-btn {
+  padding: 8px 6px;
+  font-size: 0.82rem;
+  text-align: center;
+  justify-content: center;
+}
+body.mobile-mode .nav-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+  gap: 6px;
+}
+body.mobile-mode .tab-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+}
+body.mobile-mode .card {
+  padding: 14px 14px;
+  margin-bottom: 14px;
+  transform: none !important;
+}
+body.mobile-mode .card-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+body.mobile-mode .selector-grid,
+body.mobile-mode .two-col,
+body.mobile-mode .split-teams,
+body.mobile-mode .markov-grid,
+body.mobile-mode .parlay-grid,
+body.mobile-mode .schedule-strip,
+body.mobile-mode .modal-row-2 {
+  grid-template-columns: 1fr !important;
+  gap: 10px;
+}
+body.mobile-mode .vs-col { display: flex; justify-content: center; }
+body.mobile-mode .action-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  gap: 8px;
+}
+body.mobile-mode .action-col .btn { justify-content: center; width: 100%; }
+body.mobile-mode .hero-headline { font-size: 1.25rem; line-height: 1.38; }
+body.mobile-mode .hero-badges { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body.mobile-mode .prob-labels {
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+}
+body.mobile-mode .kpi-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+body.mobile-mode .kpi-box strong { font-size: 1.05rem; }
+body.mobile-mode .mini-stats-row { gap: 6px; }
+body.mobile-mode .mini-stat { padding: 8px 4px; }
+body.mobile-mode .mini-stat strong { font-size: 0.92rem; }
+body.mobile-mode .table-wrap {
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(0, 245, 255, 0.2);
+}
+body.mobile-mode .data-table {
+  min-width: 620px;
+  font-size: 0.82rem;
+}
+body.mobile-mode .data-table th,
+body.mobile-mode .data-table td {
+  white-space: nowrap;
+  padding: 8px 10px;
+}
+body.mobile-mode .inline-controls {
+  width: 100%;
+  flex-wrap: wrap;
+}
+body.mobile-mode .signal-tier-bar {
+  display: block;
+  line-height: 1.45;
+  font-size: 0.8rem;
+}
+
+/* Forced Desktop Mode override when user clicks "切換電腦排版" on a phone */
+body.desktop-mode .app-shell {
+  min-width: 1120px;
+}
