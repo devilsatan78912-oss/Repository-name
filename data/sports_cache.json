@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-25T21:32:59.891282+00:00",
+  "last_sync_at": "2026-12-25T22:37:28.362687+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -28,26 +28,26 @@
         "sport": "basketball",
         "start_time_tw": "12/26 03:30 (台北)",
         "day_tag": "今日",
-        "status": "13.6 - 3rd",
+        "status": "Final",
         "venue": "TD Garden",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "BOS",
         "home_zh": "波士頓塞爾提克",
-        "home_record": "22-8",
+        "home_record": "23-8",
         "away_id": "MIA",
         "away_zh": "邁阿密熱火",
-        "away_record": "20-10"
+        "away_record": "20-11"
       },
       {
         "event_id": "401909099",
         "sport": "basketball",
         "start_time_tw": "12/26 06:00 (台北)",
         "day_tag": "今日",
-        "status": "12/25 - 5:00 PM EST",
+        "status": "3:58 - 1st",
         "venue": "crypto.com Arena",
-        "market_line": "LAL -1.5 · O/U 218.5",
-        "market_home_prob": 56.4,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
         "home_record": "23-7",
@@ -258,7 +258,7 @@
         "market_home_prob": null,
         "home_id": "MIA",
         "home_zh": "邁阿密熱火",
-        "home_record": "20-10",
+        "home_record": "20-11",
         "away_id": "CHA",
         "away_zh": "夏洛特黃蜂",
         "away_record": "11-18"
@@ -723,12 +723,12 @@
         "id": "BOS",
         "name": "Boston Celtics",
         "zh_name": "波士頓塞爾提克",
-        "elo": 1624.7,
+        "elo": 1626.6,
         "off_rating": 122.4,
         "def_rating": 110.8,
         "pace": 98.2,
         "tactical_style": "Pace & Space (五外拉開)",
-        "record": "22-8",
+        "record": "23-8",
         "recent_results": [
           "W",
           "W",
@@ -1591,7 +1591,7 @@
         "id": "SAS",
         "name": "San Antonio Spurs",
         "zh_name": "聖安東尼奧馬刺",
-        "elo": 1651.6,
+        "elo": 1651.8,
         "off_rating": 120.5,
         "def_rating": 111.1,
         "pace": 99.0,
@@ -1718,12 +1718,12 @@
         "id": "MIA",
         "name": "Miami Heat",
         "zh_name": "邁阿密熱火",
-        "elo": 1603.3,
+        "elo": 1597.1,
         "off_rating": 119.0,
         "def_rating": 112.3,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "20-10",
+        "record": "20-11",
         "recent_results": [
           "W",
           "L",
@@ -2146,10 +2146,22 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Davis (back) has been ruled out for Wednesday's game against Cleveland"
+            "injury_note": "Davis (back) is listed as questionable for Saturday's game against the"
           },
           {
             "id": "espn_was_1",
+            "name": "Kyshawn George",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "George (groin) is questionable for Saturday's game against Portland."
+          },
+          {
+            "id": "espn_was_2",
             "name": "Tristan Vukcevic",
             "pos": "F",
             "usage": 0.18,
@@ -2159,18 +2171,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Vukcevic (hip) has been ruled out for Thursday's game at Miami."
-          },
-          {
-            "id": "espn_was_2",
-            "name": "Justin Champagnie",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Champagnie (foot) is expected to miss several months, per Josh Robbins"
           }
         ]
       },
@@ -2265,18 +2265,6 @@
           },
           {
             "id": "espn_por_0",
-            "name": "Ja Morant",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Morant (nose) is out for Wednesday's game against the Celtics."
-          },
-          {
-            "id": "espn_por_1",
             "name": "Damian Lillard",
             "pos": "G",
             "usage": 0.18,
@@ -2288,7 +2276,7 @@
             "injury_note": "Lillard (calf) is under review by the NBA's fitness-to-play panel over"
           },
           {
-            "id": "espn_por_2",
+            "id": "espn_por_1",
             "name": "Vit Krejci",
             "pos": "G",
             "usage": 0.18,
@@ -2298,6 +2286,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Krejci underwent surgery on his fractured left ankle Wednesday and wil"
+          },
+          {
+            "id": "espn_por_2",
+            "name": "Shaedon Sharpe",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Sharpe suffered a torn meniscus in his knee and is expected to miss si"
           }
         ]
       },
@@ -2524,13 +2524,25 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Diabate (concussion) is out for Wednesday's game against the Magic."
           },
           {
             "id": "espn_cha_1",
+            "name": "Grayson Allen",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Allen (knee) is listed as questionable for Saturday's game against the"
+          },
+          {
+            "id": "espn_cha_2",
             "name": "Coby White",
             "pos": "G",
             "usage": 0.18,
@@ -2540,18 +2552,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "White won't return to Wednesday's game against the Magic due to a left"
-          },
-          {
-            "id": "espn_cha_2",
-            "name": "Grayson Allen",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Allen won't return to Wednesday's game against the Magic due to a righ"
           }
         ]
       },
@@ -3126,7 +3126,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Richardson (concussion) has been ruled out for Wednesday's game agains"
+            "injury_note": "Richardson (concussion) is questionable for Saturday's game against th"
           },
           {
             "id": "espn_orl_1",
@@ -3253,7 +3253,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Battle (ankle) is out for Wednesday's game in Memphis, Vivek Jacob of "
+            "injury_note": "Battle (ankle) is considered questionable for Saturday's game against "
           },
           {
             "id": "espn_tor_1",
@@ -3265,7 +3265,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Poeltl (oblique) has been ruled out for Wednesday's game at Memphis, V"
+            "injury_note": "Poeltl (oblique) is questionable for Saturday's game against Orlando."
           },
           {
             "id": "espn_tor_2",
