@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import List, Optional, Tuple
 
+from PIL import Image
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
@@ -179,6 +180,28 @@ def add_header_and_footer(slide, page_num: int, total_pages: int, tag: str, titl
         align=PP_ALIGN.RIGHT,
         font_name=FONT_EN,
     )
+
+
+def add_picture_fit(
+    slide,
+    img_path: Path,
+    box_left: float,
+    box_top: float,
+    box_width: float,
+    box_height: float,
+    pad: float = 0.08,
+) -> None:
+    """Insert an image centered inside a box while preserving its exact aspect ratio."""
+    with Image.open(img_path) as im:
+        iw, ih = im.size
+    avail_w = box_width - pad * 2
+    avail_h = box_height - pad * 2
+    scale = min(avail_w / iw, avail_h / ih)
+    w = iw * scale
+    h = ih * scale
+    left = box_left + (box_width - w) / 2.0
+    top = box_top + (box_height - h) / 2.0
+    slide.shapes.add_picture(str(img_path), Inches(left), Inches(top), width=Inches(w), height=Inches(h))
 
 
 def add_card(
@@ -448,45 +471,41 @@ def build_presentation() -> Path:
     )
 
     # =========================================================================
-    # SLIDE 6: 網頁互動介面展示 (含兩個截圖預留框)
+    # SLIDE 6: 網頁互動介面展示 (已自動嵌入實機高清截圖)
     # =========================================================================
     s6 = prs.slides.add_slide(blank_layout)
     add_header_and_footer(
         s6, 6, total_pages, "05 · CYBERPUNK 3D WEB UI",
-        "網頁互動介面展示（賽博龐克 3D HUD）",
-        "請直接將您的網頁截圖貼入下方兩個預留框，展示即時分析儀表板與明日自動 3 關串關畫面",
+        "網頁互動介面展示（賽博龐克 3D HUD 實機畫面）",
+        "全站採深色炫彩賽博龐克 3D 介面設計，支援即時 ESPN 賽程快選、因子拆解視覺化與電腦/手機一鍵切換",
     )
 
-    # Placeholder 1
-    p1 = add_rect(s6, 0.55, 1.80, 5.95, 3.85, fill_color=CARD_BG_ALT, border_color=CYAN, border_pt=1.8)
-    p1.line.dash_style = 4  # Dashed placeholder border
-    add_textbox(
-        s6, 0.85, 3.10, 5.35, 1.20,
-        "【 圖片預留框 1 】\n請貼上「即時單場勝率儀表板 + 賽博有向加權圖」截圖\n(建議尺寸：16:10 或 16:9)",
-        font_size=14.5, color=CYAN, bold=True, align=PP_ALIGN.CENTER,
-    )
+    assets_dir = BASE_DIR / "docs" / "assets"
+    img1 = assets_dir / "desktop_dashboard.jpg"
+    img2 = assets_dir / "factors_and_graph.jpg"
 
-    # Placeholder 2
-    p2 = add_rect(s6, 6.83, 1.80, 5.95, 3.85, fill_color=CARD_BG_ALT, border_color=MAGENTA, border_pt=1.8)
-    p2.line.dash_style = 4
-    add_textbox(
-        s6, 7.13, 3.10, 5.35, 1.20,
-        "【 圖片預留框 2 】\n請貼上「明日預測 & 自動 3 關 S 級串關」截圖\n(可一併展示每日對答案紀錄頁)",
-        font_size=14.5, color=MAGENTA, bold=True, align=PP_ALIGN.CENTER,
-    )
+    # Left Frame: Desktop Cyberpunk 3D HUD + Live 13-Game Schedule
+    add_rect(s6, 0.55, 1.76, 5.95, 3.88, fill_color=CARD_BG_ALT, border_color=CYAN, border_pt=1.8)
+    if img1.exists():
+        add_picture_fit(s6, img1, 0.55, 1.76, 5.95, 3.88, pad=0.07)
 
-    # UI feature captions below placeholders
+    # Right Frame: Multi-Factor Breakdown + Directed Weighted Graph
+    add_rect(s6, 6.83, 1.76, 5.95, 3.88, fill_color=CARD_BG_ALT, border_color=MAGENTA, border_pt=1.8)
+    if img2.exists():
+        add_picture_fit(s6, img2, 6.83, 1.76, 5.95, 3.88, pad=0.07)
+
+    # UI feature captions below screenshots
     add_card(
-        s6, 0.55, 5.82, 5.95, 1.12,
-        "賽博龐克 3D HUD & 跨裝置排版切換",
-        ["60fps 霓虹粒子雷射網格 + 360° 旋轉炫彩邊框 + 手機/電腦一鍵切換按鈕（自動適配防擠壓）。"],
-        accent=CYAN, title_size=13.5, body_size=12,
+        s6, 0.55, 5.80, 5.95, 1.14,
+        "左圖：炫彩賽博 3D 主畫面 & 即時賽程快選",
+        ["即時顯示 ESPN 明後天 13 場賽程與盤口，支援 60fps 粒子網格、360° 炫彩邊框與手機/電腦一鍵切換。"],
+        accent=CYAN, title_size=13.5, body_size=11.5,
     )
     add_card(
-        s6, 6.83, 5.82, 5.95, 1.12,
-        "一鍵 AI 串接與 3 關串關決策",
-        ["右上角內建 ⚡ AI API 設定中心（Gemini / OpenAI），支援 S 級優先 3 關串關與即時盤口顯示。"],
-        accent=MAGENTA, title_size=13.5, body_size=12,
+        s6, 6.83, 5.80, 5.95, 1.14,
+        "右圖：量化因子拆解 & 有向加權圖互剋矩陣",
+        ["即時拆解主客隊淨優勢貢獻度與球員對位壓制權重，右上角內建 ⚡ AI API 設定中心與 3 關串關。"],
+        accent=MAGENTA, title_size=13.5, body_size=11.5,
     )
 
     # =========================================================================
