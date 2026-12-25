@@ -7,8 +7,10 @@ const state = {
 };
 
 const FACTOR_LABELS = {
-  base_rating: "基礎實力 (Elo / Poisson)",
+  base_rating: "基礎實力 (MOV Elo / Poisson)",
   venue: "場館與環境因子",
+  schedule_fatigue: "賽程疲勞與背靠背 (B2B)",
+  home_away_split: "主客場分拆勝率",
   matchup_graph: "球員互剋與協同圖論",
   injury_set: "傷兵集合折損 (VORP)",
   markov_form: "近期戰術馬可夫鏈",
@@ -158,6 +160,12 @@ function renderPrediction(p) {
   document.getElementById("vault-adaptive-val").textContent = p.vault_adaptive_active
     ? "已套用動態微調"
     : "預設基準";
+
+  const tierEl = document.getElementById("signal-tier-bar");
+  if (p.signal_tier) {
+    tierEl.className = `signal-tier-bar tier-${p.signal_tier.grade}`;
+    tierEl.textContent = `${p.signal_tier.label} ｜ ${p.signal_tier.summary}`;
+  }
 
   // Probability Bar
   document.getElementById("bar-home").style.width = `${probs.home_win}%`;
@@ -331,12 +339,23 @@ async function loadBacktest() {
   const data = await api(`/api/backtest?sport=${state.sport}&days=${days}`);
   const m = data.metrics;
 
+  const srcBadge = document.getElementById("backtest-source-badge");
+  if (srcBadge) {
+    srcBadge.textContent =
+      data.data_source === "live_espn_history"
+        ? `🟢 ESPN 真實歷史完賽數據 (Walk-Forward 零未來洩漏 · 暖機 ${data.warmup_matches} 場)`
+        : "🟡 休賽季/離線模擬備援資料";
+  }
+
+  const sTierText =
+    m.s_tier_total > 0 ? `${m.s_tier_accuracy}% (${m.s_tier_hits}/${m.s_tier_total})` : "本區間無 S 級盤";
+
   document.getElementById("backtest-kpis").innerHTML = `
-    <div class="kpi-box"><span>回測總場數</span><strong>${data.total_matches}</strong></div>
-    <div class="kpi-box"><span>模型勝率準確率</span><strong style="color:var(--success)">${m.accuracy}%</strong></div>
+    <div class="kpi-box" style="border-color:rgba(16,185,129,0.55)"><span>🔥 S 級黃金精選盤準確率</span><strong style="color:var(--success)">${sTierText}</strong></div>
+    <div class="kpi-box"><span>全場次無篩選準確率</span><strong>${m.accuracy}% (${data.total_matches} 場)</strong></div>
     <div class="kpi-box"><span>Brier Score (越低越佳)</span><strong>${m.brier_score}</strong></div>
-    <div class="kpi-box"><span>價值盤 ROI</span><strong style="color:${m.roi_pct >= 0 ? "var(--success)" : "var(--danger)"}">${m.roi_pct >= 0 ? "+" : ""}${m.roi_pct}%</strong></div>
-    <div class="kpi-box"><span>平均期望值 EV</span><strong>${m.avg_ev_pct >= 0 ? "+" : ""}${m.avg_ev_pct}%</strong></div>
+    <div class="kpi-box"><span>高信心盤 ROI</span><strong style="color:${m.roi_pct >= 0 ? "var(--success)" : "var(--danger)"}">${m.roi_pct >= 0 ? "+" : ""}${m.roi_pct}%</strong></div>
+    <div class="kpi-box"><span>A 級優勢盤準確率</span><strong>${m.a_tier_accuracy}% (n=${m.a_tier_total})</strong></div>
     <div class="kpi-box"><span>Log-Loss</span><strong>${m.log_loss}</strong></div>
   `;
 
@@ -359,8 +378,9 @@ async function loadBacktest() {
       <tr>
         <td>${s.date}</td>
         <td>${s.matchup}</td>
+        <td><strong>${s.score || "-"}</strong></td>
+        <td><span class="status-tag ${s.tier === "S" ? "st-Active" : s.tier === "A" ? "st-Questionable" : "st-Out"}">${s.tier} 級</span></td>
         <td>${s.model_home_prob}%</td>
-        <td>${s.market_home_prob}%</td>
         <td>${s.actual_winner}</td>
         <td>${s.correct ? '<span class="status-tag st-Active">命中</span>' : '<span class="status-tag st-Out">失準</span>'}</td>
       </tr>`

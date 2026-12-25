@@ -620,6 +620,34 @@ ESPN_ABBR_ALIAS: Dict[str, Dict[str, str]] = {
 }
 
 
+def _pregame_win_rate(record_str: str, won: bool, is_draw: bool) -> Optional[float]:
+    """Compute leak-free pre-game season win rate by subtracting the game's own result from post-game record."""
+    if not record_str or "-" not in record_str:
+        return None
+    parts = [int(p) for p in record_str.split("-") if p.isdigit()]
+    if len(parts) == 2:
+        w, l = parts
+        if won:
+            w = max(0, w - 1)
+        else:
+            l = max(0, l - 1)
+        if w + l == 0:
+            return None
+        return round(w / (w + l), 4)
+    if len(parts) == 3:
+        w, d, l = parts
+        if is_draw:
+            d = max(0, d - 1)
+        elif won:
+            w = max(0, w - 1)
+        else:
+            l = max(0, l - 1)
+        if w + d + l == 0:
+            return None
+        return round((w + 0.5 * d) / (w + d + l), 4)
+    return None
+
+
 def _parse_record_win_rate(record_str: str) -> Optional[float]:
     if not record_str or "-" not in record_str:
         return None
@@ -1022,6 +1050,122 @@ class SportsDataFetcher:
         self._last_sync_at = _utc_now_iso()
         self._save_cache()
         return changes
+
+    def fetch_real_historical_games(self, sport: str, days: int = 30) -> Dict[str, Any]:
+        """
+        Fetch real completed historical games from ESPN API (cached locally in data/).
+        Returns chronologically sorted finished games with real scores for walk-forward backtesting.
+        """
+        sport = sport.lower()
+        cache_path = CACHE_FILE_PATH.parent / f"real_history_{sport}.json"
+        now_utc = datetime.now(timezone.utc)
+
+        # Return fresh cache if < 6 hours old and covers requested window
+        if cache_path.exists():
+            try:
+                cached = json.loads(cache_path.read_text(encoding="utf-8"))
+                fetched_at = datetime.fromisoformat(cached.get("fetched_at", "2000-01-01T00:00:00+00:00"))
+                if (now_utc - fetched_at).total_seconds() < 21600 and cached.get("days", 0) >= min(days, 30):
+                    games = cached.get("games", [])
+                    if len(games) >= 12:
+                        return {"source": "live_espn_history", "games": games}
+            except Exception:
+                pass
+
+        url_map = {
+            "basketball": f"{NBA_API_BASE_URL}/scoreboard",
+            "baseball": "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/scoreboard",
+            "soccer": f"{SOCCER_API_BASE_URL}/scoreboard",
+        }
+        base_url = url_map.get(sport)
+        if not base_url or SPORTS_DATA_MODE == "offline":
+            return {"source": "simulated_fallback", "games": self.get_historical_matches(sport, days=days)}
+
+        lookback = min(35, max(18, days))
+        tw_tz = timezone(timedelta(hours=8))
+        today_tw = datetime.now(tw_tz).date()
+
+        seen_ids = set()
+        real_games: List[Dict[str, Any]] = []
+        try:
+            with httpx.Client(timeout=5.0) as client:
+                for d in range(lookback, 0, -1):
+                    day_str = (today_tw - timedelta(days=d)).strftime("%Y%m%d")
+                    try:
+                        resp = client.get(f"{base_url}?dates={day_str}")
+                        resp.raise_for_status()
+                        for ev in resp.json().get("events", []):
+                            eid = ev.get("id")
+                            if not eid or eid in seen_ids:
+                                continue
+                            if not (ev.get("status", {}).get("type") or {}).get("completed"):
+                                continue
+                            comps = ev.get("competitions") or []
+                            if not comps:
+                                continue
+                            comp = comps[0]
+                            cs = comp.get("competitors") or []
+                            h = next((c for c in cs if c.get("homeAway") == "home"), None)
+                            a = next((c for c in cs if c.get("homeAway") == "away"), None)
+                            if not h or not a:
+                                continue
+                            try:
+                                h_score = int(h.get("score", 0))
+                                a_score = int(a.get("score", 0))
+                            except ValueError:
+                                continue
+
+                            seen_ids.add(eid)
+                            h_raw = h["team"]["abbreviation"].upper()
+                            a_raw = a["team"]["abbreviation"].upper()
+                            h_id = ESPN_ABBR_ALIAS.get(sport, {}).get(h_raw, h_raw)
+                            a_id = ESPN_ABBR_ALIAS.get(sport, {}).get(a_raw, a_raw)
+                            h_zh = ZH_TEAM_NAMES.get(sport, {}).get(h_id) or h["team"]["displayName"]
+                            a_zh = ZH_TEAM_NAMES.get(sport, {}).get(a_id) or a["team"]["displayName"]
+
+                            date_iso = (ev.get("date") or "")[:10] or f"{day_str[:4]}-{day_str[4:6]}-{day_str[6:]}"
+                            is_draw = h_score == a_score
+                            h_won = h_score > a_score
+                            h_rec_str = ((h.get("records") or [{}])[0]).get("summary", "")
+                            a_rec_str = ((a.get("records") or [{}])[0]).get("summary", "")
+                            real_games.append(
+                                {
+                                    "match_id": f"REAL-{sport[:3].upper()}-{eid}",
+                                    "date": date_iso,
+                                    "sport": sport,
+                                    "home_id": h_id,
+                                    "away_id": a_id,
+                                    "home_name": h_zh,
+                                    "away_name": a_zh,
+                                    "home_score": h_score,
+                                    "away_score": a_score,
+                                    "margin": h_score - a_score,
+                                    "actual_home_win": 1 if h_won else 0,
+                                    "is_draw": is_draw,
+                                    "home_pre_wr": _pregame_win_rate(h_rec_str, h_won, is_draw),
+                                    "away_pre_wr": _pregame_win_rate(a_rec_str, (not h_won) and (not is_draw), is_draw),
+                                }
+                            )
+                    except Exception:
+                        continue
+        except Exception:
+            pass
+
+        real_games.sort(key=lambda g: (g["date"], g["match_id"]))
+        if len(real_games) >= 12:
+            try:
+                cache_path.write_text(
+                    json.dumps(
+                        {"fetched_at": now_utc.isoformat(), "days": lookback, "games": real_games},
+                        ensure_ascii=False,
+                    ),
+                    encoding="utf-8",
+                )
+            except Exception:
+                pass
+            return {"source": "live_espn_history", "games": real_games}
+
+        return {"source": "simulated_fallback", "games": self.get_historical_matches(sport, days=days)}
 
     def get_historical_matches(self, sport: str, days: int = 90) -> List[Dict[str, Any]]:
         """

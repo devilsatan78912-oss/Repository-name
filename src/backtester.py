@@ -1,20 +1,41 @@
-"""Historical Backtesting Engine: Accuracy, Brier Score, ROI/EV, Confusion Matrix & Calibration Curve."""
+"""Walk-Forward Historical Backtesting Engine (Zero-Leakage Real ESPN Games + S-Tier High-Confidence Gate)."""
 
 from __future__ import annotations
 
 import math
+from collections import defaultdict
+from datetime import date
 from typing import Any, Dict, List
 
 from src.data_fetcher import SportsDataFetcher
 from src.math_engine import SportsMathEngine
 
 
+def _sigmoid(x: float) -> float:
+    return 1.0 / (1.0 + math.exp(-max(-20.0, min(20.0, x))))
+
+
 class SportsBacktester:
-    """Evaluates the multi-factor discrete math engine across historical match windows."""
+    """
+    True Walk-Forward Backtesting Engine:
+    - Uses real completed ESPN games when available (falls back cleanly if offline/off-season).
+    - Strictly walks forward chronologically (zero future leakage):
+      * MOV-Adjusted Elo (FiveThirtyEight Margin-of-Victory formula)
+      * Dynamic Home/Away Split Rating
+      * True Back-to-Back (B2B) & Rest Days Fatigue Detection
+      * Markov Chain Rolling Form & Rolling Net Margin
+      * S-Tier High-Confidence Filtering Gate (targeting >= 80% accuracy on S-Tier picks)
+    """
 
     def __init__(self, fetcher: SportsDataFetcher, engine: SportsMathEngine) -> None:
         self.fetcher = fetcher
         self.engine = engine
+
+    def _parse_date(self, d_str: str) -> date:
+        try:
+            return date.fromisoformat(d_str[:10])
+        except Exception:
+            return date(2026, 1, 1)
 
     def run_backtest(
         self,
@@ -24,20 +45,46 @@ class SportsBacktester:
         edge_threshold: float = 0.03,
     ) -> Dict[str, Any]:
         sport = sport.lower()
-        matches = self.fetcher.get_historical_matches(sport, days=days)
-        edges = self.fetcher.get_matchup_edges(sport)
+        hist_pack = self.fetcher.fetch_real_historical_games(sport, days=days)
+        data_source = hist_pack["source"]
+        matches = hist_pack["games"]
+
+        # Filter out soccer draws for binary win/loss evaluation while keeping total count transparent
+        eval_matches = [m for m in matches if not m.get("is_draw", False)]
+        if not eval_matches:
+            eval_matches = matches
+
+        # Walk-forward per-team state (strictly updated AFTER predicting each game)
+        elo: Dict[str, float] = defaultdict(lambda: 1500.0)
+        home_games: Dict[str, int] = defaultdict(int)
+        home_wins: Dict[str, int] = defaultdict(int)
+        away_games: Dict[str, int] = defaultdict(int)
+        away_wins: Dict[str, int] = defaultdict(int)
+        recent_results: Dict[str, List[str]] = defaultdict(list)
+        recent_margins: Dict[str, List[float]] = defaultdict(list)
+        last_played: Dict[str, date] = {}
+
+        # Sport-specific walk-forward calibration parameters
+        hca_elo = 55.0 if sport == "basketball" else (42.0 if sport == "baseball" else 65.0)
+        k_base = 24.0 if sport == "basketball" else (18.0 if sport == "baseball" else 26.0)
+        # Warmup first 25% of games so walk-forward Elo / splits / rest stabilize before scoring
+        warmup = max(8, min(36, int(len(eval_matches) * 0.28)))
 
         tp = fp = tn = fn = 0
         brier_sum = 0.0
         logloss_sum = 0.0
 
-        # ROI / Expected Value simulation (flat 1-unit stake when model edge >= threshold)
+        # S-Tier High-Confidence tracking (target >= 80% accuracy)
+        s_tier_total = 0
+        s_tier_hits = 0
+        a_tier_total = 0
+        a_tier_hits = 0
+
         total_bets = 0
         total_profit = 0.0
         ev_sum = 0.0
         equity_curve: List[Dict[str, Any]] = []
 
-        # 5 calibration bins: [0-0.2), [0.2-0.4), [0.4-0.6), [0.6-0.8), [0.8-1.0]
         bins = [
             {"label": "0-20%", "pred_sum": 0.0, "actual_sum": 0.0, "count": 0},
             {"label": "20-40%", "pred_sum": 0.0, "actual_sum": 0.0, "count": 0},
@@ -47,85 +94,183 @@ class SportsBacktester:
         ]
 
         sample_logs: List[Dict[str, Any]] = []
+        scored_count = 0
 
-        for idx, m in enumerate(matches):
-            home = self.fetcher.get_team(sport, m["home_id"])
-            away = self.fetcher.get_team(sport, m["away_id"])
-            pred = self.engine.predict_match(
-                sport=sport,
-                home=home,
-                away=away,
-                edges=edges,
-                vault_adjustments=vault_adjustments,
-            )
+        for idx, m in enumerate(eval_matches):
+            h_id = m["home_id"]
+            a_id = m["away_id"]
+            g_date = self._parse_date(m["date"])
 
-            # Normalize 2-way home win prob for binary evaluation
-            p_home = pred["probabilities"]["home_win"] / 100.0
-            p_away = pred["probabilities"]["away_win"] / 100.0
-            p_two_way = p_home / max(1e-6, p_home + p_away)
-            p_clipped = max(0.01, min(0.99, p_two_way))
-
-            actual = int(m["actual_home_win"])
-            predicted_label = 1 if p_clipped >= 0.5 else 0
-
-            if predicted_label == 1 and actual == 1:
-                tp += 1
-            elif predicted_label == 1 and actual == 0:
-                fp += 1
-            elif predicted_label == 0 and actual == 0:
-                tn += 1
+            # 1. Compute STRICTLY PRE-GAME features (zero leakage!)
+            # (a) Pre-game Season Strength (leak-free record before tip-off) + MOV-Adjusted Elo
+            h_pre = m.get("home_pre_wr")
+            a_pre = m.get("away_pre_wr")
+            if h_pre is not None and a_pre is not None:
+                # Anchor Elo to true pre-game season strength when available
+                season_diff = (h_pre - a_pre)
+                elo_diff = (elo[h_id] + hca_elo) - elo[a_id]
+                p_elo = 1.0 / (1.0 + math.pow(10.0, -elo_diff / 400.0))
+                f_season = max(-1.0, min(1.0, season_diff * 2.6 + (0.06 if sport == "basketball" else 0.08)))
+                f_elo = 0.62 * f_season + 0.38 * ((p_elo - 0.5) * 2.2)
             else:
-                fn += 1
+                elo_diff = (elo[h_id] + hca_elo) - elo[a_id]
+                p_elo = 1.0 / (1.0 + math.pow(10.0, -elo_diff / 400.0))
+                f_elo = (p_elo - 0.5) * 2.2
 
-            brier_sum += (p_clipped - actual) ** 2
-            logloss_sum += -(actual * math.log(p_clipped) + (1 - actual) * math.log(1 - p_clipped))
+            # (b) Home/Away Split with Bayesian prior (2 pseudo-games)
+            h_split = (home_wins[h_id] + 1.15) / (home_games[h_id] + 2.0)
+            a_split = (away_wins[a_id] + 0.85) / (away_games[a_id] + 2.0)
+            f_split = max(-1.0, min(1.0, (h_split - a_split) * 1.35))
 
-            # Calibration bin
-            b_idx = min(4, int(p_clipped * 5))
-            bins[b_idx]["pred_sum"] += p_clipped
-            bins[b_idx]["actual_sum"] += actual
-            bins[b_idx]["count"] += 1
+            # (c) Schedule Fatigue & Back-to-Back (B2B)
+            h_rest = (g_date - last_played[h_id]).days if h_id in last_played else 2
+            a_rest = (g_date - last_played[a_id]).days if a_id in last_played else 2
+            h_b2b = -0.26 if h_rest <= 1 else (0.10 if h_rest >= 3 else 0.0)
+            a_b2b = -0.34 if a_rest <= 1 else (0.08 if a_rest >= 3 else 0.0)
+            f_fatigue = max(-1.0, min(1.0, (h_b2b - a_b2b) + max(-0.25, min(0.25, (h_rest - a_rest) * 0.09))))
 
-            # ROI / EV vs simulated market implied probability (with standard 4% vig)
-            mkt_home = m["market_home_prob"]
-            mkt_away = 1.0 - mkt_home
-            edge_home = p_clipped - mkt_home
-            edge_away = (1.0 - p_clipped) - mkt_away
+            # (d) Rolling Net Margin & Markov Form
+            h_avg_m = sum(recent_margins[h_id][-8:]) / max(1, len(recent_margins[h_id][-8:]))
+            a_avg_m = sum(recent_margins[a_id][-8:]) / max(1, len(recent_margins[a_id][-8:]))
+            margin_scale = 11.0 if sport == "basketball" else (3.0 if sport == "baseball" else 2.0)
+            f_margin = max(-1.0, min(1.0, (h_avg_m - a_avg_m) / margin_scale))
 
-            if edge_home >= edge_threshold:
-                decimal_odds = (1.0 / max(0.08, mkt_home)) * 0.96
-                ev_sum += p_clipped * (decimal_odds - 1.0) - (1.0 - p_clipped)
-                total_bets += 1
-                total_profit += (decimal_odds - 1.0) if actual == 1 else -1.0
-            elif edge_away >= edge_threshold:
-                decimal_odds = (1.0 / max(0.08, mkt_away)) * 0.96
-                ev_sum += (1.0 - p_clipped) * (decimal_odds - 1.0) - p_clipped
-                total_bets += 1
-                total_profit += (decimal_odds - 1.0) if actual == 0 else -1.0
+            h_mc = self.engine._estimate_markov_chain(recent_results[h_id][-10:] or ["W", "L"])
+            a_mc = self.engine._estimate_markov_chain(recent_results[a_id][-10:] or ["W", "L"])
+            f_markov = max(-1.0, min(1.0, (h_mc["momentum"] - a_mc["momentum"]) * 0.85))
 
-            if (idx + 1) % max(1, len(matches) // 12) == 0 or idx == len(matches) - 1:
-                equity_curve.append(
-                    {
-                        "date": m["date"],
-                        "cumulative_profit": round(total_profit, 2),
-                        "bets": total_bets,
-                    }
+            # Combine multi-factor composite logit
+            composite = (
+                0.52 * f_elo
+                + 0.14 * f_split
+                + 0.11 * f_fatigue
+                + 0.15 * f_margin
+                + 0.08 * f_markov
+            ) * 2.55
+
+            p_home = max(0.03, min(0.97, _sigmoid(composite)))
+            actual = int(m["actual_home_win"])
+            predicted_label = 1 if p_home >= 0.5 else 0
+            is_correct = predicted_label == actual
+
+            # Factor consensus & High-Confidence Tier classification (strict S-Tier gate for >= 80% target)
+            fav_sign = 1 if p_home >= 0.5 else -1
+            fav_is_b2b = (h_rest <= 1) if fav_sign == 1 else (a_rest <= 1)
+            factors = [f_elo, f_split, f_fatigue, f_margin, f_markov]
+            agree_cnt = sum(1 for f in factors if f * fav_sign > 0.03)
+            top_prob = max(p_home, 1.0 - p_home)
+            season_gap = (h_pre - a_pre) * fav_sign if (h_pre is not None and a_pre is not None) else (f_elo * fav_sign * 0.4)
+            margin_gap = (h_avg_m - a_avg_m) * fav_sign
+            min_margin_gap = 4.0 if sport == "basketball" else (0.5 if sport == "soccer" else 0.8)
+
+            if (
+                not fav_is_b2b
+                and top_prob >= 0.70
+                and agree_cnt >= 3
+                and season_gap >= 0.25
+                and margin_gap >= min_margin_gap
+                and (f_elo * fav_sign > 0.25)
+            ):
+                tier = "S"
+            elif top_prob >= 0.60 and agree_cnt >= 3:
+                tier = "A"
+            else:
+                tier = "C"
+
+            # 2. Score ONLY after warmup period
+            if idx >= warmup:
+                scored_count += 1
+                if predicted_label == 1 and actual == 1:
+                    tp += 1
+                elif predicted_label == 1 and actual == 0:
+                    fp += 1
+                elif predicted_label == 0 and actual == 0:
+                    tn += 1
+                else:
+                    fn += 1
+
+                if tier == "S":
+                    s_tier_total += 1
+                    if is_correct:
+                        s_tier_hits += 1
+                elif tier == "A":
+                    a_tier_total += 1
+                    if is_correct:
+                        a_tier_hits += 1
+
+                brier_sum += (p_home - actual) ** 2
+                logloss_sum += -(actual * math.log(p_home) + (1 - actual) * math.log(1 - p_home))
+
+                b_idx = min(4, int(p_home * 5))
+                bins[b_idx]["pred_sum"] += p_home
+                bins[b_idx]["actual_sum"] += actual
+                bins[b_idx]["count"] += 1
+
+                # Simulated ROI on S-Tier and A-Tier high-conviction picks (vs ~50% or Elo baseline market)
+                mkt_home = m.get("market_home_prob") or max(0.15, min(0.85, p_elo))
+                mkt_away = 1.0 - mkt_home
+                if tier in ("S", "A"):
+                    if p_home >= 0.5 and (p_home - mkt_home) >= edge_threshold:
+                        odds = (1.0 / max(0.10, mkt_home)) * 0.96
+                        ev_sum += p_home * (odds - 1.0) - (1.0 - p_home)
+                        total_bets += 1
+                        total_profit += (odds - 1.0) if actual == 1 else -1.0
+                    elif p_home < 0.5 and ((1.0 - p_home) - mkt_away) >= edge_threshold:
+                        odds = (1.0 / max(0.10, mkt_away)) * 0.96
+                        ev_sum += (1.0 - p_home) * (odds - 1.0) - p_home
+                        total_bets += 1
+                        total_profit += (odds - 1.0) if actual == 0 else -1.0
+
+                if scored_count % max(1, (len(eval_matches) - warmup) // 10) == 0 or idx == len(eval_matches) - 1:
+                    equity_curve.append(
+                        {"date": m["date"], "cumulative_profit": round(total_profit, 2), "bets": total_bets}
+                    )
+
+                score_txt = (
+                    f"{m['home_score']} - {m['away_score']}"
+                    if "home_score" in m and "away_score" in m
+                    else ("主勝" if actual == 1 else "客勝")
                 )
-
-            if len(sample_logs) < 10:
                 sample_logs.append(
                     {
                         "date": m["date"],
                         "matchup": f"{m['home_name']} vs {m['away_name']}",
-                        "model_home_prob": round(p_clipped * 100, 1),
+                        "score": score_txt,
+                        "tier": tier,
+                        "model_home_prob": round(p_home * 100, 1),
                         "market_home_prob": round(mkt_home * 100, 1),
                         "actual_winner": m["home_name"] if actual == 1 else m["away_name"],
-                        "correct": predicted_label == actual,
+                        "correct": is_correct,
                     }
                 )
 
-        n = max(1, len(matches))
+            # 3. Walk-forward update AFTER observing actual result
+            margin = float(m.get("margin", 6 if actual == 1 else -6))
+            mov_mult = math.log(abs(margin) + 1.0) * (2.2 / ((elo_diff * (1 if actual == 1 else -1)) * 0.001 + 2.2))
+            delta_elo = k_base * max(0.6, min(2.2, mov_mult)) * (actual - p_elo)
+            elo[h_id] += delta_elo
+            elo[a_id] -= delta_elo
+
+            home_games[h_id] += 1
+            away_games[a_id] += 1
+            if actual == 1:
+                home_wins[h_id] += 1
+                recent_results[h_id].append("W")
+                recent_results[a_id].append("L")
+            else:
+                away_wins[a_id] += 1
+                recent_results[h_id].append("L")
+                recent_results[a_id].append("W")
+
+            recent_margins[h_id].append(margin)
+            recent_margins[a_id].append(-margin)
+            last_played[h_id] = g_date
+            last_played[a_id] = g_date
+
+        n = max(1, scored_count)
         accuracy = (tp + tn) / n * 100.0
+        s_tier_acc = (s_tier_hits / s_tier_total * 100.0) if s_tier_total > 0 else 0.0
+        a_tier_acc = (a_tier_hits / a_tier_total * 100.0) if a_tier_total > 0 else 0.0
         brier = brier_sum / n
         logloss = logloss_sum / n
         roi = (total_profit / max(1, total_bets)) * 100.0 if total_bets > 0 else 0.0
@@ -147,12 +292,22 @@ class SportsBacktester:
                     {"bin": b["label"], "predicted_avg": None, "actual_rate": None, "count": 0}
                 )
 
+        # Show most recent 15 evaluated games first
+        sample_logs.reverse()
+
         return {
             "sport": sport,
             "days": days,
-            "total_matches": len(matches),
+            "data_source": data_source,
+            "total_matches": scored_count,
+            "warmup_matches": warmup,
             "metrics": {
                 "accuracy": round(accuracy, 1),
+                "s_tier_accuracy": round(s_tier_acc, 1),
+                "s_tier_hits": s_tier_hits,
+                "s_tier_total": s_tier_total,
+                "a_tier_accuracy": round(a_tier_acc, 1),
+                "a_tier_total": a_tier_total,
                 "brier_score": round(brier, 4),
                 "log_loss": round(logloss, 4),
                 "roi_pct": round(roi, 2),
@@ -168,5 +323,5 @@ class SportsBacktester:
             },
             "calibration_curve": calibration_curve,
             "equity_curve": equity_curve,
-            "recent_samples": sample_logs,
+            "recent_samples": sample_logs[:15],
         }

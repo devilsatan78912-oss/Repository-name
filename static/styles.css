@@ -252,6 +252,19 @@ select {
 }
 .eyebrow { font-size: 0.78rem; color: var(--primary); text-transform: uppercase; letter-spacing: 0.6px; }
 .hero-headline { margin: 6px 0 0; font-size: 1.65rem; font-weight: 800; }
+.signal-tier-bar {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.tier-S { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
+.tier-A { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+.tier-C { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
 .hero-badges { display: flex; gap: 12px; }
 .metric-pill {
   background: var(--surface-2);

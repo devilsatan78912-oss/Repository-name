@@ -397,6 +397,54 @@ class SportsMathEngine:
             "away_tactics": away.get("tactical_style", "Balanced"),
         }
 
+    def _compute_schedule_fatigue(
+        self,
+        sport: str,
+        home: Dict[str, Any],
+        away: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """Quantify Back-to-Back (B2B) fatigue, rest advantage, and travel wear."""
+        h_rest = int(home.get("rest_days", 2))
+        a_rest = int(away.get("rest_days", 2))
+        rest_diff = h_rest - a_rest
+
+        # B2B (rest_days <= 1) is a proven strong negative signal, especially for road teams
+        h_b2b_pen = -0.32 if h_rest <= 1 else (0.12 if h_rest >= 3 else 0.0)
+        a_b2b_pen = -0.40 if a_rest <= 1 else (0.10 if a_rest >= 3 else 0.0)
+        raw = (h_b2b_pen - a_b2b_pen) + max(-0.35, min(0.35, rest_diff * 0.14))
+        score = max(-1.0, min(1.0, raw))
+
+        notes = []
+        if a_rest <= 1 and h_rest >= 2:
+            notes.append(f"客隊背靠背出賽 (休息 {a_rest} 天) vs 主隊體能充沛 (休息 {h_rest} 天)")
+        elif h_rest <= 1 and a_rest >= 2:
+            notes.append(f"主隊背靠背疲勞 (休息 {h_rest} 天) vs 客隊休息 {a_rest} 天")
+        else:
+            notes.append(f"雙方休息天數：主隊 {h_rest} 天 vs 客隊 {a_rest} 天")
+
+        return {
+            "score": round(score, 4),
+            "home_rest_days": h_rest,
+            "away_rest_days": a_rest,
+            "notes": notes,
+        }
+
+    def _compute_home_away_split(
+        self,
+        home: Dict[str, Any],
+        away: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """Evaluate Home team's home-court win rate vs Away team's road win rate."""
+        h_home_wr = float(home.get("home_win_rate", 0.58))
+        a_road_wr = float(away.get("away_win_rate", 0.44))
+        raw = (h_home_wr - a_road_wr) * 1.45
+        score = max(-1.0, min(1.0, raw))
+        return {
+            "score": round(score, 4),
+            "home_at_home_wr": round(h_home_wr * 100, 1),
+            "away_on_road_wr": round(a_road_wr * 100, 1),
+        }
+
     # ------------------------------------------------------------------
     # Full Match Prediction & Calibration
     # ------------------------------------------------------------------
@@ -413,24 +461,27 @@ class SportsMathEngine:
 
         f_base = self._compute_base_rating(sport, home, away)
         f_venue = self._compute_venue_factor(sport, home, away)
+        f_fatigue = self._compute_schedule_fatigue(sport, home, away)
+        f_split = self._compute_home_away_split(home, away)
         f_graph = self._compute_matchup_graph(sport, home, away, edges)
         f_injury = self._compute_injury_set_impact(home, away)
         f_markov = self._compute_markov_form(home, away)
 
         composite_logit = (
-            weights["base_rating"] * f_base["score"]
-            + weights["venue"] * f_venue["score"]
-            + weights["matchup_graph"] * f_graph["score"]
-            + weights["injury_set"] * f_injury["score"]
-            + weights["markov_form"] * f_markov["score"]
-        ) * 2.15
+            weights.get("base_rating", 0.30) * f_base["score"]
+            + weights.get("venue", 0.11) * f_venue["score"]
+            + weights.get("schedule_fatigue", 0.12) * f_fatigue["score"]
+            + weights.get("home_away_split", 0.10) * f_split["score"]
+            + weights.get("matchup_graph", 0.13) * f_graph["score"]
+            + weights.get("injury_set", 0.13) * f_injury["score"]
+            + weights.get("markov_form", 0.11) * f_markov["score"]
+        ) * 2.35
 
         home_win_raw = _sigmoid(composite_logit)
 
         # Handle soccer 3-way probabilities (Home / Draw / Away)
         draw_prob = 0.0
         if SPORT_METADATA[sport]["supports_draw"]:
-            # Draw probability peaks when teams are closely matched
             poisson_draw = f_base["detail"].get("poisson_draw", 24.0) / 100.0
             closeness = math.exp(-abs(composite_logit) * 1.15)
             draw_prob = max(0.12, min(0.34, 0.55 * poisson_draw + 0.45 * (0.28 * closeness)))
@@ -441,25 +492,53 @@ class SportsMathEngine:
             home_prob = home_win_raw
             away_prob = 1.0 - home_win_raw
 
-        # Confidence index (0-100): higher when margin is clear & factors agree
+        # Confidence index (0-100): higher when margin is clear & multi-factor consensus agrees
         factor_scores = [
             f_base["score"],
             f_venue["score"],
+            f_fatigue["score"],
+            f_split["score"],
             f_graph["score"],
             f_injury["score"],
             f_markov["score"],
         ]
         agreement = 1.0 - (statistics.pstdev(factor_scores) / 0.85)
         margin_strength = abs(home_prob - away_prob)
-        confidence = max(48.0, min(96.0, 52.0 + margin_strength * 55.0 + max(0.0, agreement) * 18.0))
+        confidence = max(48.0, min(97.0, 50.0 + margin_strength * 62.0 + max(0.0, agreement) * 20.0))
+
+        # High-Confidence Signal Tier Gate (S / A / C)
+        top_prob_pct = max(home_prob, away_prob) * 100.0
+        fav_sign = 1 if home_prob >= away_prob else -1
+        agreeing_factors = sum(1 for s in factor_scores if s * fav_sign > 0.03)
+
+        if top_prob_pct >= 66.0 and confidence >= 74.0 and agreeing_factors >= 4:
+            signal_tier = {
+                "grade": "S",
+                "label": "🔥 S 級黃金精選盤（高信心目標 ≥ 80%）",
+                "summary": f"多達 {agreeing_factors}/7 項專業量化因子方向一致，勝率優勢顯著且無重大衝突。",
+            }
+        elif top_prob_pct >= 57.5 and confidence >= 64.0:
+            signal_tier = {
+                "grade": "A",
+                "label": "✅ A 級優勢盤",
+                "summary": f"具備明確統計優勢（{agreeing_factors}/7 因子同向），適合搭配即時傷兵追蹤。",
+            }
+        else:
+            signal_tier = {
+                "grade": "C",
+                "label": "⚠️ C 級五五波觀望盤",
+                "summary": "雙方實力接近或因子存在拉鋸，模型主動標記為高變異場次，建議觀望。",
+            }
 
         # Per-factor signed percentage point contributions for dashboard breakdown chart
         contributions = {
-            "base_rating": round(weights["base_rating"] * f_base["score"] * 42.0, 2),
-            "venue": round(weights["venue"] * f_venue["score"] * 42.0, 2),
-            "matchup_graph": round(weights["matchup_graph"] * f_graph["score"] * 42.0, 2),
-            "injury_set": round(weights["injury_set"] * f_injury["score"] * 42.0, 2),
-            "markov_form": round(weights["markov_form"] * f_markov["score"] * 42.0, 2),
+            "base_rating": round(weights.get("base_rating", 0.30) * f_base["score"] * 42.0, 2),
+            "venue": round(weights.get("venue", 0.11) * f_venue["score"] * 42.0, 2),
+            "schedule_fatigue": round(weights.get("schedule_fatigue", 0.12) * f_fatigue["score"] * 42.0, 2),
+            "home_away_split": round(weights.get("home_away_split", 0.10) * f_split["score"] * 42.0, 2),
+            "matchup_graph": round(weights.get("matchup_graph", 0.13) * f_graph["score"] * 42.0, 2),
+            "injury_set": round(weights.get("injury_set", 0.13) * f_injury["score"] * 42.0, 2),
+            "markov_form": round(weights.get("markov_form", 0.11) * f_markov["score"] * 42.0, 2),
         }
 
         return {
@@ -490,6 +569,7 @@ class SportsMathEngine:
                 "away_win": round(away_prob * 100, 1),
             },
             "confidence_index": round(confidence, 1),
+            "signal_tier": signal_tier,
             "composite_score": round(composite_logit, 4),
             "weights_used": weights,
             "vault_adaptive_active": bool(vault_adjustments),
@@ -497,6 +577,8 @@ class SportsMathEngine:
             "factors": {
                 "base_rating": f_base,
                 "venue": f_venue,
+                "schedule_fatigue": f_fatigue,
+                "home_away_split": f_split,
                 "matchup_graph": f_graph,
                 "injury_set": f_injury,
                 "markov_form": f_markov,

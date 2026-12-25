@@ -55,25 +55,31 @@ SOCCER_API_BASE_URL: str = os.getenv(
 # Default factor weights per sport (all tunable for backtesting & Knowledge Vault adaptation)
 DEFAULT_SPORT_WEIGHTS: Dict[str, Dict[str, float]] = {
     "basketball": {
-        "base_rating": 0.34,
-        "venue": 0.14,
-        "matchup_graph": 0.18,
-        "injury_set": 0.19,
-        "markov_form": 0.15,
+        "base_rating": 0.30,
+        "venue": 0.11,
+        "schedule_fatigue": 0.12,
+        "home_away_split": 0.10,
+        "matchup_graph": 0.13,
+        "injury_set": 0.13,
+        "markov_form": 0.11,
     },
     "baseball": {
-        "base_rating": 0.30,
-        "venue": 0.16,
-        "matchup_graph": 0.24,  # Pitcher-batter H2H carries higher weight
-        "injury_set": 0.15,
-        "markov_form": 0.15,
+        "base_rating": 0.28,
+        "venue": 0.14,
+        "schedule_fatigue": 0.08,
+        "home_away_split": 0.10,
+        "matchup_graph": 0.19,
+        "injury_set": 0.11,
+        "markov_form": 0.10,
     },
     "soccer": {
-        "base_rating": 0.32,
-        "venue": 0.18,  # Home pitch & crowd advantage
-        "matchup_graph": 0.16,
-        "injury_set": 0.18,
-        "markov_form": 0.16,
+        "base_rating": 0.28,
+        "venue": 0.15,
+        "schedule_fatigue": 0.09,
+        "home_away_split": 0.11,
+        "matchup_graph": 0.13,
+        "injury_set": 0.13,
+        "markov_form": 0.11,
     },
 }
 

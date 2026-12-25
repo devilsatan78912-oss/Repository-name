@@ -96,8 +96,9 @@
       <section class="card hero-card">
         <div class="hero-top">
           <div>
-            <span class="eyebrow">最終融合預測勝率 (Elo / Poisson + Discrete Math)</span>
+            <span class="eyebrow">最終融合預測勝率 (Elo / Poisson + 7 大量化因子)</span>
             <h2 id="hero-headline" class="hero-headline">載入中...</h2>
+            <div id="signal-tier-bar" class="signal-tier-bar"></div>
           </div>
           <div class="hero-badges">
             <div class="metric-pill">
@@ -204,7 +205,10 @@
     <main id="tab-backtest" class="tab-panel">
       <section class="card">
         <div class="card-header">
-          <h3>歷史數據回測驗證 (Backtesting Engine)</h3>
+          <div>
+            <h3>歷史數據回測驗證 (Walk-Forward 零洩漏回測引擎)</h3>
+            <span id="backtest-source-badge" class="badge badge-subtle">載入中...</span>
+          </div>
           <div class="inline-controls">
             <label for="backtest-days">回測區間：</label>
             <select id="backtest-days">
@@ -247,8 +251,9 @@
               <tr>
                 <th>日期</th>
                 <th>對戰組合</th>
+                <th>真實比分</th>
+                <th>盤口分級</th>
                 <th>模型主勝率</th>
-                <th>市場隱含勝率</th>
                 <th>實際勝方</th>
                 <th>命中</th>
               </tr>
