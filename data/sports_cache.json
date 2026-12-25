@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-25T15:38:22.564532+00:00",
+  "last_sync_at": "2026-12-25T16:39:34.749895+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -11,10 +11,10 @@
         "event_id": "401909097",
         "sport": "basketball",
         "start_time_tw": "12/26 01:00 (台北)",
-        "day_tag": "明日",
+        "day_tag": "今日",
         "status": "12/25 - 12:00 PM EST",
         "venue": "Madison Square Garden",
-        "market_line": "SA -4.5 · O/U 212.5",
+        "market_line": "SA -4.5 · O/U 211.5",
         "market_home_prob": 31.5,
         "home_id": "NYK",
         "home_zh": "紐約尼克",
@@ -27,7 +27,7 @@
         "event_id": "401909098",
         "sport": "basketball",
         "start_time_tw": "12/26 03:30 (台北)",
-        "day_tag": "明日",
+        "day_tag": "今日",
         "status": "12/25 - 2:30 PM EST",
         "venue": "TD Garden",
         "market_line": "BOS -6.5 · O/U 226.5",
@@ -43,11 +43,11 @@
         "event_id": "401909099",
         "sport": "basketball",
         "start_time_tw": "12/26 06:00 (台北)",
-        "day_tag": "明日",
+        "day_tag": "今日",
         "status": "12/25 - 5:00 PM EST",
         "venue": "crypto.com Arena",
-        "market_line": "PHI -1.5 · O/U 219.5",
-        "market_home_prob": 43.6,
+        "market_line": "LAL -1.5 · O/U 219.5",
+        "market_home_prob": 56.4,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
         "home_record": "23-7",
@@ -59,7 +59,7 @@
         "event_id": "401909100",
         "sport": "basketball",
         "start_time_tw": "12/26 09:00 (台北)",
-        "day_tag": "明日",
+        "day_tag": "今日",
         "status": "12/25 - 8:00 PM EST",
         "venue": "Target Center",
         "market_line": "MIN -4.5 · O/U 223.5",
@@ -75,10 +75,10 @@
         "event_id": "401909101",
         "sport": "basketball",
         "start_time_tw": "12/26 11:30 (台北)",
-        "day_tag": "明日",
+        "day_tag": "今日",
         "status": "12/25 - 10:30 PM EST",
         "venue": "Chase Center",
-        "market_line": "DEN -4.5 · O/U 234.5",
+        "market_line": "DEN -4.5 · O/U 236.5",
         "market_home_prob": 31.5,
         "home_id": "GSW",
         "home_zh": "金州勇士",
@@ -91,7 +91,7 @@
         "event_id": "401910187",
         "sport": "basketball",
         "start_time_tw": "12/27 02:00 (台北)",
-        "day_tag": "後天",
+        "day_tag": "明日",
         "status": "12/26 - 1:00 PM EST",
         "venue": "Capital One Arena",
         "market_line": "",
@@ -107,7 +107,7 @@
         "event_id": "401910188",
         "sport": "basketball",
         "start_time_tw": "12/27 04:30 (台北)",
-        "day_tag": "後天",
+        "day_tag": "明日",
         "status": "12/26 - 3:30 PM EST",
         "venue": "State Farm Arena",
         "market_line": "",
@@ -123,7 +123,7 @@
         "event_id": "401910189",
         "sport": "basketball",
         "start_time_tw": "12/27 06:00 (台北)",
-        "day_tag": "後天",
+        "day_tag": "明日",
         "status": "12/26 - 5:00 PM EST",
         "venue": "Delta Center",
         "market_line": "",
@@ -139,7 +139,7 @@
         "event_id": "401910190",
         "sport": "basketball",
         "start_time_tw": "12/27 07:00 (台北)",
-        "day_tag": "後天",
+        "day_tag": "明日",
         "status": "12/26 - 6:00 PM EST",
         "venue": "Barclays Center",
         "market_line": "",
@@ -155,7 +155,7 @@
         "event_id": "401910191",
         "sport": "basketball",
         "start_time_tw": "12/27 08:00 (台北)",
-        "day_tag": "後天",
+        "day_tag": "明日",
         "status": "12/26 - 7:00 PM EST",
         "venue": "Kia Center",
         "market_line": "",
@@ -171,7 +171,7 @@
         "event_id": "401910192",
         "sport": "basketball",
         "start_time_tw": "12/27 09:00 (台北)",
-        "day_tag": "後天",
+        "day_tag": "明日",
         "status": "12/26 - 8:00 PM EST",
         "venue": "United Center",
         "market_line": "",
@@ -187,7 +187,7 @@
         "event_id": "401910193",
         "sport": "basketball",
         "start_time_tw": "12/27 09:00 (台北)",
-        "day_tag": "後天",
+        "day_tag": "明日",
         "status": "12/26 - 8:00 PM EST",
         "venue": "American Airlines Center",
         "market_line": "",
@@ -203,7 +203,7 @@
         "event_id": "401910194",
         "sport": "basketball",
         "start_time_tw": "12/27 11:30 (台北)",
-        "day_tag": "後天",
+        "day_tag": "明日",
         "status": "12/26 - 10:30 PM EST",
         "venue": "Intuit Dome",
         "market_line": "",
@@ -214,6 +214,86 @@
         "away_id": "MEM",
         "away_zh": "曼斐斯灰熊",
         "away_record": "21-11"
+      },
+      {
+        "event_id": "401910195",
+        "sport": "basketball",
+        "start_time_tw": "12/28 04:30 (台北)",
+        "day_tag": "後天",
+        "status": "12/27 - 3:30 PM EST",
+        "venue": "Toyota Center (Houston)",
+        "market_line": "",
+        "market_home_prob": null,
+        "home_id": "HOU",
+        "home_zh": "休士頓火箭",
+        "home_record": "22-8",
+        "away_id": "OKC",
+        "away_zh": "奧克拉荷馬雷霆",
+        "away_record": "16-14"
+      },
+      {
+        "event_id": "401910196",
+        "sport": "basketball",
+        "start_time_tw": "12/28 07:00 (台北)",
+        "day_tag": "後天",
+        "status": "12/27 - 6:00 PM EST",
+        "venue": "Rocket Arena",
+        "market_line": "",
+        "market_home_prob": null,
+        "home_id": "CLE",
+        "home_zh": "克里夫蘭騎士",
+        "home_record": "14-17",
+        "away_id": "WAS",
+        "away_zh": "華盛頓巫師",
+        "away_record": "11-20"
+      },
+      {
+        "event_id": "401910197",
+        "sport": "basketball",
+        "start_time_tw": "12/28 07:00 (台北)",
+        "day_tag": "後天",
+        "status": "12/27 - 6:00 PM EST",
+        "venue": "Kaseya Center",
+        "market_line": "",
+        "market_home_prob": null,
+        "home_id": "MIA",
+        "home_zh": "邁阿密熱火",
+        "home_record": "20-10",
+        "away_id": "CHA",
+        "away_zh": "夏洛特黃蜂",
+        "away_record": "11-18"
+      },
+      {
+        "event_id": "401910198",
+        "sport": "basketball",
+        "start_time_tw": "12/28 07:00 (台北)",
+        "day_tag": "後天",
+        "status": "12/27 - 6:00 PM EST",
+        "venue": "Madison Square Garden",
+        "market_line": "",
+        "market_home_prob": null,
+        "home_id": "NYK",
+        "home_zh": "紐約尼克",
+        "home_record": "15-15",
+        "away_id": "BKN",
+        "away_zh": "布魯克林籃網",
+        "away_record": "11-19"
+      },
+      {
+        "event_id": "401910199",
+        "sport": "basketball",
+        "start_time_tw": "12/28 07:00 (台北)",
+        "day_tag": "後天",
+        "status": "12/27 - 6:00 PM EST",
+        "venue": "Kia Center",
+        "market_line": "",
+        "market_home_prob": null,
+        "home_id": "ORL",
+        "home_zh": "奧蘭多魔術",
+        "home_record": "15-14",
+        "away_id": "MIL",
+        "away_zh": "密爾瓦基公鹿",
+        "away_record": "5-27"
       }
     ],
     "baseball": [
@@ -479,7 +559,7 @@
         "event_id": "401878737",
         "sport": "soccer",
         "start_time_tw": "12/26 20:30 (台北)",
-        "day_tag": "明日",
+        "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Villa Park",
         "market_line": "AVL +120 · O/U 2.5",
@@ -495,7 +575,7 @@
         "event_id": "401879197",
         "sport": "soccer",
         "start_time_tw": "12/26 23:00 (台北)",
-        "day_tag": "明日",
+        "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Hill Dickinson Stadium",
         "market_line": "EVE -115 · O/U 2.5",
@@ -511,7 +591,7 @@
         "event_id": "401878734",
         "sport": "soccer",
         "start_time_tw": "12/26 23:00 (台北)",
-        "day_tag": "明日",
+        "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Craven Cottage",
         "market_line": "BHA -110 · O/U 2.5",
@@ -527,10 +607,10 @@
         "event_id": "401879196",
         "sport": "soccer",
         "start_time_tw": "12/26 23:00 (台北)",
-        "day_tag": "明日",
+        "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Portman Road",
-        "market_line": "BRE -145 · O/U 2.5",
+        "market_line": "BRE -150 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "IPS",
         "home_zh": "伊普斯威奇",
@@ -543,7 +623,7 @@
         "event_id": "401878731",
         "sport": "soccer",
         "start_time_tw": "12/26 23:00 (台北)",
-        "day_tag": "明日",
+        "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Tottenham Hotspur Stadium",
         "market_line": "TOT +125 · O/U 2.5",
@@ -559,10 +639,10 @@
         "event_id": "401878733",
         "sport": "soccer",
         "start_time_tw": "12/27 01:30 (台北)",
-        "day_tag": "後天",
+        "day_tag": "明日",
         "status": "Scheduled",
         "venue": "The MKM Stadium",
-        "market_line": "LIV -190 · O/U 2.5",
+        "market_line": "LIV -195 · O/U 3.5",
         "market_home_prob": 5.0,
         "home_id": "HUL",
         "home_zh": "Hull City",
@@ -575,7 +655,7 @@
         "event_id": "401878732",
         "sport": "soccer",
         "start_time_tw": "12/27 04:00 (台北)",
-        "day_tag": "後天",
+        "day_tag": "明日",
         "status": "Scheduled",
         "venue": "St. James' Park",
         "market_line": "MNC -115 · O/U 3.5",
@@ -586,6 +666,54 @@
         "away_id": "MCI",
         "away_zh": "曼城",
         "away_record": "9-4-3"
+      },
+      {
+        "event_id": "401878736",
+        "sport": "soccer",
+        "start_time_tw": "12/27 22:00 (台北)",
+        "day_tag": "明日",
+        "status": "Scheduled",
+        "venue": "Coventry Building Society Arena",
+        "market_line": "CHE -155 · O/U 3.5",
+        "market_home_prob": 5.0,
+        "home_id": "COV",
+        "home_zh": "Coventry City",
+        "home_record": "5-1-10",
+        "away_id": "CHE",
+        "away_zh": "切爾西",
+        "away_record": "7-2-7"
+      },
+      {
+        "event_id": "401879195",
+        "sport": "soccer",
+        "start_time_tw": "12/28 00:30 (台北)",
+        "day_tag": "後天",
+        "status": "Scheduled",
+        "venue": "Old Trafford",
+        "market_line": "MAN +105 · O/U 2.5",
+        "market_home_prob": 5.0,
+        "home_id": "MAN",
+        "home_zh": "Manchester United",
+        "home_record": "2-5-9",
+        "away_id": "NFO",
+        "away_zh": "諾丁漢森林",
+        "away_record": "4-6-6"
+      },
+      {
+        "event_id": "401878735",
+        "sport": "soccer",
+        "start_time_tw": "12/28 03:00 (台北)",
+        "day_tag": "後天",
+        "status": "Scheduled",
+        "venue": "Selhurst Park",
+        "market_line": "ARS -240 · O/U 2.5",
+        "market_home_prob": 5.0,
+        "home_id": "CRY",
+        "home_zh": "水晶宮",
+        "home_record": "3-3-10",
+        "away_id": "ARS",
+        "away_zh": "兵工廠 (阿森納)",
+        "away_record": "11-4-1"
       }
     ]
   },
@@ -595,7 +723,7 @@
         "id": "BOS",
         "name": "Boston Celtics",
         "zh_name": "波士頓塞爾提克",
-        "elo": 1625.6,
+        "elo": 1625.0,
         "off_rating": 122.4,
         "def_rating": 110.8,
         "pace": 98.2,
@@ -706,7 +834,7 @@
         "id": "DEN",
         "name": "Denver Nuggets",
         "zh_name": "丹佛金塊",
-        "elo": 1574.0,
+        "elo": 1573.2,
         "off_rating": 118.9,
         "def_rating": 113.5,
         "pace": 97.4,
@@ -839,7 +967,7 @@
         "id": "OKC",
         "name": "Oklahoma City Thunder",
         "zh_name": "奧克拉荷馬雷霆",
-        "elo": 1562.4,
+        "elo": 1560.9,
         "off_rating": 119.5,
         "def_rating": 107.6,
         "pace": 100.8,
@@ -974,7 +1102,7 @@
         "id": "LAL",
         "name": "Los Angeles Lakers",
         "zh_name": "洛杉磯湖人",
-        "elo": 1634.7,
+        "elo": 1635.2,
         "off_rating": 115.6,
         "def_rating": 114.8,
         "pace": 99.1,
@@ -1083,7 +1211,7 @@
         "id": "GSW",
         "name": "Golden State Warriors",
         "zh_name": "金州勇士",
-        "elo": 1550.8,
+        "elo": 1550.2,
         "off_rating": 116.4,
         "def_rating": 112.1,
         "pace": 100.4,
@@ -1205,12 +1333,12 @@
         "id": "MIL",
         "name": "Milwaukee Bucks",
         "zh_name": "密爾瓦基公鹿",
-        "elo": 1618.0,
+        "elo": 1493.8,
         "off_rating": 117.2,
         "def_rating": 113.0,
         "pace": 99.6,
         "tactical_style": "Pick & Roll Rim Attack (擋拆衝框)",
-        "record": "19-12",
+        "record": "5-27",
         "recent_results": [
           "L",
           "L",
@@ -1768,6 +1896,18 @@
           },
           {
             "id": "espn_phi_0",
+            "name": "Joel Embiid",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Embiid (ankle) has been ruled out for Friday's game against the Lakers"
+          },
+          {
+            "id": "espn_phi_1",
             "name": "Adem Bona",
             "pos": "C",
             "usage": 0.18,
@@ -1779,7 +1919,7 @@
             "injury_note": "Bona (hamstring) is probable for Friday's game against the Lakers."
           },
           {
-            "id": "espn_phi_1",
+            "id": "espn_phi_2",
             "name": "LeBron James",
             "pos": "F",
             "usage": 0.18,
@@ -1789,18 +1929,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "James (back) is probable for Friday's game against the Lakers."
-          },
-          {
-            "id": "espn_phi_2",
-            "name": "Joel Embiid",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Embiid will be re-evaluated in one week due to a left ankle sprain/bon"
           }
         ]
       },
@@ -1935,7 +2063,7 @@
         "id": "WAS",
         "name": "Washington Wizards",
         "zh_name": "華盛頓巫師",
-        "elo": 1503.4,
+        "elo": 1503.5,
         "off_rating": 115.7,
         "def_rating": 115.0,
         "pace": 99.0,
@@ -2027,7 +2155,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Davis (back) has been ruled out for Wednesday's game against Cleveland"
@@ -2154,7 +2282,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Morant (nose) is out for Wednesday's game against the Celtics."
@@ -2316,7 +2444,7 @@
         "id": "CHA",
         "name": "Charlotte Hornets",
         "zh_name": "夏洛特黃蜂",
-        "elo": 1511.2,
+        "elo": 1511.3,
         "off_rating": 116.0,
         "def_rating": 114.8,
         "pace": 99.0,
@@ -2403,6 +2531,18 @@
           },
           {
             "id": "espn_cha_0",
+            "name": "Moussa Diabate",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Diabate (concussion) is out for Wednesday's game against the Magic."
+          },
+          {
+            "id": "espn_cha_1",
             "name": "Coby White",
             "pos": "G",
             "usage": 0.18,
@@ -2414,7 +2554,7 @@
             "injury_note": "White won't return to Wednesday's game against the Magic due to a left"
           },
           {
-            "id": "espn_cha_1",
+            "id": "espn_cha_2",
             "name": "Grayson Allen",
             "pos": "G",
             "usage": 0.18,
@@ -2424,18 +2564,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Allen won't return to Wednesday's game against the Magic due to a righ"
-          },
-          {
-            "id": "espn_cha_2",
-            "name": "Moussa Diabate",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Diabate (concussion) is out for Wednesday's game against the Magic."
           }
         ]
       },
@@ -2443,7 +2571,7 @@
         "id": "UTA",
         "name": "Utah Jazz",
         "zh_name": "猶他爵士",
-        "elo": 1472.3,
+        "elo": 1472.5,
         "off_rating": 114.7,
         "def_rating": 115.8,
         "pace": 99.0,
@@ -2558,7 +2686,7 @@
         "id": "IND",
         "name": "Indiana Pacers",
         "zh_name": "印第安納溜馬",
-        "elo": 1528.5,
+        "elo": 1528.6,
         "off_rating": 116.5,
         "def_rating": 114.3,
         "pace": 99.0,
@@ -2650,7 +2778,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Smith (illness) is listed as questionable for Wednesday's game against"
@@ -2685,7 +2813,7 @@
         "id": "BKN",
         "name": "Brooklyn Nets",
         "zh_name": "布魯克林籃網",
-        "elo": 1507.2,
+        "elo": 1507.3,
         "off_rating": 115.8,
         "def_rating": 114.9,
         "pace": 99.0,
@@ -2788,7 +2916,7 @@
         "id": "NOP",
         "name": "New Orleans Pelicans",
         "zh_name": "紐奧良鵜鶘",
-        "elo": 1469.7,
+        "elo": 1469.9,
         "off_rating": 114.6,
         "def_rating": 115.9,
         "pace": 99.0,
@@ -2880,7 +3008,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Williamson (personal) has been ruled out for Wednesday's game against "
@@ -2915,7 +3043,7 @@
         "id": "ORL",
         "name": "Orlando Magic",
         "zh_name": "奧蘭多魔術",
-        "elo": 1555.4,
+        "elo": 1555.5,
         "off_rating": 117.4,
         "def_rating": 113.6,
         "pace": 99.0,
@@ -3007,7 +3135,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Richardson (concussion) has been ruled out for Wednesday's game agains"
@@ -3042,7 +3170,7 @@
         "id": "TOR",
         "name": "Toronto Raptors",
         "zh_name": "多倫多暴龍",
-        "elo": 1517.8,
+        "elo": 1517.9,
         "off_rating": 116.2,
         "def_rating": 114.6,
         "pace": 99.0,
@@ -3134,7 +3262,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Battle (ankle) is out for Wednesday's game in Memphis, Vivek Jacob of "
@@ -3169,7 +3297,7 @@
         "id": "CHI",
         "name": "Chicago Bulls",
         "zh_name": "芝加哥公牛",
-        "elo": 1528.5,
+        "elo": 1528.6,
         "off_rating": 116.5,
         "def_rating": 114.3,
         "pace": 99.0,
@@ -3256,27 +3384,27 @@
           },
           {
             "id": "espn_chi_0",
-            "name": "Patrick Williams",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Williams (hamstring) has been ruled out for Wednesday's game at Miami."
-          },
-          {
-            "id": "espn_chi_1",
             "name": "Noa Essengue",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Essengue (hip) has been ruled out for Wednesday's game at Miami."
+          },
+          {
+            "id": "espn_chi_1",
+            "name": "Patrick Williams",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Williams (hamstring) has been ruled out for Wednesday's game at Miami."
           },
           {
             "id": "espn_chi_2",
@@ -3510,6 +3638,30 @@
           },
           {
             "id": "espn_dal_0",
+            "name": "Tobi Lawal",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Lawal (ankle) has been ruled out for Wednesday's game against the King"
+          },
+          {
+            "id": "espn_dal_1",
+            "name": "Naji Marshall",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Marshall (shoulder) has been ruled out for Wednesday's game against th"
+          },
+          {
+            "id": "espn_dal_2",
             "name": "Tarik Biberovic",
             "pos": "F",
             "usage": 0.18,
@@ -3519,30 +3671,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Biberovic (heel) has been ruled out for Wednesday's game against the K"
-          },
-          {
-            "id": "espn_dal_1",
-            "name": "Naji Marshall",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Marshall (shoulder) has been ruled out for Wednesday's game against th"
-          },
-          {
-            "id": "espn_dal_2",
-            "name": "Tobi Lawal",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Lawal (ankle) has been ruled out for Wednesday's game against the King"
           }
         ]
       },
@@ -3677,7 +3805,7 @@
         "id": "LAC",
         "name": "LA Clippers",
         "zh_name": "洛杉磯快艇",
-        "elo": 1455.9,
+        "elo": 1456.1,
         "off_rating": 114.2,
         "def_rating": 116.2,
         "pace": 99.0,
@@ -3764,6 +3892,30 @@
           },
           {
             "id": "espn_lac_0",
+            "name": "Isaiah Jackson",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Jackson (illness) has been ruled out for Wednesday's game against the "
+          },
+          {
+            "id": "espn_lac_1",
+            "name": "Keaton Wagler",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Head coach Tyronn Lue said that Wagler is day-to-day due to groin sore"
+          },
+          {
+            "id": "espn_lac_2",
             "name": "Darius Garland",
             "pos": "G",
             "usage": 0.18,
@@ -3773,30 +3925,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Garland (ankle) appeared to tweak his ankle during Wednesday's 114-109"
-          },
-          {
-            "id": "espn_lac_1",
-            "name": "Keaton Wagler",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Head coach Tyronn Lue said that Wagler is day-to-day due to groin sore"
-          },
-          {
-            "id": "espn_lac_2",
-            "name": "Isaiah Jackson",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Jackson (illness) has been ruled out for Wednesday's game against the "
           }
         ]
       },
@@ -3924,6 +4052,224 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Lovering will come off the bench in Tuesday's tilt with the 76ers."
+          }
+        ]
+      },
+      "HOU": {
+        "id": "HOU",
+        "name": "Houston Rockets",
+        "zh_name": "休士頓火箭",
+        "elo": 1624.5,
+        "off_rating": 119.7,
+        "def_rating": 111.8,
+        "pace": 99.0,
+        "tactical_style": "Live Synced Balanced (即時戰績同步)",
+        "record": "22-8",
+        "recent_results": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "rest_days": 1,
+        "venue": {
+          "name": "Toyota Center (Houston)",
+          "altitude_ft": 500,
+          "indoor": true,
+          "home_crowd_boost": 0.75,
+          "pace_factor": 1.0,
+          "weather": "室內恆溫"
+        },
+        "roster": [
+          {
+            "id": "hou_1",
+            "name": "Rockets 核心主力 #1",
+            "pos": "PG",
+            "usage": 0.29,
+            "impact": 6.6,
+            "vorp": 5.3,
+            "status": "Active",
+            "synergy": [
+              "hou_2",
+              "hou_3"
+            ]
+          },
+          {
+            "id": "hou_2",
+            "name": "Rockets 副核心 #2",
+            "pos": "SG",
+            "usage": 0.25,
+            "impact": 4.4,
+            "vorp": 3.7,
+            "status": "Active",
+            "synergy": [
+              "hou_1"
+            ]
+          },
+          {
+            "id": "hou_3",
+            "name": "Rockets 先發主力 #3",
+            "pos": "SF",
+            "usage": 0.21,
+            "impact": 3.5,
+            "vorp": 3.0,
+            "status": "Active",
+            "synergy": [
+              "hou_1"
+            ]
+          },
+          {
+            "id": "hou_4",
+            "name": "Rockets 輪換先發 #4",
+            "pos": "PF",
+            "usage": 0.18,
+            "impact": 2.8,
+            "vorp": 2.4,
+            "status": "Active",
+            "synergy": []
+          },
+          {
+            "id": "hou_5",
+            "name": "Rockets 防守大鎖 #5",
+            "pos": "C",
+            "usage": 0.16,
+            "impact": 2.6,
+            "vorp": 2.2,
+            "status": "Active",
+            "synergy": []
+          },
+          {
+            "id": "espn_hou_0",
+            "name": "Jabari Smith Jr.",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Smith (ankle) has been ruled out for Wednesday's game against the 76er"
+          }
+        ]
+      },
+      "CLE": {
+        "id": "CLE",
+        "name": "Cleveland Cavaliers",
+        "zh_name": "克里夫蘭騎士",
+        "elo": 1531.2,
+        "off_rating": 116.7,
+        "def_rating": 114.2,
+        "pace": 99.0,
+        "tactical_style": "Live Synced Balanced (即時戰績同步)",
+        "record": "14-17",
+        "recent_results": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "rest_days": 1,
+        "venue": {
+          "name": "Rocket Arena",
+          "altitude_ft": 500,
+          "indoor": true,
+          "home_crowd_boost": 0.75,
+          "pace_factor": 1.0,
+          "weather": "室內恆溫"
+        },
+        "roster": [
+          {
+            "id": "cle_1",
+            "name": "Cavaliers 核心主力 #1",
+            "pos": "PG",
+            "usage": 0.29,
+            "impact": 5.2,
+            "vorp": 4.2,
+            "status": "Active",
+            "synergy": [
+              "cle_2",
+              "cle_3"
+            ]
+          },
+          {
+            "id": "cle_2",
+            "name": "Cavaliers 副核心 #2",
+            "pos": "SG",
+            "usage": 0.25,
+            "impact": 3.6,
+            "vorp": 3.0,
+            "status": "Active",
+            "synergy": [
+              "cle_1"
+            ]
+          },
+          {
+            "id": "cle_3",
+            "name": "Cavaliers 先發主力 #3",
+            "pos": "SF",
+            "usage": 0.21,
+            "impact": 2.8,
+            "vorp": 2.4,
+            "status": "Active",
+            "synergy": [
+              "cle_1"
+            ]
+          },
+          {
+            "id": "cle_4",
+            "name": "Cavaliers 輪換先發 #4",
+            "pos": "PF",
+            "usage": 0.18,
+            "impact": 2.2,
+            "vorp": 2.0,
+            "status": "Active",
+            "synergy": []
+          },
+          {
+            "id": "cle_5",
+            "name": "Cavaliers 防守大鎖 #5",
+            "pos": "C",
+            "usage": 0.16,
+            "impact": 2.1,
+            "vorp": 1.8,
+            "status": "Active",
+            "synergy": []
+          },
+          {
+            "id": "espn_cle_0",
+            "name": "Jaylon Tyson",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Tyson is expected to miss at least the next 7-10 days while continuing"
+          },
+          {
+            "id": "espn_cle_1",
+            "name": "Nae'Qwan Tomlin",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs."
           }
         ]
       }
@@ -6627,7 +6973,7 @@
         "id": "MCI",
         "name": "Manchester City",
         "zh_name": "曼城",
-        "elo": 1810.8,
+        "elo": 1810.2,
         "xg_for": 2.28,
         "xg_against": 0.94,
         "tactical_style": "Possession Control (高控球傳控)",
@@ -6724,11 +7070,11 @@
         "id": "ARS",
         "name": "Arsenal",
         "zh_name": "兵工廠 (阿森納)",
-        "elo": 1848.0,
+        "elo": 1849.4,
         "xg_for": 2.12,
         "xg_against": 0.86,
         "tactical_style": "Structured High Press (結構高壓逼搶)",
-        "record": "12-4-2",
+        "record": "11-4-1",
         "recent_results": [
           "W",
           "D",
@@ -6821,7 +7167,7 @@
         "id": "LIV",
         "name": "Liverpool",
         "zh_name": "利物浦",
-        "elo": 1801.1,
+        "elo": 1800.3,
         "xg_for": 2.34,
         "xg_against": 0.92,
         "tactical_style": "Direct Counter-Press (垂直反搶)",
@@ -6915,11 +7261,11 @@
         "id": "CHE",
         "name": "Chelsea",
         "zh_name": "切爾西",
-        "elo": 1775.0,
+        "elo": 1757.6,
         "xg_for": 1.98,
         "xg_against": 1.18,
         "tactical_style": "Vertical Transition (快速縱向轉換)",
-        "record": "10-5-3",
+        "record": "7-2-7",
         "recent_results": [
           "W",
           "W",
@@ -7009,7 +7355,7 @@
         "id": "AVL",
         "name": "Aston Villa",
         "zh_name": "阿斯頓維拉",
-        "elo": 1779.7,
+        "elo": 1779.9,
         "xg_for": 1.76,
         "xg_against": 1.24,
         "tactical_style": "High Line Offside Trap (高位越位陷阱)",
@@ -7197,7 +7543,7 @@
         "id": "LEE",
         "name": "Leeds United",
         "zh_name": "里茲聯",
-        "elo": 1789.8,
+        "elo": 1789.9,
         "xg_for": 1.92,
         "xg_against": 1.2,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7287,7 +7633,7 @@
         "id": "EVE",
         "name": "Everton",
         "zh_name": "艾佛頓",
-        "elo": 1729.7,
+        "elo": 1729.9,
         "xg_for": 1.7,
         "xg_against": 1.35,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7377,7 +7723,7 @@
         "id": "SUN",
         "name": "Sunderland",
         "zh_name": "桑德蘭",
-        "elo": 1699.6,
+        "elo": 1699.9,
         "xg_for": 1.6,
         "xg_against": 1.42,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7467,7 +7813,7 @@
         "id": "FUL",
         "name": "Fulham",
         "zh_name": "富勒姆",
-        "elo": 1699.6,
+        "elo": 1699.9,
         "xg_for": 1.6,
         "xg_against": 1.42,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7557,7 +7903,7 @@
         "id": "BHA",
         "name": "Brighton & Hove Albion",
         "zh_name": "布萊頓",
-        "elo": 1799.8,
+        "elo": 1799.9,
         "xg_for": 1.95,
         "xg_against": 1.17,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7647,7 +7993,7 @@
         "id": "IPS",
         "name": "Ipswich Town",
         "zh_name": "伊普斯威奇",
-        "elo": 1679.6,
+        "elo": 1679.9,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7737,7 +8083,7 @@
         "id": "BRE",
         "name": "Brentford",
         "zh_name": "布倫特福德",
-        "elo": 1779.8,
+        "elo": 1779.9,
         "xg_for": 1.88,
         "xg_against": 1.22,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7827,7 +8173,7 @@
         "id": "BOU",
         "name": "AFC Bournemouth",
         "zh_name": "伯恩茅斯",
-        "elo": 1759.7,
+        "elo": 1759.9,
         "xg_for": 1.81,
         "xg_against": 1.27,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7917,7 +8263,7 @@
         "id": "HUL",
         "name": "Hull City",
         "zh_name": "Hull City",
-        "elo": 1769.8,
+        "elo": 1769.9,
         "xg_for": 1.85,
         "xg_against": 1.25,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8007,7 +8353,7 @@
         "id": "NEW",
         "name": "Newcastle United",
         "zh_name": "紐卡索聯",
-        "elo": 1769.8,
+        "elo": 1769.9,
         "xg_for": 1.85,
         "xg_against": 1.25,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8088,6 +8434,366 @@
             "usage": 0.16,
             "impact": 2.3,
             "vorp": 2.0,
+            "status": "Active",
+            "synergy": []
+          }
+        ]
+      },
+      "COV": {
+        "id": "COV",
+        "name": "Coventry City",
+        "zh_name": "Coventry City",
+        "elo": 1692.8,
+        "xg_for": 1.6,
+        "xg_against": 1.42,
+        "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
+        "record": "5-1-10",
+        "recent_results": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "rest_days": 3,
+        "venue": {
+          "name": "Coventry Building Society Arena",
+          "pitch_quality": 0.95,
+          "home_crowd_boost": 0.78,
+          "weather": "多雲 (12°C)",
+          "rain_prob": 0.25,
+          "pitch_width_m": 68
+        },
+        "roster": [
+          {
+            "id": "cov_1",
+            "name": "City 核心主力 #1",
+            "pos": "ST",
+            "usage": 0.29,
+            "impact": 4.8,
+            "vorp": 3.8,
+            "status": "Active",
+            "synergy": [
+              "cov_2",
+              "cov_3"
+            ]
+          },
+          {
+            "id": "cov_2",
+            "name": "City 副核心 #2",
+            "pos": "CAM",
+            "usage": 0.25,
+            "impact": 3.2,
+            "vorp": 2.7,
+            "status": "Active",
+            "synergy": [
+              "cov_1"
+            ]
+          },
+          {
+            "id": "cov_3",
+            "name": "City 先發主力 #3",
+            "pos": "RW",
+            "usage": 0.21,
+            "impact": 2.6,
+            "vorp": 2.2,
+            "status": "Active",
+            "synergy": [
+              "cov_1"
+            ]
+          },
+          {
+            "id": "cov_4",
+            "name": "City 輪換先發 #4",
+            "pos": "CDM",
+            "usage": 0.18,
+            "impact": 2.0,
+            "vorp": 1.8,
+            "status": "Active",
+            "synergy": []
+          },
+          {
+            "id": "cov_5",
+            "name": "City 防守大鎖 #5",
+            "pos": "CB",
+            "usage": 0.16,
+            "impact": 1.9,
+            "vorp": 1.6,
+            "status": "Active",
+            "synergy": []
+          }
+        ]
+      },
+      "MAN": {
+        "id": "MAN",
+        "name": "Manchester United",
+        "zh_name": "Manchester United",
+        "elo": 1672.1,
+        "xg_for": 1.52,
+        "xg_against": 1.47,
+        "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
+        "record": "2-5-9",
+        "recent_results": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "rest_days": 3,
+        "venue": {
+          "name": "Old Trafford",
+          "pitch_quality": 0.95,
+          "home_crowd_boost": 0.78,
+          "weather": "多雲 (12°C)",
+          "rain_prob": 0.25,
+          "pitch_width_m": 68
+        },
+        "roster": [
+          {
+            "id": "man_1",
+            "name": "United 核心主力 #1",
+            "pos": "ST",
+            "usage": 0.29,
+            "impact": 4.5,
+            "vorp": 3.6,
+            "status": "Active",
+            "synergy": [
+              "man_2",
+              "man_3"
+            ]
+          },
+          {
+            "id": "man_2",
+            "name": "United 副核心 #2",
+            "pos": "CAM",
+            "usage": 0.25,
+            "impact": 3.0,
+            "vorp": 2.5,
+            "status": "Active",
+            "synergy": [
+              "man_1"
+            ]
+          },
+          {
+            "id": "man_3",
+            "name": "United 先發主力 #3",
+            "pos": "RW",
+            "usage": 0.21,
+            "impact": 2.4,
+            "vorp": 2.0,
+            "status": "Active",
+            "synergy": [
+              "man_1"
+            ]
+          },
+          {
+            "id": "man_4",
+            "name": "United 輪換先發 #4",
+            "pos": "CDM",
+            "usage": 0.18,
+            "impact": 1.9,
+            "vorp": 1.6,
+            "status": "Active",
+            "synergy": []
+          },
+          {
+            "id": "man_5",
+            "name": "United 防守大鎖 #5",
+            "pos": "CB",
+            "usage": 0.16,
+            "impact": 1.8,
+            "vorp": 1.5,
+            "status": "Active",
+            "synergy": []
+          }
+        ]
+      },
+      "NFO": {
+        "id": "NFO",
+        "name": "Nottingham Forest",
+        "zh_name": "諾丁漢森林",
+        "elo": 1723.8,
+        "xg_for": 1.7,
+        "xg_against": 1.35,
+        "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
+        "record": "4-6-6",
+        "recent_results": [
+          "W",
+          "L",
+          "L",
+          "W",
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "rest_days": 3,
+        "venue": {
+          "name": "Nottingham Forest Stadium",
+          "pitch_quality": 0.95,
+          "home_crowd_boost": 0.78,
+          "weather": "多雲 (12°C)",
+          "rain_prob": 0.25,
+          "pitch_width_m": 68
+        },
+        "roster": [
+          {
+            "id": "nfo_1",
+            "name": "Forest 核心主力 #1",
+            "pos": "ST",
+            "usage": 0.29,
+            "impact": 5.2,
+            "vorp": 4.2,
+            "status": "Active",
+            "synergy": [
+              "nfo_2",
+              "nfo_3"
+            ]
+          },
+          {
+            "id": "nfo_2",
+            "name": "Forest 副核心 #2",
+            "pos": "CAM",
+            "usage": 0.25,
+            "impact": 3.5,
+            "vorp": 2.9,
+            "status": "Active",
+            "synergy": [
+              "nfo_1"
+            ]
+          },
+          {
+            "id": "nfo_3",
+            "name": "Forest 先發主力 #3",
+            "pos": "RW",
+            "usage": 0.21,
+            "impact": 2.8,
+            "vorp": 2.3,
+            "status": "Active",
+            "synergy": [
+              "nfo_1"
+            ]
+          },
+          {
+            "id": "nfo_4",
+            "name": "Forest 輪換先發 #4",
+            "pos": "CDM",
+            "usage": 0.18,
+            "impact": 2.2,
+            "vorp": 1.9,
+            "status": "Active",
+            "synergy": []
+          },
+          {
+            "id": "nfo_5",
+            "name": "Forest 防守大鎖 #5",
+            "pos": "CB",
+            "usage": 0.16,
+            "impact": 2.0,
+            "vorp": 1.7,
+            "status": "Active",
+            "synergy": []
+          }
+        ]
+      },
+      "CRY": {
+        "id": "CRY",
+        "name": "Crystal Palace",
+        "zh_name": "水晶宮",
+        "elo": 1672.1,
+        "xg_for": 1.52,
+        "xg_against": 1.47,
+        "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
+        "record": "3-3-10",
+        "recent_results": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "rest_days": 3,
+        "venue": {
+          "name": "Selhurst Park",
+          "pitch_quality": 0.95,
+          "home_crowd_boost": 0.78,
+          "weather": "多雲 (12°C)",
+          "rain_prob": 0.25,
+          "pitch_width_m": 68
+        },
+        "roster": [
+          {
+            "id": "cry_1",
+            "name": "Palace 核心主力 #1",
+            "pos": "ST",
+            "usage": 0.29,
+            "impact": 4.5,
+            "vorp": 3.6,
+            "status": "Active",
+            "synergy": [
+              "cry_2",
+              "cry_3"
+            ]
+          },
+          {
+            "id": "cry_2",
+            "name": "Palace 副核心 #2",
+            "pos": "CAM",
+            "usage": 0.25,
+            "impact": 3.0,
+            "vorp": 2.5,
+            "status": "Active",
+            "synergy": [
+              "cry_1"
+            ]
+          },
+          {
+            "id": "cry_3",
+            "name": "Palace 先發主力 #3",
+            "pos": "RW",
+            "usage": 0.21,
+            "impact": 2.4,
+            "vorp": 2.0,
+            "status": "Active",
+            "synergy": [
+              "cry_1"
+            ]
+          },
+          {
+            "id": "cry_4",
+            "name": "Palace 輪換先發 #4",
+            "pos": "CDM",
+            "usage": 0.18,
+            "impact": 1.9,
+            "vorp": 1.6,
+            "status": "Active",
+            "synergy": []
+          },
+          {
+            "id": "cry_5",
+            "name": "Palace 防守大鎖 #5",
+            "pos": "CB",
+            "usage": 0.16,
+            "impact": 1.8,
+            "vorp": 1.5,
             "status": "Active",
             "synergy": []
           }
