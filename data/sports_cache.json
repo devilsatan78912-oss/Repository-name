@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-25T20:33:47.434714+00:00",
+  "last_sync_at": "2026-12-25T21:32:59.891282+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -28,7 +28,7 @@
         "sport": "basketball",
         "start_time_tw": "12/26 03:30 (台北)",
         "day_tag": "今日",
-        "status": "5:36 - 2nd",
+        "status": "13.6 - 3rd",
         "venue": "TD Garden",
         "market_line": "",
         "market_home_prob": null,
@@ -46,7 +46,7 @@
         "day_tag": "今日",
         "status": "12/25 - 5:00 PM EST",
         "venue": "crypto.com Arena",
-        "market_line": "LAL -1.5 · O/U 219.5",
+        "market_line": "LAL -1.5 · O/U 218.5",
         "market_home_prob": 56.4,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
@@ -642,7 +642,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "The MKM Stadium",
-        "market_line": "LIV -205 · O/U 3.5",
+        "market_line": "LIV -210 · O/U 3.5",
         "market_home_prob": 5.0,
         "home_id": "HUL",
         "home_zh": "Hull City",
@@ -658,7 +658,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "St. James' Park",
-        "market_line": "MNC -115 · O/U 3.5",
+        "market_line": "MNC -110 · O/U 3.5",
         "market_home_prob": 5.0,
         "home_id": "NEW",
         "home_zh": "紐卡索聯",
@@ -927,6 +927,18 @@
           },
           {
             "id": "espn_den_0",
+            "name": "Rui Hachimura",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Hachimura (illness) has been ruled out for Friday's game against the W"
+          },
+          {
+            "id": "espn_den_1",
             "name": "Spencer Jones",
             "pos": "F",
             "usage": 0.18,
@@ -938,7 +950,7 @@
             "injury_note": "Jones (thumb) has been ruled out for Friday's game against Golden Stat"
           },
           {
-            "id": "espn_den_1",
+            "id": "espn_den_2",
             "name": "Trevon Brazile",
             "pos": "F",
             "usage": 0.18,
@@ -948,18 +960,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Brazile (thumb) has been ruled out for Friday's game against Golden St"
-          },
-          {
-            "id": "espn_den_2",
-            "name": "DeMar DeRozan",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "DeRozan will be away from the Nuggets while both sides work through a "
           }
         ]
       },
@@ -1333,7 +1333,7 @@
         "id": "MIL",
         "name": "Milwaukee Bucks",
         "zh_name": "密爾瓦基公鹿",
-        "elo": 1440.4,
+        "elo": 1440.1,
         "off_rating": 117.2,
         "def_rating": 113.0,
         "pace": 99.6,
@@ -1464,7 +1464,7 @@
         "id": "NYK",
         "name": "New York Knicks",
         "zh_name": "紐約尼克",
-        "elo": 1545.3,
+        "elo": 1544.9,
         "off_rating": 117.2,
         "def_rating": 113.8,
         "pace": 99.0,
@@ -1591,7 +1591,7 @@
         "id": "SAS",
         "name": "San Antonio Spurs",
         "zh_name": "聖安東尼奧馬刺",
-        "elo": 1651.3,
+        "elo": 1651.6,
         "off_rating": 120.5,
         "def_rating": 111.1,
         "pace": 99.0,
@@ -1908,18 +1908,6 @@
           },
           {
             "id": "espn_phi_1",
-            "name": "LeBron James",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "James (back) is probable for Friday's game against the Lakers."
-          },
-          {
-            "id": "espn_phi_2",
             "name": "Ariel Hukporti",
             "pos": "C",
             "usage": 0.18,
