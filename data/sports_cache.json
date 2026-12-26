@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T19:13:50.554475+00:00",
+  "last_sync_at": "2026-12-26T19:59:30.611606+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -12,7 +12,7 @@
         "sport": "basketball",
         "start_time_tw": "12/27 02:00 (台北)",
         "day_tag": "今日",
-        "status": "26.7 - 2nd",
+        "status": "11:50 - 4th",
         "venue": "Capital One Arena",
         "market_line": "",
         "market_home_prob": null,
@@ -640,16 +640,16 @@
         "sport": "soccer",
         "start_time_tw": "12/27 01:30 (台北)",
         "day_tag": "今日",
-        "status": "86'",
+        "status": "FT",
         "venue": "The MKM Stadium",
-        "market_line": "LIV -165 · O/U 3.5",
-        "market_home_prob": 5.0,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "HUL",
         "home_zh": "Hull City",
-        "home_record": "6-6-4",
+        "home_record": "6-7-4",
         "away_id": "LIV",
         "away_zh": "利物浦",
-        "away_record": "8-5-3"
+        "away_record": "8-6-3"
       },
       {
         "event_id": "401878732",
@@ -658,7 +658,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "St. James' Park",
-        "market_line": "MNC -105 · O/U 2.5",
+        "market_line": "MNC -110 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "NEW",
         "home_zh": "紐卡索聯",
@@ -2520,18 +2520,6 @@
           },
           {
             "id": "espn_cha_0",
-            "name": "Grayson Allen",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Allen (knee) is listed as questionable for Saturday's game against the"
-          },
-          {
-            "id": "espn_cha_1",
             "name": "Coby White",
             "pos": "G",
             "usage": 0.18,
@@ -2540,7 +2528,19 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "White (groin) has been ruled out for Saturday's game against the Hawks"
+            "injury_note": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen "
+          },
+          {
+            "id": "espn_cha_1",
+            "name": "Grayson Allen",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Allen (knee) has been ruled out for Saturday's game at Atlanta."
           },
           {
             "id": "espn_cha_2",
@@ -7284,11 +7284,11 @@
         "id": "LIV",
         "name": "Liverpool",
         "zh_name": "利物浦",
-        "elo": 1803.1,
+        "elo": 1800.3,
         "xg_for": 2.34,
         "xg_against": 0.92,
         "tactical_style": "Direct Counter-Press (垂直反搶)",
-        "record": "8-5-3",
+        "record": "8-6-3",
         "recent_results": [
           "W",
           "W",
@@ -8380,11 +8380,11 @@
         "id": "HUL",
         "name": "Hull City",
         "zh_name": "Hull City",
-        "elo": 1771.2,
+        "elo": 1770.1,
         "xg_for": 1.85,
         "xg_against": 1.25,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
-        "record": "6-6-4",
+        "record": "6-7-4",
         "recent_results": [
           "W",
           "L",
