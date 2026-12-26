@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T22:59:33.828934+00:00",
+  "last_sync_at": "2026-12-26T23:32:56.135527+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -44,7 +44,7 @@
         "sport": "basketball",
         "start_time_tw": "12/27 06:00 (台北)",
         "day_tag": "今日",
-        "status": "3:53 - 2nd",
+        "status": "8:02 - 3rd",
         "venue": "Delta Center",
         "market_line": "",
         "market_home_prob": null,
@@ -60,10 +60,10 @@
         "sport": "basketball",
         "start_time_tw": "12/27 07:00 (台北)",
         "day_tag": "今日",
-        "status": "12/26 - 6:00 PM EST",
+        "status": "59.1 - 1st",
         "venue": "Barclays Center",
-        "market_line": "BKN -2.5 · O/U 222.5",
-        "market_home_prob": 60.6,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "BKN",
         "home_zh": "布魯克林籃網",
         "home_record": "11-19",
@@ -78,8 +78,8 @@
         "day_tag": "今日",
         "status": "12/26 - 7:00 PM EST",
         "venue": "Kia Center",
-        "market_line": "ORL -3.5 · O/U 216.5",
-        "market_home_prob": 64.6,
+        "market_line": "ORL -4.5 · O/U 215.5",
+        "market_home_prob": 68.5,
         "home_id": "ORL",
         "home_zh": "奧蘭多魔術",
         "home_record": "15-14",
@@ -142,8 +142,8 @@
         "day_tag": "明日",
         "status": "12/27 - 3:30 PM EST",
         "venue": "Toyota Center (Houston)",
-        "market_line": "HOU -7.5 · O/U 221.5",
-        "market_home_prob": 78.5,
+        "market_line": "HOU -13.5 · O/U 216.5",
+        "market_home_prob": 91.1,
         "home_id": "HOU",
         "home_zh": "休士頓火箭",
         "home_record": "22-8",
@@ -1641,7 +1641,7 @@
               "sas_2",
               "sas_3"
             ],
-            "injury_note": "Wembanyama tallied 41 points (10-24 FG, 2-6 3Pt, 19-22 FT), 13 rebound"
+            "injury_note": "Wembanyama (ankle) is listed as doubtful for Sunday's game against the"
           },
           {
             "id": "sas_2",
@@ -2132,7 +2132,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "George (groin) has been ruled out for Saturday's game against Portland"
@@ -2144,7 +2144,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Davis (back) has been ruled out for Saturday's game against the Trail "
@@ -2294,7 +2294,7 @@
         "id": "ATL",
         "name": "Atlanta Hawks",
         "zh_name": "亞特蘭大老鷹",
-        "elo": 1584.1,
+        "elo": 1584.0,
         "off_rating": 118.5,
         "def_rating": 112.7,
         "pace": 99.0,
@@ -2422,7 +2422,7 @@
         "id": "CHA",
         "name": "Charlotte Hornets",
         "zh_name": "夏洛特黃蜂",
-        "elo": 1515.9,
+        "elo": 1516.0,
         "off_rating": 116.0,
         "def_rating": 114.8,
         "pace": 99.0,
@@ -2509,15 +2509,15 @@
           },
           {
             "id": "espn_cha_0",
-            "name": "Coby White",
-            "pos": "G",
+            "name": "Moussa Diabate",
+            "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen "
+            "injury_note": "Diabate (concussion) has been ruled out for Saturday's game against th"
           },
           {
             "id": "espn_cha_1",
@@ -2526,22 +2526,22 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Allen (knee) has been ruled out for Saturday's game at Atlanta."
           },
           {
             "id": "espn_cha_2",
-            "name": "Moussa Diabate",
-            "pos": "F",
+            "name": "Coby White",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Diabate (concussion) has been ruled out for Saturday's game against th"
+            "injury_note": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen "
           }
         ]
       },
@@ -3240,25 +3240,13 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Battle (ankle) is considered questionable for Saturday's game against "
-          },
-          {
-            "id": "espn_tor_1",
-            "name": "Jakob Poeltl",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Poeltl (oblique) is questionable for Saturday's game against Orlando."
+            "injury_note": "Battle (ankle) has been ruled out for Saturday's game against Orlando,"
           },
           {
-            "id": "espn_tor_2",
+            "id": "espn_tor_1",
             "name": "Trayce Jackson-Davis",
             "pos": "F",
             "usage": 0.18,
@@ -3268,6 +3256,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Jackson-Davis (ankle) has been ruled out for Tuesday's game at Washing"
+          },
+          {
+            "id": "espn_tor_2",
+            "name": "Scottie Barnes",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Head coach Darko Rajakovic said Sunday that Barnes will miss at least "
           }
         ]
       },
@@ -3602,8 +3602,9 @@
             "usage": 0.16,
             "impact": 3.3,
             "vorp": 2.7,
-            "status": "Active",
-            "synergy": []
+            "status": "Out",
+            "synergy": [],
+            "injury_note": "Lively (foot) has been cleared for full-contact practices and scrimmag"
           },
           {
             "id": "dal_5",
@@ -3617,18 +3618,6 @@
           },
           {
             "id": "espn_dal_0",
-            "name": "Tarik Biberovic",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Biberovic (heel) has been upgraded to probable for Saturday's game aga"
-          },
-          {
-            "id": "espn_dal_1",
             "name": "Tobi Lawal",
             "pos": "F",
             "usage": 0.18,
@@ -3640,16 +3629,16 @@
             "injury_note": "Lawal (ankle) has been downgraded to doubtful for Saturday's game agai"
           },
           {
-            "id": "espn_dal_2",
-            "name": "Naji Marshall",
-            "pos": "F",
+            "id": "espn_dal_1",
+            "name": "Jett Howard",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Marshall (shoulder) has been upgraded to probable for Saturday's game "
+            "injury_note": "Howard (knee) has been ruled out for Wednesday's game against the King"
           }
         ]
       },
@@ -4133,7 +4122,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Head coach Ime Udoka said Saturday that Smith (ankle) was a full parti"
+            "injury_note": "Smith (ankle) is listed as probable for Sunday's game against the Thun"
           }
         ]
       },
@@ -7079,7 +7068,7 @@
         "id": "MCI",
         "name": "Manchester City",
         "zh_name": "曼城",
-        "elo": 1819.9,
+        "elo": 1820.0,
         "xg_for": 2.28,
         "xg_against": 0.94,
         "tactical_style": "Possession Control (高控球傳控)",
@@ -8459,7 +8448,7 @@
         "id": "NEW",
         "name": "Newcastle United",
         "zh_name": "紐卡索聯",
-        "elo": 1760.1,
+        "elo": 1760.0,
         "xg_for": 1.85,
         "xg_against": 1.25,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
