@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T22:05:17.110759+00:00",
+  "last_sync_at": "2026-12-26T22:59:33.828934+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -28,26 +28,26 @@
         "sport": "basketball",
         "start_time_tw": "12/27 04:30 (台北)",
         "day_tag": "今日",
-        "status": "4:54 - 3rd",
+        "status": "Final",
         "venue": "State Farm Arena",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "ATL",
         "home_zh": "亞特蘭大老鷹",
-        "home_record": "18-11",
+        "home_record": "18-12",
         "away_id": "CHA",
         "away_zh": "夏洛特黃蜂",
-        "away_record": "11-18"
+        "away_record": "12-18"
       },
       {
         "event_id": "401910189",
         "sport": "basketball",
         "start_time_tw": "12/27 06:00 (台北)",
         "day_tag": "今日",
-        "status": "12/26 - 5:00 PM EST",
+        "status": "3:53 - 2nd",
         "venue": "Delta Center",
-        "market_line": "IND -2.5 · O/U 232.5",
-        "market_home_prob": 39.4,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "UTA",
         "home_zh": "猶他爵士",
         "home_record": "8-23",
@@ -62,8 +62,8 @@
         "day_tag": "今日",
         "status": "12/26 - 6:00 PM EST",
         "venue": "Barclays Center",
-        "market_line": "BKN -1.5 · O/U 223.5",
-        "market_home_prob": 56.4,
+        "market_line": "BKN -2.5 · O/U 222.5",
+        "market_home_prob": 60.6,
         "home_id": "BKN",
         "home_zh": "布魯克林籃網",
         "home_record": "11-19",
@@ -142,8 +142,8 @@
         "day_tag": "明日",
         "status": "12/27 - 3:30 PM EST",
         "venue": "Toyota Center (Houston)",
-        "market_line": "HOU -8.5 · O/U 221.5",
-        "market_home_prob": 81.2,
+        "market_line": "HOU -7.5 · O/U 221.5",
+        "market_home_prob": 78.5,
         "home_id": "HOU",
         "home_zh": "休士頓火箭",
         "home_record": "22-8",
@@ -181,7 +181,7 @@
         "home_record": "20-11",
         "away_id": "CHA",
         "away_zh": "夏洛特黃蜂",
-        "away_record": "11-18"
+        "away_record": "12-18"
       },
       {
         "event_id": "401910198",
@@ -261,7 +261,7 @@
         "home_record": "27-6",
         "away_id": "ATL",
         "away_zh": "亞特蘭大老鷹",
-        "away_record": "18-11"
+        "away_record": "18-12"
       },
       {
         "event_id": "401910203",
@@ -1434,30 +1434,18 @@
           },
           {
             "id": "espn_mil_0",
-            "name": "Nate Ament",
+            "name": "Kyle Kuzma",
             "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Ament (back) has been ruled out for Wednesday's meeting with Minnesota"
-          },
-          {
-            "id": "espn_mil_1",
-            "name": "Tyler Herro",
-            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Herro (lumbar spine spasm) is out for Wednesday's game against the Tim"
+            "injury_note": "Kuzma (abdomen) has been ruled out for Sunday's game against the Magic"
           },
           {
-            "id": "espn_mil_2",
+            "id": "espn_mil_1",
             "name": "Caris LeVert",
             "pos": "G",
             "usage": 0.18,
@@ -1466,7 +1454,19 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "LeVert (knee) has been ruled out for Wednesday's game against Minnesot"
+            "injury_note": "LeVert (knee) is probable for Sunday's game against Orlando."
+          },
+          {
+            "id": "espn_mil_2",
+            "name": "Ousmane Dieng",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Dieng (finger) won't play in Sunday's game against the Magic."
           }
         ]
       },
@@ -1636,11 +1636,12 @@
             "usage": 0.32,
             "impact": 8.8,
             "vorp": 7.2,
-            "status": "Active",
+            "status": "Questionable",
             "synergy": [
               "sas_2",
               "sas_3"
-            ]
+            ],
+            "injury_note": "Wembanyama tallied 41 points (10-24 FG, 2-6 3Pt, 19-22 FT), 13 rebound"
           },
           {
             "id": "sas_2",
@@ -1710,18 +1711,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Quaintance (knee) has been ruled out for Tuesday's game against the Ca"
-          },
-          {
-            "id": "espn_sas_2",
-            "name": "Keldon Johnson",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Johnson will miss at least a few weeks due to a right hamstring strain"
           }
         ]
       },
@@ -2305,12 +2294,12 @@
         "id": "ATL",
         "name": "Atlanta Hawks",
         "zh_name": "亞特蘭大老鷹",
-        "elo": 1591.0,
+        "elo": 1584.1,
         "off_rating": 118.5,
         "def_rating": 112.7,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "18-11",
+        "record": "18-12",
         "recent_results": [
           "W",
           "L",
@@ -2433,12 +2422,12 @@
         "id": "CHA",
         "name": "Charlotte Hornets",
         "zh_name": "夏洛特黃蜂",
-        "elo": 1508.9,
+        "elo": 1515.9,
         "off_rating": 116.0,
         "def_rating": 114.8,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "11-18",
+        "record": "12-18",
         "recent_results": [
           "W",
           "L",
@@ -3500,6 +3489,18 @@
           },
           {
             "id": "espn_det_0",
+            "name": "Cade Cunningham",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Cunningham (knee) has progressed to on-court basketball activity, and "
+          },
+          {
+            "id": "espn_det_1",
             "name": "Jalen Duren",
             "pos": "C",
             "usage": 0.18,
@@ -3509,18 +3510,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Duren (hamstring) has been ruled out for Saturday's game against the B"
-          },
-          {
-            "id": "espn_det_1",
-            "name": "Cade Cunningham",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Cunningham (knee) will miss at least two more weeks, per Shams Charani"
           },
           {
             "id": "espn_det_2",
@@ -4359,10 +4348,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Black (ankle) is listed as out for Wednesday's game against Dallas."
+            "injury_note": "Black (ankle) won't play in Sunday's game against the Jazz."
           },
           {
             "id": "espn_sac_1",
@@ -7090,7 +7079,7 @@
         "id": "MCI",
         "name": "Manchester City",
         "zh_name": "曼城",
-        "elo": 1819.4,
+        "elo": 1819.9,
         "xg_for": 2.28,
         "xg_against": 0.94,
         "tactical_style": "Possession Control (高控球傳控)",
@@ -8470,7 +8459,7 @@
         "id": "NEW",
         "name": "Newcastle United",
         "zh_name": "紐卡索聯",
-        "elo": 1761.0,
+        "elo": 1760.1,
         "xg_for": 1.85,
         "xg_against": 1.25,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
