@@ -1,5 +1,51 @@
 [
   {
+    "event_id": "401879195",
+    "sport": "soccer",
+    "game_date": "2026-12-28",
+    "start_time_tw": "12/28 00:30 (台北)",
+    "home_id": "MAN",
+    "home_zh": "Manchester United",
+    "away_id": "NFO",
+    "away_zh": "諾丁漢森林",
+    "pick_side": "home",
+    "pick_team_zh": "Manchester United",
+    "pick_prob": 40.0,
+    "home_prob": 40.0,
+    "away_prob": 35.7,
+    "confidence": 70.0,
+    "tier": "C",
+    "is_parlay_leg": 0,
+    "status": "pending",
+    "final_score": null,
+    "actual_winner_zh": null,
+    "is_hit": null,
+    "updated_at": "2026-12-26T12:00:00.891357+00:00"
+  },
+  {
+    "event_id": "401878735",
+    "sport": "soccer",
+    "game_date": "2026-12-28",
+    "start_time_tw": "12/28 03:00 (台北)",
+    "home_id": "CRY",
+    "home_zh": "水晶宮",
+    "away_id": "ARS",
+    "away_zh": "兵工廠 (阿森納)",
+    "pick_side": "away",
+    "pick_team_zh": "兵工廠 (阿森納)",
+    "pick_prob": 48.5,
+    "home_prob": 30.8,
+    "away_prob": 48.5,
+    "confidence": 73.9,
+    "tier": "C",
+    "is_parlay_leg": 0,
+    "status": "pending",
+    "final_score": null,
+    "actual_winner_zh": null,
+    "is_hit": null,
+    "updated_at": "2026-12-26T12:00:00.891357+00:00"
+  },
+  {
     "event_id": "401910195",
     "sport": "basketball",
     "game_date": "2026-12-28",
@@ -15,12 +61,12 @@
     "away_prob": 48.5,
     "confidence": 60.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-26T11:51:17.230900+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-26T11:51:17.230900+00:00"
   },
   {
     "event_id": "401910196",
@@ -38,12 +84,12 @@
     "away_prob": 42.2,
     "confidence": 77.5,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-26T11:51:17.230900+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-26T11:51:17.230900+00:00"
   },
   {
     "event_id": "401910197",
@@ -61,12 +107,12 @@
     "away_prob": 36.8,
     "confidence": 84.2,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-26T11:51:17.230900+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-26T11:51:17.230900+00:00"
   },
   {
     "event_id": "401910198",
@@ -84,12 +130,12 @@
     "away_prob": 44.3,
     "confidence": 72.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-26T11:51:17.230900+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-26T11:51:17.230900+00:00"
   },
   {
     "event_id": "401910199",
@@ -107,12 +153,35 @@
     "away_prob": 46.3,
     "confidence": 68.9,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-26T11:51:17.230900+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-26T11:51:17.230900+00:00"
+  },
+  {
+    "event_id": "401878736",
+    "sport": "soccer",
+    "game_date": "2026-12-27",
+    "start_time_tw": "12/27 22:00 (台北)",
+    "home_id": "COV",
+    "home_zh": "Coventry City",
+    "away_id": "CHE",
+    "away_zh": "切爾西",
+    "pick_side": "home",
+    "pick_team_zh": "Coventry City",
+    "pick_prob": 37.5,
+    "home_prob": 37.5,
+    "away_prob": 37.0,
+    "confidence": 64.8,
+    "tier": "C",
+    "is_parlay_leg": 0,
+    "status": "pending",
+    "final_score": null,
+    "actual_winner_zh": null,
+    "is_hit": null,
+    "updated_at": "2026-12-26T12:00:00.891357+00:00"
   },
   {
     "event_id": "401878733",
@@ -130,12 +199,12 @@
     "away_prob": 38.5,
     "confidence": 67.2,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:16.986661+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.986661+00:00"
   },
   {
     "event_id": "401878732",
@@ -153,12 +222,12 @@
     "away_prob": 33.2,
     "confidence": 69.2,
     "tier": "C",
+    "is_parlay_leg": 1,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:16.986661+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.986661+00:00"
   },
   {
     "event_id": "401910187",
@@ -176,12 +245,12 @@
     "away_prob": 54.9,
     "confidence": 70.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.177940+00:00"
   },
   {
     "event_id": "401910188",
@@ -199,12 +268,12 @@
     "away_prob": 39.7,
     "confidence": 78.5,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.177940+00:00"
   },
   {
     "event_id": "401910189",
@@ -222,12 +291,12 @@
     "away_prob": 49.6,
     "confidence": 67.3,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.177940+00:00"
   },
   {
     "event_id": "401910190",
@@ -245,12 +314,12 @@
     "away_prob": 39.2,
     "confidence": 80.8,
     "tier": "A",
+    "is_parlay_leg": 1,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 1
+    "updated_at": "2026-12-25T13:52:08.177940+00:00"
   },
   {
     "event_id": "401910191",
@@ -268,12 +337,12 @@
     "away_prob": 42.1,
     "confidence": 77.3,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.177940+00:00"
   },
   {
     "event_id": "401910192",
@@ -291,12 +360,12 @@
     "away_prob": 53.0,
     "confidence": 68.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.177940+00:00"
   },
   {
     "event_id": "401910193",
@@ -314,12 +383,12 @@
     "away_prob": 43.0,
     "confidence": 76.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.177940+00:00"
   },
   {
     "event_id": "401910194",
@@ -337,127 +406,12 @@
     "away_prob": 61.4,
     "confidence": 76.1,
     "tier": "A",
+    "is_parlay_leg": 1,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 1
-  },
-  {
-    "event_id": "401878737",
-    "sport": "soccer",
-    "game_date": "2026-12-26",
-    "start_time_tw": "12/26 20:30 (台北)",
-    "home_id": "AVL",
-    "home_zh": "阿斯頓維拉",
-    "away_id": "LEE",
-    "away_zh": "里茲聯",
-    "pick_side": "home",
-    "pick_team_zh": "阿斯頓維拉",
-    "pick_prob": 41.5,
-    "home_prob": 41.5,
-    "away_prob": 35.0,
-    "confidence": 71.1,
-    "tier": "C",
-    "status": "pending",
-    "final_score": null,
-    "actual_winner_zh": null,
-    "is_hit": null,
-    "updated_at": "2026-12-25T13:52:16.986661+00:00",
-    "is_parlay_leg": 0
-  },
-  {
-    "event_id": "401879197",
-    "sport": "soccer",
-    "game_date": "2026-12-26",
-    "start_time_tw": "12/26 23:00 (台北)",
-    "home_id": "EVE",
-    "home_zh": "艾佛頓",
-    "away_id": "SUN",
-    "away_zh": "桑德蘭",
-    "pick_side": "home",
-    "pick_team_zh": "艾佛頓",
-    "pick_prob": 43.1,
-    "home_prob": 43.1,
-    "away_prob": 34.2,
-    "confidence": 72.9,
-    "tier": "C",
-    "status": "pending",
-    "final_score": null,
-    "actual_winner_zh": null,
-    "is_hit": null,
-    "updated_at": "2026-12-25T13:52:16.986661+00:00",
-    "is_parlay_leg": 0
-  },
-  {
-    "event_id": "401878734",
-    "sport": "soccer",
-    "game_date": "2026-12-26",
-    "start_time_tw": "12/26 23:00 (台北)",
-    "home_id": "FUL",
-    "home_zh": "富勒姆",
-    "away_id": "BHA",
-    "away_zh": "布萊頓",
-    "pick_side": "away",
-    "pick_team_zh": "布萊頓",
-    "pick_prob": 38.5,
-    "home_prob": 36.5,
-    "away_prob": 38.5,
-    "confidence": 67.1,
-    "tier": "C",
-    "status": "pending",
-    "final_score": null,
-    "actual_winner_zh": null,
-    "is_hit": null,
-    "updated_at": "2026-12-25T13:52:16.986661+00:00",
-    "is_parlay_leg": 0
-  },
-  {
-    "event_id": "401879196",
-    "sport": "soccer",
-    "game_date": "2026-12-26",
-    "start_time_tw": "12/26 23:00 (台北)",
-    "home_id": "IPS",
-    "home_zh": "伊普斯威奇",
-    "away_id": "BRE",
-    "away_zh": "布倫特福德",
-    "pick_side": "away",
-    "pick_team_zh": "布倫特福德",
-    "pick_prob": 39.5,
-    "home_prob": 36.0,
-    "away_prob": 39.5,
-    "confidence": 67.3,
-    "tier": "C",
-    "status": "pending",
-    "final_score": null,
-    "actual_winner_zh": null,
-    "is_hit": null,
-    "updated_at": "2026-12-25T13:52:16.986661+00:00",
-    "is_parlay_leg": 0
-  },
-  {
-    "event_id": "401878731",
-    "sport": "soccer",
-    "game_date": "2026-12-26",
-    "start_time_tw": "12/26 23:00 (台北)",
-    "home_id": "TOT",
-    "home_zh": "熱刺",
-    "away_id": "BOU",
-    "away_zh": "伯恩茅斯",
-    "pick_side": "home",
-    "pick_team_zh": "熱刺",
-    "pick_prob": 38.1,
-    "home_prob": 38.1,
-    "away_prob": 37.1,
-    "confidence": 64.6,
-    "tier": "C",
-    "status": "pending",
-    "final_score": null,
-    "actual_winner_zh": null,
-    "is_hit": null,
-    "updated_at": "2026-12-25T13:52:16.986661+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.177940+00:00"
   },
   {
     "event_id": "401909097",
@@ -475,12 +429,12 @@
     "away_prob": 58.9,
     "confidence": 74.1,
     "tier": "A",
-    "status": "pending",
-    "final_score": null,
-    "actual_winner_zh": null,
-    "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 0
+    "is_parlay_leg": 0,
+    "status": "graded",
+    "final_score": "91 - 93",
+    "actual_winner_zh": "聖安東尼奧馬刺",
+    "is_hit": 1,
+    "updated_at": "2026-12-26T11:59:58.690666+00:00"
   },
   {
     "event_id": "401909098",
@@ -498,12 +452,12 @@
     "away_prob": 38.2,
     "confidence": 78.0,
     "tier": "A",
-    "status": "pending",
-    "final_score": null,
-    "actual_winner_zh": null,
-    "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 1
+    "is_parlay_leg": 1,
+    "status": "graded",
+    "final_score": "131 - 85",
+    "actual_winner_zh": "波士頓塞爾提克",
+    "is_hit": 1,
+    "updated_at": "2026-12-26T11:59:58.690666+00:00"
   },
   {
     "event_id": "401909099",
@@ -521,12 +475,12 @@
     "away_prob": 50.0,
     "confidence": 66.8,
     "tier": "C",
-    "status": "pending",
-    "final_score": null,
-    "actual_winner_zh": null,
-    "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 0
+    "is_parlay_leg": 0,
+    "status": "graded",
+    "final_score": "104 - 126",
+    "actual_winner_zh": "費城 76 人",
+    "is_hit": 0,
+    "updated_at": "2026-12-26T11:59:58.690666+00:00"
   },
   {
     "event_id": "401909100",
@@ -544,12 +498,12 @@
     "away_prob": 53.3,
     "confidence": 64.5,
     "tier": "C",
-    "status": "pending",
-    "final_score": null,
-    "actual_winner_zh": null,
-    "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 0
+    "is_parlay_leg": 0,
+    "status": "graded",
+    "final_score": "107 - 114",
+    "actual_winner_zh": "奧克拉荷馬雷霆",
+    "is_hit": 1,
+    "updated_at": "2026-12-26T11:59:58.690666+00:00"
   },
   {
     "event_id": "401909101",
@@ -567,12 +521,127 @@
     "away_prob": 50.0,
     "confidence": 63.1,
     "tier": "C",
+    "is_parlay_leg": 0,
+    "status": "graded",
+    "final_score": "108 - 116",
+    "actual_winner_zh": "丹佛金塊",
+    "is_hit": 0,
+    "updated_at": "2026-12-26T11:59:58.690666+00:00"
+  },
+  {
+    "event_id": "401878737",
+    "sport": "soccer",
+    "game_date": "2026-12-26",
+    "start_time_tw": "12/26 20:30 (台北)",
+    "home_id": "AVL",
+    "home_zh": "阿斯頓維拉",
+    "away_id": "LEE",
+    "away_zh": "里茲聯",
+    "pick_side": "home",
+    "pick_team_zh": "阿斯頓維拉",
+    "pick_prob": 41.5,
+    "home_prob": 41.5,
+    "away_prob": 35.0,
+    "confidence": 71.1,
+    "tier": "C",
+    "is_parlay_leg": 1,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:08.177940+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.986661+00:00"
+  },
+  {
+    "event_id": "401879197",
+    "sport": "soccer",
+    "game_date": "2026-12-26",
+    "start_time_tw": "12/26 23:00 (台北)",
+    "home_id": "EVE",
+    "home_zh": "艾佛頓",
+    "away_id": "SUN",
+    "away_zh": "桑德蘭",
+    "pick_side": "home",
+    "pick_team_zh": "艾佛頓",
+    "pick_prob": 43.1,
+    "home_prob": 43.1,
+    "away_prob": 34.2,
+    "confidence": 72.9,
+    "tier": "C",
+    "is_parlay_leg": 1,
+    "status": "pending",
+    "final_score": null,
+    "actual_winner_zh": null,
+    "is_hit": null,
+    "updated_at": "2026-12-25T13:52:16.986661+00:00"
+  },
+  {
+    "event_id": "401878734",
+    "sport": "soccer",
+    "game_date": "2026-12-26",
+    "start_time_tw": "12/26 23:00 (台北)",
+    "home_id": "FUL",
+    "home_zh": "富勒姆",
+    "away_id": "BHA",
+    "away_zh": "布萊頓",
+    "pick_side": "away",
+    "pick_team_zh": "布萊頓",
+    "pick_prob": 38.5,
+    "home_prob": 36.5,
+    "away_prob": 38.5,
+    "confidence": 67.1,
+    "tier": "C",
+    "is_parlay_leg": 0,
+    "status": "pending",
+    "final_score": null,
+    "actual_winner_zh": null,
+    "is_hit": null,
+    "updated_at": "2026-12-25T13:52:16.986661+00:00"
+  },
+  {
+    "event_id": "401879196",
+    "sport": "soccer",
+    "game_date": "2026-12-26",
+    "start_time_tw": "12/26 23:00 (台北)",
+    "home_id": "IPS",
+    "home_zh": "伊普斯威奇",
+    "away_id": "BRE",
+    "away_zh": "布倫特福德",
+    "pick_side": "away",
+    "pick_team_zh": "布倫特福德",
+    "pick_prob": 39.5,
+    "home_prob": 36.0,
+    "away_prob": 39.5,
+    "confidence": 67.3,
+    "tier": "C",
+    "is_parlay_leg": 0,
+    "status": "pending",
+    "final_score": null,
+    "actual_winner_zh": null,
+    "is_hit": null,
+    "updated_at": "2026-12-25T13:52:16.986661+00:00"
+  },
+  {
+    "event_id": "401878731",
+    "sport": "soccer",
+    "game_date": "2026-12-26",
+    "start_time_tw": "12/26 23:00 (台北)",
+    "home_id": "TOT",
+    "home_zh": "熱刺",
+    "away_id": "BOU",
+    "away_zh": "伯恩茅斯",
+    "pick_side": "home",
+    "pick_team_zh": "熱刺",
+    "pick_prob": 38.1,
+    "home_prob": 38.1,
+    "away_prob": 37.1,
+    "confidence": 64.6,
+    "tier": "C",
+    "is_parlay_leg": 0,
+    "status": "pending",
+    "final_score": null,
+    "actual_winner_zh": null,
+    "is_hit": null,
+    "updated_at": "2026-12-25T13:52:16.986661+00:00"
   },
   {
     "event_id": "401917876",
@@ -590,12 +659,12 @@
     "away_prob": 46.2,
     "confidence": 72.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917883",
@@ -613,12 +682,12 @@
     "away_prob": 46.2,
     "confidence": 72.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917885",
@@ -636,12 +705,12 @@
     "away_prob": 52.7,
     "confidence": 69.4,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917886",
@@ -659,12 +728,12 @@
     "away_prob": 43.7,
     "confidence": 69.3,
     "tier": "C",
+    "is_parlay_leg": 1,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917890",
@@ -682,12 +751,12 @@
     "away_prob": 51.1,
     "confidence": 68.0,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917888",
@@ -705,12 +774,12 @@
     "away_prob": 46.2,
     "confidence": 72.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917889",
@@ -728,12 +797,12 @@
     "away_prob": 46.2,
     "confidence": 72.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917882",
@@ -751,12 +820,12 @@
     "away_prob": 46.2,
     "confidence": 72.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917879",
@@ -774,12 +843,12 @@
     "away_prob": 46.2,
     "confidence": 72.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917881",
@@ -797,12 +866,12 @@
     "away_prob": 46.2,
     "confidence": 72.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917887",
@@ -820,12 +889,12 @@
     "away_prob": 45.2,
     "confidence": 66.4,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917877",
@@ -843,12 +912,12 @@
     "away_prob": 37.6,
     "confidence": 82.2,
     "tier": "A",
+    "is_parlay_leg": 1,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917880",
@@ -866,12 +935,12 @@
     "away_prob": 46.2,
     "confidence": 72.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917891",
@@ -889,12 +958,12 @@
     "away_prob": 46.2,
     "confidence": 72.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917878",
@@ -912,12 +981,12 @@
     "away_prob": 43.3,
     "confidence": 75.1,
     "tier": "C",
+    "is_parlay_leg": 1,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "401917884",
@@ -935,12 +1004,12 @@
     "away_prob": 46.2,
     "confidence": 72.7,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
     "is_hit": null,
-    "updated_at": "2026-12-25T13:52:12.488886+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.488886+00:00"
   },
   {
     "event_id": "023",
@@ -958,12 +1027,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "運動家",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "022",
@@ -981,12 +1050,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "德州遊騎兵",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "401910172",
@@ -1004,12 +1073,12 @@
     "away_prob": 43.5,
     "confidence": 57.9,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "129 - 102",
     "actual_winner_zh": "亞特蘭大老鷹",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910173",
@@ -1027,12 +1096,12 @@
     "away_prob": 23.0,
     "confidence": 79.6,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "114 - 129",
     "actual_winner_zh": "夏洛特黃蜂",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910174",
@@ -1050,12 +1119,12 @@
     "away_prob": 56.5,
     "confidence": 57.9,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "112 - 125",
     "actual_winner_zh": "克里夫蘭騎士",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910175",
@@ -1073,12 +1142,12 @@
     "away_prob": 27.6,
     "confidence": 75.9,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "107 - 104",
     "actual_winner_zh": "波士頓塞爾提克",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910176",
@@ -1096,12 +1165,12 @@
     "away_prob": 91.8,
     "confidence": 94.0,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "90 - 94",
     "actual_winner_zh": "聖安東尼奧馬刺",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910177",
@@ -1119,12 +1188,12 @@
     "away_prob": 14.3,
     "confidence": 90.6,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "110 - 143",
     "actual_winner_zh": "芝加哥公牛",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910178",
@@ -1142,12 +1211,12 @@
     "away_prob": 13.8,
     "confidence": 91.1,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "114 - 127",
     "actual_winner_zh": "猶他爵士",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910179",
@@ -1165,12 +1234,12 @@
     "away_prob": 56.8,
     "confidence": 58.1,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "97 - 124",
     "actual_winner_zh": "休士頓火箭",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910180",
@@ -1188,12 +1257,12 @@
     "away_prob": 17.9,
     "confidence": 82.0,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "141 - 104",
     "actual_winner_zh": "曼斐斯灰熊",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910181",
@@ -1211,12 +1280,12 @@
     "away_prob": 94.7,
     "confidence": 94.0,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "96 - 104",
     "actual_winner_zh": "明尼蘇達灰狼",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910182",
@@ -1234,12 +1303,12 @@
     "away_prob": 80.4,
     "confidence": 85.9,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "98 - 108",
     "actual_winner_zh": "奧克拉荷馬雷霆",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910183",
@@ -1257,12 +1326,12 @@
     "away_prob": 31.9,
     "confidence": 72.5,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "82 - 111",
     "actual_winner_zh": "印第安納溜馬",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910184",
@@ -1280,12 +1349,12 @@
     "away_prob": 17.4,
     "confidence": 82.0,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "110 - 132",
     "actual_winner_zh": "丹佛金塊",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910185",
@@ -1303,12 +1372,12 @@
     "away_prob": 93.3,
     "confidence": 94.0,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "111 - 117",
     "actual_winner_zh": "達拉斯獨行俠",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910186",
@@ -1326,12 +1395,12 @@
     "away_prob": 86.8,
     "confidence": 91.6,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "114 - 109",
     "actual_winner_zh": "洛杉磯快艇",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "021",
@@ -1349,12 +1418,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "明尼蘇達雙城",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "401910169",
@@ -1372,12 +1441,12 @@
     "away_prob": 59.0,
     "confidence": 59.4,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "109 - 102",
     "actual_winner_zh": "華盛頓巫師",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910170",
@@ -1395,12 +1464,12 @@
     "away_prob": 51.9,
     "confidence": 55.1,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "117 - 127",
     "actual_winner_zh": "底特律活塞",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910171",
@@ -1418,12 +1487,12 @@
     "away_prob": 55.0,
     "confidence": 57.0,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "118 - 128",
     "actual_winner_zh": "達拉斯獨行俠",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "020",
@@ -1441,12 +1510,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "明尼蘇達雙城",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "401910162",
@@ -1464,12 +1533,12 @@
     "away_prob": 79.5,
     "confidence": 85.0,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "112 - 95",
     "actual_winner_zh": "布魯克林籃網",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910163",
@@ -1487,12 +1556,12 @@
     "away_prob": 16.3,
     "confidence": 88.8,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "128 - 122",
     "actual_winner_zh": "邁阿密熱火",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910164",
@@ -1510,12 +1579,12 @@
     "away_prob": 21.9,
     "confidence": 80.5,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "113 - 119",
     "actual_winner_zh": "鳳凰城太陽",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910165",
@@ -1533,12 +1602,12 @@
     "away_prob": 88.6,
     "confidence": 93.2,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "90 - 102",
     "actual_winner_zh": "曼斐斯灰熊",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910166",
@@ -1556,12 +1625,12 @@
     "away_prob": 1.9,
     "confidence": 94.0,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "118 - 103",
     "actual_winner_zh": "聖安東尼奧馬刺",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910167",
@@ -1579,12 +1648,12 @@
     "away_prob": 9.3,
     "confidence": 94.0,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "109 - 108",
     "actual_winner_zh": "洛杉磯湖人",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401910168",
@@ -1602,12 +1671,12 @@
     "away_prob": 87.8,
     "confidence": 92.5,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "88 - 126",
     "actual_winner_zh": "丹佛金塊",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:08.104775+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:08.104775+00:00"
   },
   {
     "event_id": "401879202",
@@ -1625,12 +1694,12 @@
     "away_prob": 50.4,
     "confidence": 54.2,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "0 - 2",
     "actual_winner_zh": "阿斯頓維拉",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "019",
@@ -1648,12 +1717,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "華盛頓國民",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "401878739",
@@ -1671,12 +1740,12 @@
     "away_prob": 10.2,
     "confidence": 94.0,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "4 - 0",
     "actual_winner_zh": "布萊頓",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401879198",
@@ -1694,12 +1763,12 @@
     "away_prob": 55.4,
     "confidence": 57.2,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "2 - 1",
     "actual_winner_zh": "諾丁漢森林",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401879204",
@@ -1717,12 +1786,12 @@
     "away_prob": 4.0,
     "confidence": 94.0,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "3 - 2",
     "actual_winner_zh": "兵工廠 (阿森納)",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "018",
@@ -1740,12 +1809,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "洛杉磯天使",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "401879199",
@@ -1763,12 +1832,12 @@
     "away_prob": 35.8,
     "confidence": 69.4,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "2 - 1",
     "actual_winner_zh": "曼城",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401879200",
@@ -1786,12 +1855,12 @@
     "away_prob": 27.3,
     "confidence": 76.2,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "2 - 1",
     "actual_winner_zh": "利物浦",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401879201",
@@ -1809,12 +1878,12 @@
     "away_prob": 17.1,
     "confidence": 82.0,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "3 - 0",
     "actual_winner_zh": "里茲聯",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401879203",
@@ -1832,12 +1901,12 @@
     "away_prob": 31.4,
     "confidence": 72.9,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "1 - 4",
     "actual_winner_zh": "紐卡索聯",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "017",
@@ -1855,12 +1924,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "西雅圖水手",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "015",
@@ -1878,12 +1947,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "紐約洋基",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "016",
@@ -1901,12 +1970,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "亞特蘭大勇士",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "014",
@@ -1924,12 +1993,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "聖路易紅雀",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "013",
@@ -1947,12 +2016,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "紐約大都會",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "012",
@@ -1970,12 +2039,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "紐約洋基",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "401879205",
@@ -1993,12 +2062,12 @@
     "away_prob": 40.2,
     "confidence": 59.9,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "2 - 0",
     "actual_winner_zh": "Hull City",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "011",
@@ -2016,12 +2085,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "密爾瓦基釀酒人",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "401878745",
@@ -2039,12 +2108,12 @@
     "away_prob": 30.5,
     "confidence": 73.6,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "2 - 1",
     "actual_winner_zh": "布萊頓",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401878746",
@@ -2062,12 +2131,12 @@
     "away_prob": 18.8,
     "confidence": 82.0,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "4 - 1",
     "actual_winner_zh": "兵工廠 (阿森納)",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401879207",
@@ -2085,12 +2154,12 @@
     "away_prob": 61.2,
     "confidence": 67.0,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "2 - 1",
     "actual_winner_zh": "水晶宮",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401879208",
@@ -2108,12 +2177,12 @@
     "away_prob": 70.8,
     "confidence": 74.6,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "0 - 6",
     "actual_winner_zh": "阿斯頓維拉",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "010",
@@ -2131,12 +2200,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "亞利桑那響尾蛇",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "401878744",
@@ -2154,12 +2223,12 @@
     "away_prob": 70.8,
     "confidence": 74.6,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "0 - 3",
     "actual_winner_zh": "紐卡索聯",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401879206",
@@ -2177,12 +2246,12 @@
     "away_prob": 75.0,
     "confidence": 78.0,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "0 - 2",
     "actual_winner_zh": "布倫特福德",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "009",
@@ -2200,12 +2269,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "芝加哥白襪",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "007",
@@ -2223,12 +2292,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "巴爾的摩金鶯",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "008",
@@ -2246,12 +2315,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "坦帕灣光芒",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "006",
@@ -2269,12 +2338,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "芝加哥白襪",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "005",
@@ -2292,12 +2361,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "洛杉磯天使",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "004",
@@ -2315,12 +2384,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "德州遊騎兵",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "003",
@@ -2338,12 +2407,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "亞特蘭大勇士",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "401878748",
@@ -2361,12 +2430,12 @@
     "away_prob": 14.3,
     "confidence": 90.6,
     "tier": "S",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "0 - 1",
     "actual_winner_zh": "桑德蘭",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "002",
@@ -2384,12 +2453,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "華盛頓國民",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "401879210",
@@ -2407,12 +2476,12 @@
     "away_prob": 62.4,
     "confidence": 67.9,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "3 - 1",
     "actual_winner_zh": "Manchester United",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401879211",
@@ -2430,12 +2499,12 @@
     "away_prob": 17.3,
     "confidence": 82.0,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "2 - 1",
     "actual_winner_zh": "里茲聯",
     "is_hit": 1,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401879213",
@@ -2453,12 +2522,12 @@
     "away_prob": 72.4,
     "confidence": 75.9,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "3 - 0",
     "actual_winner_zh": "切爾西",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "401879216",
@@ -2476,12 +2545,12 @@
     "away_prob": 34.4,
     "confidence": 70.5,
     "tier": "A",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "0 - 2",
     "actual_winner_zh": "Hull City",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:16.932352+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:16.932352+00:00"
   },
   {
     "event_id": "001",
@@ -2499,12 +2568,12 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "洛杉磯天使",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   },
   {
     "event_id": "000",
@@ -2522,11 +2591,11 @@
     "away_prob": 45.4,
     "confidence": 56.8,
     "tier": "C",
+    "is_parlay_leg": 0,
     "status": "graded",
     "final_score": "- - -",
     "actual_winner_zh": "辛辛那提紅人",
     "is_hit": 0,
-    "updated_at": "2026-12-25T13:52:12.423973+00:00",
-    "is_parlay_leg": 0
+    "updated_at": "2026-12-25T13:52:12.423973+00:00"
   }
 ]

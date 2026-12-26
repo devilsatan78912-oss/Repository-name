@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T11:06:13.383641+00:00",
+  "last_sync_at": "2026-12-26T11:59:59.656132+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -142,7 +142,7 @@
         "day_tag": "明日",
         "status": "12/26 - 6:00 PM EST",
         "venue": "Barclays Center",
-        "market_line": "BKN -2.5 · O/U 224.5",
+        "market_line": "BKN -2.5 · O/U 225.5",
         "market_home_prob": 60.6,
         "home_id": "BKN",
         "home_zh": "布魯克林籃網",
@@ -562,7 +562,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Villa Park",
-        "market_line": "AVL +105 · O/U 2.5",
+        "market_line": "AVL +110 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "AVL",
         "home_zh": "阿斯頓維拉",
@@ -642,7 +642,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "The MKM Stadium",
-        "market_line": "LIV -210 · O/U 3.5",
+        "market_line": "LIV -215 · O/U 3.5",
         "market_home_prob": 5.0,
         "home_id": "HUL",
         "home_zh": "Hull City",
