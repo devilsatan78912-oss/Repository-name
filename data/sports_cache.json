@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T21:28:38.783890+00:00",
+  "last_sync_at": "2026-12-26T22:05:17.110759+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -28,7 +28,7 @@
         "sport": "basketball",
         "start_time_tw": "12/27 04:30 (台北)",
         "day_tag": "今日",
-        "status": "1:33 - 2nd",
+        "status": "4:54 - 3rd",
         "venue": "State Farm Arena",
         "market_line": "",
         "market_home_prob": null,
@@ -126,7 +126,7 @@
         "day_tag": "今日",
         "status": "12/26 - 10:30 PM EST",
         "venue": "Intuit Dome",
-        "market_line": "MEM -9.5 · O/U 221.5",
+        "market_line": "MEM -9.5 · O/U 222.5",
         "market_home_prob": 16.3,
         "home_id": "LAC",
         "home_zh": "洛杉磯快艇",
@@ -142,8 +142,8 @@
         "day_tag": "明日",
         "status": "12/27 - 3:30 PM EST",
         "venue": "Toyota Center (Houston)",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "HOU -8.5 · O/U 221.5",
+        "market_home_prob": 81.2,
         "home_id": "HOU",
         "home_zh": "休士頓火箭",
         "home_record": "22-8",
@@ -656,16 +656,16 @@
         "sport": "soccer",
         "start_time_tw": "12/27 04:00 (台北)",
         "day_tag": "今日",
-        "status": "69'",
+        "status": "FT",
         "venue": "St. James' Park",
-        "market_line": "MNC -110 · O/U 2.5",
-        "market_home_prob": 5.0,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "NEW",
         "home_zh": "紐卡索聯",
-        "home_record": "7-4-5",
+        "home_record": "7-4-6",
         "away_id": "MCI",
         "away_zh": "曼城",
-        "away_record": "9-4-3"
+        "away_record": "10-4-3"
       },
       {
         "event_id": "401878736",
@@ -1561,15 +1561,15 @@
           },
           {
             "id": "espn_nyk_0",
-            "name": "Miles McBride",
-            "pos": "G",
+            "name": "Mohamed Diawara",
+            "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "McBride (groin) won't play in Friday's game against the Spurs."
+            "injury_note": "Diawara (calf) has been ruled out for Sunday's game against the Nets."
           },
           {
             "id": "espn_nyk_1",
@@ -1581,19 +1581,19 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Shamet (calf) won't play Friday against the Spurs."
+            "injury_note": "Shamet (calf) is listed as questionable for Sunday's game against the "
           },
           {
             "id": "espn_nyk_2",
-            "name": "Mohamed Diawara",
-            "pos": "F",
+            "name": "Miles McBride",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Diawara (calf) will miss at least one week, Kristian Winfield of the N"
+            "injury_note": "McBride (groin) has been ruled out for Sunday's game against Brooklyn."
           }
         ]
       },
@@ -2655,7 +2655,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Nurkic is questionable for Saturday's game against the Pacers due to a"
+            "injury_note": "Nurkic (foot) has been ruled out for Saturday's game against the Pacer"
           },
           {
             "id": "espn_uta_1",
@@ -7090,11 +7090,11 @@
         "id": "MCI",
         "name": "Manchester City",
         "zh_name": "曼城",
-        "elo": 1813.8,
+        "elo": 1819.4,
         "xg_for": 2.28,
         "xg_against": 0.94,
         "tactical_style": "Possession Control (高控球傳控)",
-        "record": "9-4-3",
+        "record": "10-4-3",
         "recent_results": [
           "W",
           "W",
@@ -8470,11 +8470,11 @@
         "id": "NEW",
         "name": "Newcastle United",
         "zh_name": "紐卡索聯",
-        "elo": 1771.2,
+        "elo": 1761.0,
         "xg_for": 1.85,
         "xg_against": 1.25,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
-        "record": "7-4-5",
+        "record": "7-4-6",
         "recent_results": [
           "W",
           "L",
