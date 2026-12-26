@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T20:36:32.492386+00:00",
+  "last_sync_at": "2026-12-26T21:28:38.783890+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -28,10 +28,10 @@
         "sport": "basketball",
         "start_time_tw": "12/27 04:30 (台北)",
         "day_tag": "今日",
-        "status": "12/26 - 3:30 PM EST",
+        "status": "1:33 - 2nd",
         "venue": "State Farm Arena",
-        "market_line": "ATL -5.5 · O/U 211.5",
-        "market_home_prob": 72.1,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "ATL",
         "home_zh": "亞特蘭大老鷹",
         "home_record": "18-11",
@@ -78,7 +78,7 @@
         "day_tag": "今日",
         "status": "12/26 - 7:00 PM EST",
         "venue": "Kia Center",
-        "market_line": "ORL -3.5 · O/U 215.5",
+        "market_line": "ORL -3.5 · O/U 216.5",
         "market_home_prob": 64.6,
         "home_id": "ORL",
         "home_zh": "奧蘭多魔術",
@@ -656,7 +656,7 @@
         "sport": "soccer",
         "start_time_tw": "12/27 04:00 (台北)",
         "day_tag": "今日",
-        "status": "36'",
+        "status": "69'",
         "venue": "St. James' Park",
         "market_line": "MNC -110 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -2051,7 +2051,7 @@
         "id": "WAS",
         "name": "Washington Wizards",
         "zh_name": "華盛頓巫師",
-        "elo": 1507.4,
+        "elo": 1507.5,
         "off_rating": 115.7,
         "def_rating": 115.0,
         "pace": 99.0,
@@ -2647,6 +2647,18 @@
           },
           {
             "id": "espn_uta_0",
+            "name": "Jusuf Nurkic",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Nurkic is questionable for Saturday's game against the Pacers due to a"
+          },
+          {
+            "id": "espn_uta_1",
             "name": "Josh Green",
             "pos": "G",
             "usage": 0.18,
@@ -2658,7 +2670,7 @@
             "injury_note": "Green (ankle) was cleared to return to practice Saturday."
           },
           {
-            "id": "espn_uta_1",
+            "id": "espn_uta_2",
             "name": "Darryn Peterson",
             "pos": "G",
             "usage": 0.18,
@@ -2668,18 +2680,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Peterson (adductor) will be re-evaluated in one week."
-          },
-          {
-            "id": "espn_uta_2",
-            "name": "Lauri Markkanen",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Markkanen (calf) is listed as questionable for Saturday's game versus "
           }
         ]
       },
