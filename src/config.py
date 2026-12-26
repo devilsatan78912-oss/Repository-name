@@ -22,6 +22,7 @@ STATIC_DIR.mkdir(parents=True, exist_ok=True)
 
 VAULT_DB_PATH: Path = DATA_DIR / "knowledge_vault.db"
 CACHE_FILE_PATH: Path = DATA_DIR / "sports_cache.json"
+LOCKED_PREDICTIONS_PATH: Path = DATA_DIR / "locked_predictions.json"
 
 # Application & Scheduler settings (auto-adapts to Render / Railway / HF Spaces PORT)
 _IS_CLOUD: bool = any(os.getenv(k) for k in ("RENDER", "PORT", "SPACE_ID", "RAILWAY_ENVIRONMENT"))

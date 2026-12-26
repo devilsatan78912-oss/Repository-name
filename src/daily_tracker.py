@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from src.config import VAULT_DB_PATH
+from src.config import LOCKED_PREDICTIONS_PATH, VAULT_DB_PATH
 from src.data_fetcher import SportsDataFetcher
 from src.db import DatabaseClient
 from src.knowledge_vault import KnowledgeVault
@@ -34,6 +35,7 @@ class DailyPredictionTracker:
         self.db_path = db_path
         self.db = DatabaseClient(local_db_path=db_path)
         self._init_db()
+        self._restore_locked_snapshot()
 
     def _connect(self):
         return self.db.connect()
@@ -58,6 +60,7 @@ class DailyPredictionTracker:
                     away_prob REAL NOT NULL,
                     confidence REAL NOT NULL,
                     tier TEXT NOT NULL,            -- 'S' | 'A' | 'C'
+                    is_parlay_leg INTEGER NOT NULL DEFAULT 0,
                     status TEXT NOT NULL,          -- 'pending' | 'graded'
                     final_score TEXT,
                     actual_winner_zh TEXT,
@@ -66,6 +69,56 @@ class DailyPredictionTracker:
                 );
                 """
             )
+            # Safe migration for existing databases lacking `is_parlay_leg`
+            try:
+                conn.execute("ALTER TABLE daily_predictions ADD COLUMN is_parlay_leg INTEGER NOT NULL DEFAULT 0")
+            except Exception:
+                pass
+
+    def _restore_locked_snapshot(self) -> None:
+        """Restore immutable pre-game locked predictions from JSON snapshot (survives Render restarts)."""
+        if not LOCKED_PREDICTIONS_PATH.exists():
+            return
+        try:
+            records = json.loads(LOCKED_PREDICTIONS_PATH.read_text(encoding="utf-8"))
+            if not isinstance(records, list):
+                return
+            with self._connect() as conn:
+                for r in records:
+                    conn.execute(
+                        """
+                        INSERT OR IGNORE INTO daily_predictions
+                        (event_id, sport, game_date, start_time_tw, home_id, home_zh, away_id, away_zh,
+                         pick_side, pick_team_zh, pick_prob, home_prob, away_prob, confidence, tier,
+                         is_parlay_leg, status, final_score, actual_winner_zh, is_hit, updated_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        (
+                            r["event_id"], r["sport"], r["game_date"], r["start_time_tw"],
+                            r["home_id"], r["home_zh"], r["away_id"], r["away_zh"],
+                            r["pick_side"], r["pick_team_zh"], r["pick_prob"], r["home_prob"],
+                            r["away_prob"], r["confidence"], r["tier"], int(r.get("is_parlay_leg", 0)),
+                            r["status"], r.get("final_score"), r.get("actual_winner_zh"),
+                            r.get("is_hit"), r["updated_at"],
+                        ),
+                    )
+        except Exception:
+            pass
+
+    def _save_locked_snapshot(self) -> None:
+        """Persist latest 150 locked predictions to data/locked_predictions.json so Render restarts never drift."""
+        try:
+            with self._connect() as conn:
+                rows = conn.execute(
+                    "SELECT * FROM daily_predictions ORDER BY game_date DESC, updated_at DESC LIMIT 150"
+                ).fetchall()
+            data = [dict(r) for r in rows]
+            LOCKED_PREDICTIONS_PATH.write_text(
+                json.dumps(data, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+        except Exception:
+            pass
 
     def _build_parlay_3leg(self, games: List[Dict[str, Any]]) -> Dict[str, Any]:
         """Select the Top 3 highest-grade (S-tier prioritized, then highest confidence) legs for a 3-leg parlay."""
@@ -222,10 +275,54 @@ class DailyPredictionTracker:
                     ),
                 )
 
-        # Build 3-leg parlay prioritizing tomorrow's slate (or full upcoming slate if < 3 tomorrow games)
+        # Immutable Pre-Game Lock: once a day's 3-leg parlay is locked before tip-off, NEVER swap its legs!
         tomorrow_only = [p for p in predictions if p["day_tag"] in ("今日", "明日")]
         parlay_pool = tomorrow_only if len(tomorrow_only) >= 3 else predictions
-        parlay = self._build_parlay_3leg(parlay_pool)
+
+        # Check if we already have locked parlay legs for the upcoming slate
+        locked_ids: List[str] = []
+        pool_eids = [p["event_id"] for p in parlay_pool]
+        if pool_eids:
+            with self._connect() as conn:
+                placeholders = ",".join("?" for _ in pool_eids)
+                locked_rows = conn.execute(
+                    f"SELECT event_id FROM daily_predictions WHERE is_parlay_leg = 1 AND event_id IN ({placeholders})",
+                    pool_eids,
+                ).fetchall()
+                locked_ids = [str(r["event_id"]) for r in locked_rows]
+
+                # Also sync each item's locked pick from DB so pre-game picks stay consistent
+                saved_rows = conn.execute(
+                    f"SELECT event_id, pick_side, pick_team_zh, pick_prob, home_prob, away_prob, confidence, tier FROM daily_predictions WHERE event_id IN ({placeholders})",
+                    pool_eids,
+                ).fetchall()
+                saved_map = {str(r["event_id"]): dict(r) for r in saved_rows}
+                for p in predictions:
+                    if p["event_id"] in saved_map:
+                        s = saved_map[p["event_id"]]
+                        p["pick_side"] = s["pick_side"]
+                        p["pick_team_zh"] = s["pick_team_zh"]
+                        p["pick_prob"] = float(s["pick_prob"])
+                        p["home_prob"] = float(s["home_prob"])
+                        p["away_prob"] = float(s["away_prob"])
+                        p["confidence"] = float(s["confidence"])
+                        p["tier"] = s["tier"]
+
+                if len(locked_ids) >= 3:
+                    locked_pool = [p for p in parlay_pool if p["event_id"] in locked_ids]
+                    parlay = self._build_parlay_3leg(locked_pool)
+                else:
+                    parlay = self._build_parlay_3leg(parlay_pool)
+                    # Lock these 3 legs permanently for this slate!
+                    for leg in parlay.get("legs", []):
+                        conn.execute(
+                            "UPDATE daily_predictions SET is_parlay_leg = 1 WHERE event_id = ?",
+                            (leg["event_id"],),
+                        )
+        else:
+            parlay = self._build_parlay_3leg(parlay_pool)
+
+        self._save_locked_snapshot()
 
         # Sort board: S -> A -> C, then pick_prob desc
         predictions.sort(key=lambda x: (self.GRADE_RANK.get(x["tier"], 0), x["pick_prob"]), reverse=True)
@@ -463,6 +560,7 @@ class DailyPredictionTracker:
                 actual_home_win=item["actual_home_win"],
             )
 
+        self._save_locked_snapshot()
         return self.get_grading_report(sport, newly_graded=newly_graded, data_source=hist_pack["source"])
 
     def get_grading_report(
@@ -497,12 +595,17 @@ class DailyPredictionTracker:
         y_s = [r for r in yesterday_games if r["tier"] == "S"]
         y_s_hits = sum(1 for r in y_s if r["is_hit"] == 1)
 
-        # Reconstruct yesterday's top 3-leg parlay outcome
-        y_ranked = sorted(
-            yesterday_games,
-            key=lambda r: (self.GRADE_RANK.get(r["tier"], 0), r["pick_prob"], r["confidence"]),
-            reverse=True,
-        )[:3]
+        # Use the EXACT pre-game locked 3-leg parlay if locked (`is_parlay_leg = 1`);
+        # never swap legs after games finish!
+        locked_parlay = [r for r in yesterday_games if int(r.get("is_parlay_leg") or 0) == 1]
+        if len(locked_parlay) >= 3:
+            y_ranked = locked_parlay[:3]
+        else:
+            y_ranked = sorted(
+                yesterday_games,
+                key=lambda r: (self.GRADE_RANK.get(r["tier"], 0), r["pick_prob"], r["confidence"]),
+                reverse=True,
+            )[:3]
         y_parlay_hits = sum(1 for r in y_ranked if r["is_hit"] == 1)
         y_parlay_swept = len(y_ranked) == 3 and y_parlay_hits == 3
 
