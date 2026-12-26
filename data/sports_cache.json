@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T17:28:27.570293+00:00",
+  "last_sync_at": "2026-12-26T18:00:51.726929+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -46,7 +46,7 @@
         "day_tag": "今日",
         "status": "12/26 - 5:00 PM EST",
         "venue": "Delta Center",
-        "market_line": "IND -2.5 · O/U 234.5",
+        "market_line": "IND -2.5 · O/U 232.5",
         "market_home_prob": 39.4,
         "home_id": "UTA",
         "home_zh": "猶他爵士",
@@ -78,7 +78,7 @@
         "day_tag": "今日",
         "status": "12/26 - 7:00 PM EST",
         "venue": "Kia Center",
-        "market_line": "ORL -3.5 · O/U 215.5",
+        "market_line": "ORL -3.5 · O/U 216.5",
         "market_home_prob": 64.6,
         "home_id": "ORL",
         "home_zh": "奧蘭多魔術",
@@ -94,7 +94,7 @@
         "day_tag": "今日",
         "status": "12/26 - 8:00 PM EST",
         "venue": "United Center",
-        "market_line": "DET -4.5 · O/U 223.5",
+        "market_line": "DET -4.5 · O/U 225.5",
         "market_home_prob": 31.5,
         "home_id": "CHI",
         "home_zh": "芝加哥公牛",
@@ -126,7 +126,7 @@
         "day_tag": "今日",
         "status": "12/26 - 10:30 PM EST",
         "venue": "Intuit Dome",
-        "market_line": "MEM -9.5 · O/U 220.5",
+        "market_line": "MEM -9.5 · O/U 221.5",
         "market_home_prob": 16.3,
         "home_id": "LAC",
         "home_zh": "洛杉磯快艇",
@@ -640,7 +640,7 @@
         "sport": "soccer",
         "start_time_tw": "12/27 01:30 (台北)",
         "day_tag": "今日",
-        "status": "Scheduled",
+        "status": "31'",
         "venue": "The MKM Stadium",
         "market_line": "LIV -165 · O/U 3.5",
         "market_home_prob": 5.0,
@@ -2138,18 +2138,6 @@
           },
           {
             "id": "espn_was_0",
-            "name": "Deandre Ayton",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Ayton is questionable to face the Trail Blazers on Saturday due to an "
-          },
-          {
-            "id": "espn_was_1",
             "name": "Kyshawn George",
             "pos": "F",
             "usage": 0.18,
@@ -2161,7 +2149,7 @@
             "injury_note": "George (groin) has been ruled out for Saturday's game against Portland"
           },
           {
-            "id": "espn_was_2",
+            "id": "espn_was_1",
             "name": "Anthony Davis",
             "pos": "F",
             "usage": 0.18,
@@ -2171,6 +2159,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Davis (back) has been ruled out for Saturday's game against the Trail "
+          },
+          {
+            "id": "espn_was_2",
+            "name": "Tristan Vukcevic",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Vukcevic (hip) has been ruled out for Thursday's game at Miami."
           }
         ]
       },
@@ -3373,15 +3373,15 @@
           },
           {
             "id": "espn_chi_0",
-            "name": "Caleb Wilson",
+            "name": "Noa Essengue",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Wilson (hand) is listed as questionable for Saturday's game against De"
+            "injury_note": "Essengue (hip) has been upgraded to probable for Saturday's game again"
           },
           {
             "id": "espn_chi_1",
@@ -3390,14 +3390,14 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Williams (hamstring) is listed as questionable for Saturday's game aga"
+            "injury_note": "Williams (hamstring) has been ruled out for Saturday's game against De"
           },
           {
             "id": "espn_chi_2",
-            "name": "Jalen Smith",
+            "name": "Caleb Wilson",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
@@ -3405,7 +3405,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Smith (calf) has been ruled out for Saturday's game against the Piston"
+            "injury_note": "Wilson (hand) has been upgraded to probable for Saturday's game agains"
           }
         ]
       },
@@ -3628,6 +3628,18 @@
           },
           {
             "id": "espn_dal_0",
+            "name": "Naji Marshall",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Marshall (shoulder) has been upgraded to probable for Saturday's game "
+          },
+          {
+            "id": "espn_dal_1",
             "name": "Tobi Lawal",
             "pos": "F",
             "usage": 0.18,
@@ -3639,7 +3651,7 @@
             "injury_note": "Lawal (ankle) is questionable for Saturday's game against the Suns."
           },
           {
-            "id": "espn_dal_1",
+            "id": "espn_dal_2",
             "name": "Tarik Biberovic",
             "pos": "F",
             "usage": 0.18,
@@ -3649,18 +3661,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Biberovic (heel) is questionable for Saturday's game against Phoenix."
-          },
-          {
-            "id": "espn_dal_2",
-            "name": "Naji Marshall",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Marshall (shoulder) is questionable for Saturday's game against the Su"
           }
         ]
       },
@@ -4267,7 +4267,7 @@
         "id": "SAC",
         "name": "Sacramento Kings",
         "zh_name": "沙加緬度國王",
-        "elo": 1426.8,
+        "elo": 1426.9,
         "off_rating": 113.4,
         "def_rating": 116.8,
         "pace": 99.0,
@@ -7566,7 +7566,7 @@
         "id": "TOT",
         "name": "Tottenham Hotspur",
         "zh_name": "熱刺",
-        "elo": 1749.0,
+        "elo": 1749.9,
         "xg_for": 2.02,
         "xg_against": 1.48,
         "tactical_style": "Ultra-High Press (極端高位逼搶)",
@@ -7750,7 +7750,7 @@
         "id": "EVE",
         "name": "Everton",
         "zh_name": "艾佛頓",
-        "elo": 1720.8,
+        "elo": 1720.1,
         "xg_for": 1.7,
         "xg_against": 1.35,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7840,7 +7840,7 @@
         "id": "SUN",
         "name": "Sunderland",
         "zh_name": "桑德蘭",
-        "elo": 1708.8,
+        "elo": 1709.9,
         "xg_for": 1.6,
         "xg_against": 1.42,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7930,7 +7930,7 @@
         "id": "FUL",
         "name": "Fulham",
         "zh_name": "富勒姆",
-        "elo": 1690.6,
+        "elo": 1690.1,
         "xg_for": 1.6,
         "xg_against": 1.42,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8020,7 +8020,7 @@
         "id": "BHA",
         "name": "Brighton & Hove Albion",
         "zh_name": "布萊頓",
-        "elo": 1809.4,
+        "elo": 1809.9,
         "xg_for": 1.95,
         "xg_against": 1.17,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8110,7 +8110,7 @@
         "id": "IPS",
         "name": "Ipswich Town",
         "zh_name": "伊普斯威奇",
-        "elo": 1679.6,
+        "elo": 1680.0,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8200,7 +8200,7 @@
         "id": "BRE",
         "name": "Brentford",
         "zh_name": "布倫特福德",
-        "elo": 1780.2,
+        "elo": 1780.0,
         "xg_for": 1.88,
         "xg_against": 1.22,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8290,7 +8290,7 @@
         "id": "BOU",
         "name": "AFC Bournemouth",
         "zh_name": "伯恩茅斯",
-        "elo": 1751.0,
+        "elo": 1750.1,
         "xg_for": 1.81,
         "xg_against": 1.27,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
