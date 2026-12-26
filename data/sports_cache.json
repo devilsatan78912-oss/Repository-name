@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T08:39:18.160542+00:00",
+  "last_sync_at": "2026-12-26T09:31:42.925735+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -158,7 +158,7 @@
         "day_tag": "明日",
         "status": "12/26 - 7:00 PM EST",
         "venue": "Kia Center",
-        "market_line": "ORL -3.5 · O/U 215.5",
+        "market_line": "ORL -3.5 · O/U 216.5",
         "market_home_prob": 64.6,
         "home_id": "ORL",
         "home_zh": "奧蘭多魔術",
@@ -706,7 +706,7 @@
         "day_tag": "後天",
         "status": "Scheduled",
         "venue": "Selhurst Park",
-        "market_line": "ARS -240 · O/U 2.5",
+        "market_line": "ARS -250 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "CRY",
         "home_zh": "水晶宮",
@@ -1211,7 +1211,7 @@
         "id": "GSW",
         "name": "Golden State Warriors",
         "zh_name": "金州勇士",
-        "elo": 1545.0,
+        "elo": 1544.9,
         "off_rating": 116.4,
         "def_rating": 112.1,
         "pace": 100.4,
