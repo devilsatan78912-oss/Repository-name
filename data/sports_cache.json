@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-25T23:30:23.954692+00:00",
+  "last_sync_at": "2026-12-26T00:49:27.180757+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -44,16 +44,16 @@
         "sport": "basketball",
         "start_time_tw": "12/26 06:00 (台北)",
         "day_tag": "今日",
-        "status": "Halftime",
+        "status": "Final",
         "venue": "crypto.com Arena",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
-        "home_record": "23-7",
+        "home_record": "23-8",
         "away_id": "PHI",
         "away_zh": "費城 76 人",
-        "away_record": "19-11"
+        "away_record": "20-11"
       },
       {
         "event_id": "401909100",
@@ -723,7 +723,7 @@
         "id": "BOS",
         "name": "Boston Celtics",
         "zh_name": "波士頓塞爾提克",
-        "elo": 1627.2,
+        "elo": 1627.4,
         "off_rating": 122.4,
         "def_rating": 110.8,
         "pace": 98.2,
@@ -1102,12 +1102,12 @@
         "id": "LAL",
         "name": "Los Angeles Lakers",
         "zh_name": "洛杉磯湖人",
-        "elo": 1635.3,
+        "elo": 1629.8,
         "off_rating": 115.6,
         "def_rating": 114.8,
         "pace": 99.1,
         "tactical_style": "Paint Dominance (禁區雙星)",
-        "record": "23-7",
+        "record": "23-8",
         "recent_results": [
           "L",
           "W",
@@ -1809,12 +1809,12 @@
         "id": "PHI",
         "name": "Philadelphia 76ers",
         "zh_name": "費城 76 人",
-        "elo": 1592.6,
+        "elo": 1595.3,
         "off_rating": 118.7,
         "def_rating": 112.6,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "19-11",
+        "record": "20-11",
         "recent_results": [
           "W",
           "L",
@@ -2646,6 +2646,30 @@
           },
           {
             "id": "espn_uta_0",
+            "name": "Lauri Markkanen",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Markkanen (calf) is listed as questionable for Saturday's game versus "
+          },
+          {
+            "id": "espn_uta_1",
+            "name": "Jusuf Nurkic",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Nurkic is questionable for Saturday's game against the Pacers due to a"
+          },
+          {
+            "id": "espn_uta_2",
             "name": "Josh Green",
             "pos": "G",
             "usage": 0.18,
@@ -2655,18 +2679,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Green (ankle) was spotted participating in shooting drills during Tues"
-          },
-          {
-            "id": "espn_uta_1",
-            "name": "Darryn Peterson",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Peterson is expected to miss one to two weeks with a strained groin, T"
           }
         ]
       },
@@ -3012,18 +3024,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Mathurin (foot) is questionable for Saturday's game against the Nets."
-          },
-          {
-            "id": "espn_nop_2",
-            "name": "Zion Williamson",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Williamson (personal) has been ruled out for Wednesday's game against "
           }
         ]
       },
@@ -3372,6 +3372,18 @@
           },
           {
             "id": "espn_chi_0",
+            "name": "Caleb Wilson",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Wilson (hand) is listed as questionable for Saturday's game against De"
+          },
+          {
+            "id": "espn_chi_1",
             "name": "Patrick Williams",
             "pos": "F",
             "usage": 0.18,
@@ -3383,7 +3395,7 @@
             "injury_note": "Williams (hamstring) is listed as questionable for Saturday's game aga"
           },
           {
-            "id": "espn_chi_1",
+            "id": "espn_chi_2",
             "name": "Jalen Smith",
             "pos": "F",
             "usage": 0.18,
@@ -3393,18 +3405,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Smith (calf) has been ruled out for Saturday's game against the Piston"
-          },
-          {
-            "id": "espn_chi_2",
-            "name": "Noa Essengue",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Essengue (hip) is questionable for Saturday's game against the Pistons"
           }
         ]
       },
@@ -3634,22 +3634,10 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Lawal (ankle) has been ruled out for Wednesday's game against the King"
+            "injury_note": "Lawal (ankle) is questionable for Saturday's game against the Suns."
           },
           {
             "id": "espn_dal_1",
-            "name": "Naji Marshall",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Marshall (shoulder) has been ruled out for Wednesday's game against th"
-          },
-          {
-            "id": "espn_dal_2",
             "name": "Tarik Biberovic",
             "pos": "F",
             "usage": 0.18,
@@ -3658,7 +3646,19 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Biberovic (heel) has been ruled out for Wednesday's game against the K"
+            "injury_note": "Biberovic (heel) is questionable for Saturday's game against Phoenix."
+          },
+          {
+            "id": "espn_dal_2",
+            "name": "Naji Marshall",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Marshall (shoulder) is questionable for Saturday's game against the Su"
           }
         ]
       },
@@ -3753,6 +3753,18 @@
           },
           {
             "id": "espn_phx_0",
+            "name": "Collin Gillespie",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Gillespie (ankle) is questionable for Saturday's game against the Mave"
+          },
+          {
+            "id": "espn_phx_1",
             "name": "Dillon Brooks",
             "pos": "F",
             "usage": 0.18,
@@ -3764,7 +3776,7 @@
             "injury_note": "Brooks remains week-to-week in his recovery from a left knee strain, H"
           },
           {
-            "id": "espn_phx_1",
+            "id": "espn_phx_2",
             "name": "Koa Peat",
             "pos": "F",
             "usage": 0.18,
@@ -3774,18 +3786,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Peat (ankle) remains week-to-week in his recover from a left ankle bon"
-          },
-          {
-            "id": "espn_phx_2",
-            "name": "Collin Gillespie",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Gillespie (ankle) won't suit up for Wednesday's game versus the Pacers"
           }
         ]
       },
