@@ -147,13 +147,16 @@ class DailyPredictionTracker:
             joint_p *= max(0.01, min(0.99, leg["pick_prob"] / 100.0))
 
         s_count = sum(1 for l in legs if l["tier"] == "S")
+        c_count = sum(1 for l in legs if l["tier"] == "C")
         avg_conf = round(sum(l["confidence"] for l in legs) / len(legs), 1)
         if s_count == 3:
             note = "🔥 3 關全數為最高等級 S 級黃金精選盤！多因子高度共振，屬最佳串關配置（建議小單紀律配置）。"
-        elif s_count >= 1:
-            note = f"🔥 含 {s_count} 場最高等級 S 級盤，其餘由當日最高信心 A 級優勢盤補齊 3 關（建議小單配置）。"
+        elif s_count >= 1 and c_count == 0:
+            note = f"🔥 含 {s_count} 場最高等級 S 級盤，其餘由高信心 A 級優勢盤補齊 3 關（零 C 級五五波，建議小單配置）。"
+        elif c_count == 0:
+            note = f"✅ 3 關皆達 A 級優勢盤（已自動過濾 C 級五五波場次，平均信心 {avg_conf}）。"
         else:
-            note = "⚠️ 本日賽程無 S 級極端實力差場次，系統自動挑選當日信心最高的前 3 場組成 3 關（建議極小單或觀望）。"
+            note = f"⚠️ 本輪強勢場次不足 3 場，包含 {c_count} 場 C 級五五波，建議僅取前 {3 - c_count} 場串關或改為觀望！"
 
         return {
             "available": len(legs) >= 2,
@@ -275,9 +278,17 @@ class DailyPredictionTracker:
                     ),
                 )
 
-        # Immutable Pre-Game Lock: once a day's 3-leg parlay is locked before tip-off, NEVER swap its legs!
+        # Smart Parlay Pool: prefer S/A-tier games from 今日/明日 first; if < 3 S/A games on tomorrow's slate,
+        # pull high-conviction S/A games from the full upcoming window rather than forcing a 50/50 C-tier coin flip!
+        tomorrow_sa = [p for p in predictions if p["day_tag"] in ("今日", "明日") and p["tier"] in ("S", "A")]
+        all_sa = [p for p in predictions if p["tier"] in ("S", "A")]
         tomorrow_only = [p for p in predictions if p["day_tag"] in ("今日", "明日")]
-        parlay_pool = tomorrow_only if len(tomorrow_only) >= 3 else predictions
+        if len(tomorrow_sa) >= 3:
+            parlay_pool = tomorrow_sa
+        elif len(all_sa) >= 3:
+            parlay_pool = all_sa
+        else:
+            parlay_pool = tomorrow_only if len(tomorrow_only) >= 3 else predictions
 
         # Check if we already have locked parlay legs for the upcoming slate
         locked_ids: List[str] = []

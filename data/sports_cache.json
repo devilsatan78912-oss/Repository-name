@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T12:48:22.594408+00:00",
+  "last_sync_at": "2026-12-26T13:10:34.443199+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -560,7 +560,7 @@
         "sport": "soccer",
         "start_time_tw": "12/26 20:30 (台北)",
         "day_tag": "今日",
-        "status": "17'",
+        "status": "40'",
         "venue": "Villa Park",
         "market_line": "AVL +105 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -723,7 +723,7 @@
         "id": "BOS",
         "name": "Boston Celtics",
         "zh_name": "波士頓塞爾提克",
-        "elo": 1627.4,
+        "elo": 1632.3,
         "off_rating": 122.4,
         "def_rating": 110.8,
         "pace": 98.2,
@@ -834,7 +834,7 @@
         "id": "DEN",
         "name": "Denver Nuggets",
         "zh_name": "丹佛金塊",
-        "elo": 1577.5,
+        "elo": 1579.4,
         "off_rating": 118.9,
         "def_rating": 113.5,
         "pace": 97.4,
@@ -967,7 +967,7 @@
         "id": "OKC",
         "name": "Oklahoma City Thunder",
         "zh_name": "奧克拉荷馬雷霆",
-        "elo": 1565.4,
+        "elo": 1566.5,
         "off_rating": 119.5,
         "def_rating": 107.6,
         "pace": 100.8,
@@ -1102,7 +1102,7 @@
         "id": "LAL",
         "name": "Los Angeles Lakers",
         "zh_name": "洛杉磯湖人",
-        "elo": 1627.5,
+        "elo": 1632.2,
         "off_rating": 115.6,
         "def_rating": 114.8,
         "pace": 99.1,
@@ -1211,7 +1211,7 @@
         "id": "GSW",
         "name": "Golden State Warriors",
         "zh_name": "金州勇士",
-        "elo": 1544.9,
+        "elo": 1544.6,
         "off_rating": 116.4,
         "def_rating": 112.1,
         "pace": 100.4,
@@ -1246,12 +1246,11 @@
             "usage": 0.31,
             "impact": 6.2,
             "vorp": 4.9,
-            "status": "Questionable",
+            "status": "Active",
             "synergy": [
               "draymond",
               "wiggins"
-            ],
-            "injury_note": "Curry (elbow) is questionable for Friday's game against Denver."
+            ]
           },
           {
             "id": "draymond",
@@ -1260,11 +1259,10 @@
             "usage": 0.16,
             "impact": 3.6,
             "vorp": 2.8,
-            "status": "Out",
+            "status": "Active",
             "synergy": [
               "curry"
-            ],
-            "injury_note": "Green (undisclosed) returned to Friday's game against Denver, Kenzo Fu"
+            ]
           },
           {
             "id": "wiggins",
@@ -1345,7 +1343,7 @@
         "id": "MIL",
         "name": "Milwaukee Bucks",
         "zh_name": "密爾瓦基公鹿",
-        "elo": 1440.1,
+        "elo": 1433.3,
         "off_rating": 117.2,
         "def_rating": 113.0,
         "pace": 99.6,
@@ -1476,9 +1474,9 @@
         "id": "NYK",
         "name": "New York Knicks",
         "zh_name": "紐約尼克",
-        "elo": 1544.9,
-        "off_rating": 117.2,
-        "def_rating": 113.8,
+        "elo": 1544.5,
+        "off_rating": 117.1,
+        "def_rating": 113.9,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
         "record": "15-16",
@@ -1506,11 +1504,11 @@
         "roster": [
           {
             "id": "nyk_1",
-            "name": "Knicks 核心主力 #1",
+            "name": "Jalen Brunson",
             "pos": "PG",
-            "usage": 0.29,
-            "impact": 5.5,
-            "vorp": 4.4,
+            "usage": 0.31,
+            "impact": 6.6,
+            "vorp": 5.4,
             "status": "Active",
             "synergy": [
               "nyk_2",
@@ -1519,11 +1517,11 @@
           },
           {
             "id": "nyk_2",
-            "name": "Knicks 副核心 #2",
-            "pos": "SG",
-            "usage": 0.25,
-            "impact": 3.7,
-            "vorp": 3.1,
+            "name": "Karl-Anthony Towns",
+            "pos": "C",
+            "usage": 0.28,
+            "impact": 6.0,
+            "vorp": 4.9,
             "status": "Active",
             "synergy": [
               "nyk_1"
@@ -1531,11 +1529,11 @@
           },
           {
             "id": "nyk_3",
-            "name": "Knicks 先發主力 #3",
+            "name": "Mikal Bridges",
             "pos": "SF",
-            "usage": 0.21,
-            "impact": 2.9,
-            "vorp": 2.5,
+            "usage": 0.22,
+            "impact": 3.9,
+            "vorp": 3.2,
             "status": "Active",
             "synergy": [
               "nyk_1"
@@ -1543,21 +1541,21 @@
           },
           {
             "id": "nyk_4",
-            "name": "Knicks 輪換先發 #4",
+            "name": "OG Anunoby",
             "pos": "PF",
-            "usage": 0.18,
-            "impact": 2.3,
-            "vorp": 2.0,
+            "usage": 0.2,
+            "impact": 4.1,
+            "vorp": 3.4,
             "status": "Active",
             "synergy": []
           },
           {
             "id": "nyk_5",
-            "name": "Knicks 防守大鎖 #5",
-            "pos": "C",
+            "name": "Josh Hart",
+            "pos": "SG",
             "usage": 0.16,
-            "impact": 2.2,
-            "vorp": 1.9,
+            "impact": 3.4,
+            "vorp": 2.8,
             "status": "Active",
             "synergy": []
           },
@@ -1603,9 +1601,9 @@
         "id": "SAS",
         "name": "San Antonio Spurs",
         "zh_name": "聖安東尼奧馬刺",
-        "elo": 1651.8,
-        "off_rating": 120.5,
-        "def_rating": 111.1,
+        "elo": 1658.2,
+        "off_rating": 120.6,
+        "def_rating": 111.0,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
         "record": "27-6",
@@ -1633,11 +1631,11 @@
         "roster": [
           {
             "id": "sas_1",
-            "name": "Spurs 核心主力 #1",
-            "pos": "PG",
-            "usage": 0.29,
-            "impact": 7.0,
-            "vorp": 5.6,
+            "name": "Victor Wembanyama",
+            "pos": "C",
+            "usage": 0.32,
+            "impact": 8.8,
+            "vorp": 7.2,
             "status": "Active",
             "synergy": [
               "sas_2",
@@ -1646,23 +1644,24 @@
           },
           {
             "id": "sas_2",
-            "name": "Spurs 副核心 #2",
-            "pos": "SG",
-            "usage": 0.25,
-            "impact": 4.7,
-            "vorp": 3.9,
-            "status": "Active",
+            "name": "De'Aaron Fox",
+            "pos": "PG",
+            "usage": 0.28,
+            "impact": 5.6,
+            "vorp": 4.6,
+            "status": "Out",
             "synergy": [
               "sas_1"
-            ]
+            ],
+            "injury_note": "Fox is expected to miss several weeks due to a right hamstring strain,"
           },
           {
             "id": "sas_3",
-            "name": "Spurs 先發主力 #3",
-            "pos": "SF",
-            "usage": 0.21,
-            "impact": 3.7,
-            "vorp": 3.1,
+            "name": "Devin Vassell",
+            "pos": "SG",
+            "usage": 0.23,
+            "impact": 3.5,
+            "vorp": 2.9,
             "status": "Active",
             "synergy": [
               "sas_1"
@@ -1670,21 +1669,21 @@
           },
           {
             "id": "sas_4",
-            "name": "Spurs 輪換先發 #4",
-            "pos": "PF",
-            "usage": 0.18,
-            "impact": 2.9,
+            "name": "Stephon Castle",
+            "pos": "PG",
+            "usage": 0.2,
+            "impact": 3.0,
             "vorp": 2.5,
             "status": "Active",
             "synergy": []
           },
           {
             "id": "sas_5",
-            "name": "Spurs 防守大鎖 #5",
-            "pos": "C",
-            "usage": 0.16,
+            "name": "Jeremy Sochan",
+            "pos": "PF",
+            "usage": 0.18,
             "impact": 2.7,
-            "vorp": 2.3,
+            "vorp": 2.2,
             "status": "Active",
             "synergy": []
           },
@@ -1714,15 +1713,15 @@
           },
           {
             "id": "espn_sas_2",
-            "name": "De'Aaron Fox",
-            "pos": "G",
+            "name": "Keldon Johnson",
+            "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Fox is expected to miss several weeks due to a right hamstring strain,"
+            "injury_note": "Johnson will miss at least a few weeks due to a right hamstring strain"
           }
         ]
       },
@@ -1730,9 +1729,9 @@
         "id": "MIA",
         "name": "Miami Heat",
         "zh_name": "邁阿密熱火",
-        "elo": 1596.5,
-        "off_rating": 119.0,
-        "def_rating": 112.3,
+        "elo": 1599.3,
+        "off_rating": 118.8,
+        "def_rating": 112.5,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
         "record": "20-11",
@@ -1740,12 +1739,12 @@
           "W",
           "L",
           "W",
-          "W",
           "L",
           "W",
           "W",
           "L",
           "W",
+          "L",
           "W"
         ],
         "rest_days": 1,
@@ -1760,11 +1759,11 @@
         "roster": [
           {
             "id": "mia_1",
-            "name": "Heat 核心主力 #1",
-            "pos": "PG",
-            "usage": 0.29,
-            "impact": 6.2,
-            "vorp": 5.0,
+            "name": "Bam Adebayo",
+            "pos": "C",
+            "usage": 0.26,
+            "impact": 5.5,
+            "vorp": 4.5,
             "status": "Active",
             "synergy": [
               "mia_2",
@@ -1773,11 +1772,11 @@
           },
           {
             "id": "mia_2",
-            "name": "Heat 副核心 #2",
+            "name": "Tyler Herro",
             "pos": "SG",
-            "usage": 0.25,
-            "impact": 4.2,
-            "vorp": 3.5,
+            "usage": 0.28,
+            "impact": 5.1,
+            "vorp": 4.2,
             "status": "Active",
             "synergy": [
               "mia_1"
@@ -1785,10 +1784,10 @@
           },
           {
             "id": "mia_3",
-            "name": "Heat 先發主力 #3",
+            "name": "Andrew Wiggins",
             "pos": "SF",
-            "usage": 0.21,
-            "impact": 3.3,
+            "usage": 0.22,
+            "impact": 3.4,
             "vorp": 2.8,
             "status": "Active",
             "synergy": [
@@ -1797,21 +1796,21 @@
           },
           {
             "id": "mia_4",
-            "name": "Heat 輪換先發 #4",
-            "pos": "PF",
-            "usage": 0.18,
-            "impact": 2.6,
+            "name": "Jaime Jaquez Jr.",
+            "pos": "SF",
+            "usage": 0.2,
+            "impact": 2.8,
             "vorp": 2.3,
             "status": "Active",
             "synergy": []
           },
           {
             "id": "mia_5",
-            "name": "Heat 防守大鎖 #5",
-            "pos": "C",
-            "usage": 0.16,
+            "name": "Terry Rozier",
+            "pos": "PG",
+            "usage": 0.21,
             "impact": 2.4,
-            "vorp": 2.1,
+            "vorp": 2.0,
             "status": "Active",
             "synergy": []
           }
@@ -1821,9 +1820,9 @@
         "id": "PHI",
         "name": "Philadelphia 76ers",
         "zh_name": "費城 76 人",
-        "elo": 1596.4,
-        "off_rating": 118.7,
-        "def_rating": 112.6,
+        "elo": 1599.3,
+        "off_rating": 118.8,
+        "def_rating": 112.5,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
         "record": "20-11",
@@ -1851,24 +1850,25 @@
         "roster": [
           {
             "id": "phi_1",
-            "name": "76ers 核心主力 #1",
-            "pos": "PG",
-            "usage": 0.29,
-            "impact": 6.1,
-            "vorp": 4.9,
-            "status": "Active",
+            "name": "Joel Embiid",
+            "pos": "C",
+            "usage": 0.34,
+            "impact": 8.3,
+            "vorp": 6.8,
+            "status": "Out",
             "synergy": [
               "phi_2",
               "phi_3"
-            ]
+            ],
+            "injury_note": "Embiid (ankle) has been ruled out for Friday's game against the Lakers"
           },
           {
             "id": "phi_2",
-            "name": "76ers 副核心 #2",
-            "pos": "SG",
-            "usage": 0.25,
-            "impact": 4.1,
-            "vorp": 3.4,
+            "name": "Tyrese Maxey",
+            "pos": "PG",
+            "usage": 0.29,
+            "impact": 6.2,
+            "vorp": 5.1,
             "status": "Active",
             "synergy": [
               "phi_1"
@@ -1876,11 +1876,11 @@
           },
           {
             "id": "phi_3",
-            "name": "76ers 先發主力 #3",
+            "name": "Paul George",
             "pos": "SF",
-            "usage": 0.21,
-            "impact": 3.2,
-            "vorp": 2.7,
+            "usage": 0.25,
+            "impact": 4.8,
+            "vorp": 3.9,
             "status": "Active",
             "synergy": [
               "phi_1"
@@ -1888,38 +1888,26 @@
           },
           {
             "id": "phi_4",
-            "name": "76ers 輪換先發 #4",
-            "pos": "PF",
-            "usage": 0.18,
-            "impact": 2.5,
+            "name": "Kelly Oubre Jr.",
+            "pos": "SG",
+            "usage": 0.2,
+            "impact": 2.7,
             "vorp": 2.2,
             "status": "Active",
             "synergy": []
           },
           {
             "id": "phi_5",
-            "name": "76ers 防守大鎖 #5",
-            "pos": "C",
+            "name": "Caleb Martin",
+            "pos": "PF",
             "usage": 0.16,
-            "impact": 2.4,
-            "vorp": 2.0,
+            "impact": 2.3,
+            "vorp": 1.9,
             "status": "Active",
             "synergy": []
           },
           {
             "id": "espn_phi_0",
-            "name": "Joel Embiid",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Embiid (ankle) has been ruled out for Friday's game against the Lakers"
-          },
-          {
-            "id": "espn_phi_1",
             "name": "Ariel Hukporti",
             "pos": "C",
             "usage": 0.18,
@@ -1936,9 +1924,9 @@
         "id": "MIN",
         "name": "Minnesota Timberwolves",
         "zh_name": "明尼蘇達灰狼",
-        "elo": 1600.1,
-        "off_rating": 119.1,
-        "def_rating": 112.2,
+        "elo": 1603.1,
+        "off_rating": 118.9,
+        "def_rating": 112.4,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
         "record": "21-11",
@@ -1966,11 +1954,11 @@
         "roster": [
           {
             "id": "min_1",
-            "name": "Timberwolves 核心主力 #1",
-            "pos": "PG",
-            "usage": 0.29,
-            "impact": 6.4,
-            "vorp": 5.1,
+            "name": "Anthony Edwards",
+            "pos": "SG",
+            "usage": 0.32,
+            "impact": 7.4,
+            "vorp": 6.1,
             "status": "Active",
             "synergy": [
               "min_2",
@@ -1979,11 +1967,11 @@
           },
           {
             "id": "min_2",
-            "name": "Timberwolves 副核心 #2",
-            "pos": "SG",
-            "usage": 0.25,
-            "impact": 4.3,
-            "vorp": 3.6,
+            "name": "Julius Randle",
+            "pos": "PF",
+            "usage": 0.26,
+            "impact": 4.5,
+            "vorp": 3.7,
             "status": "Active",
             "synergy": [
               "min_1"
@@ -1991,11 +1979,11 @@
           },
           {
             "id": "min_3",
-            "name": "Timberwolves 先發主力 #3",
-            "pos": "SF",
-            "usage": 0.21,
-            "impact": 3.4,
-            "vorp": 2.9,
+            "name": "Rudy Gobert",
+            "pos": "C",
+            "usage": 0.16,
+            "impact": 5.2,
+            "vorp": 4.3,
             "status": "Active",
             "synergy": [
               "min_1"
@@ -2003,21 +1991,21 @@
           },
           {
             "id": "min_4",
-            "name": "Timberwolves 輪換先發 #4",
-            "pos": "PF",
-            "usage": 0.18,
-            "impact": 2.7,
-            "vorp": 2.3,
+            "name": "Jaden McDaniels",
+            "pos": "SF",
+            "usage": 0.17,
+            "impact": 2.9,
+            "vorp": 2.4,
             "status": "Active",
             "synergy": []
           },
           {
             "id": "min_5",
-            "name": "Timberwolves 防守大鎖 #5",
-            "pos": "C",
+            "name": "Mike Conley",
+            "pos": "PG",
             "usage": 0.16,
-            "impact": 2.5,
-            "vorp": 2.2,
+            "impact": 2.6,
+            "vorp": 2.1,
             "status": "Active",
             "synergy": []
           },
@@ -2063,7 +2051,7 @@
         "id": "WAS",
         "name": "Washington Wizards",
         "zh_name": "華盛頓巫師",
-        "elo": 1503.5,
+        "elo": 1500.6,
         "off_rating": 115.7,
         "def_rating": 115.0,
         "pace": 99.0,
@@ -2093,7 +2081,7 @@
         "roster": [
           {
             "id": "was_1",
-            "name": "Wizards 核心主力 #1",
+            "name": "巫師核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 4.8,
@@ -2106,7 +2094,7 @@
           },
           {
             "id": "was_2",
-            "name": "Wizards 副核心 #2",
+            "name": "巫師副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 3.2,
@@ -2118,7 +2106,7 @@
           },
           {
             "id": "was_3",
-            "name": "Wizards 先發主力 #3",
+            "name": "巫師主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 2.6,
@@ -2130,7 +2118,7 @@
           },
           {
             "id": "was_4",
-            "name": "Wizards 輪換先發 #4",
+            "name": "巫師輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 2.0,
@@ -2140,7 +2128,7 @@
           },
           {
             "id": "was_5",
-            "name": "Wizards 防守大鎖 #5",
+            "name": "巫師大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 1.9,
@@ -2190,7 +2178,7 @@
         "id": "POR",
         "name": "Portland Trail Blazers",
         "zh_name": "波特蘭拓荒者",
-        "elo": 1571.3,
+        "elo": 1572.6,
         "off_rating": 118.0,
         "def_rating": 113.2,
         "pace": 99.0,
@@ -2220,7 +2208,7 @@
         "roster": [
           {
             "id": "por_1",
-            "name": "Blazers 核心主力 #1",
+            "name": "荒者核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 5.9,
@@ -2233,7 +2221,7 @@
           },
           {
             "id": "por_2",
-            "name": "Blazers 副核心 #2",
+            "name": "荒者副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 4.0,
@@ -2245,7 +2233,7 @@
           },
           {
             "id": "por_3",
-            "name": "Blazers 先發主力 #3",
+            "name": "荒者主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 3.1,
@@ -2257,7 +2245,7 @@
           },
           {
             "id": "por_4",
-            "name": "Blazers 輪換先發 #4",
+            "name": "荒者輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 2.5,
@@ -2267,7 +2255,7 @@
           },
           {
             "id": "por_5",
-            "name": "Blazers 防守大鎖 #5",
+            "name": "荒者大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 2.3,
@@ -2317,7 +2305,7 @@
         "id": "ATL",
         "name": "Atlanta Hawks",
         "zh_name": "亞特蘭大老鷹",
-        "elo": 1588.6,
+        "elo": 1591.0,
         "off_rating": 118.5,
         "def_rating": 112.7,
         "pace": 99.0,
@@ -2347,11 +2335,11 @@
         "roster": [
           {
             "id": "atl_1",
-            "name": "Hawks 核心主力 #1",
+            "name": "Trae Young",
             "pos": "PG",
-            "usage": 0.29,
+            "usage": 0.31,
             "impact": 6.1,
-            "vorp": 4.9,
+            "vorp": 5.0,
             "status": "Active",
             "synergy": [
               "atl_2",
@@ -2360,23 +2348,24 @@
           },
           {
             "id": "atl_2",
-            "name": "Hawks 副核心 #2",
-            "pos": "SG",
+            "name": "Jalen Johnson",
+            "pos": "PF",
             "usage": 0.25,
-            "impact": 4.1,
-            "vorp": 3.4,
-            "status": "Active",
+            "impact": 5.0,
+            "vorp": 4.1,
+            "status": "Out",
             "synergy": [
               "atl_1"
-            ]
+            ],
+            "injury_note": "Johnson will be re-evaluated in approximately 10-14 days due to a spra"
           },
           {
             "id": "atl_3",
-            "name": "Hawks 先發主力 #3",
-            "pos": "SF",
-            "usage": 0.21,
-            "impact": 3.2,
-            "vorp": 2.7,
+            "name": "Dyson Daniels",
+            "pos": "SG",
+            "usage": 0.18,
+            "impact": 3.8,
+            "vorp": 3.1,
             "status": "Active",
             "synergy": [
               "atl_1"
@@ -2384,19 +2373,19 @@
           },
           {
             "id": "atl_4",
-            "name": "Hawks 輪換先發 #4",
-            "pos": "PF",
-            "usage": 0.18,
-            "impact": 2.5,
-            "vorp": 2.2,
+            "name": "De'Andre Hunter",
+            "pos": "SF",
+            "usage": 0.21,
+            "impact": 2.9,
+            "vorp": 2.4,
             "status": "Active",
             "synergy": []
           },
           {
             "id": "atl_5",
-            "name": "Hawks 防守大鎖 #5",
+            "name": "Clint Capela",
             "pos": "C",
-            "usage": 0.16,
+            "usage": 0.15,
             "impact": 2.4,
             "vorp": 2.0,
             "status": "Active",
@@ -2444,7 +2433,7 @@
         "id": "CHA",
         "name": "Charlotte Hornets",
         "zh_name": "夏洛特黃蜂",
-        "elo": 1511.3,
+        "elo": 1508.9,
         "off_rating": 116.0,
         "def_rating": 114.8,
         "pace": 99.0,
@@ -2474,7 +2463,7 @@
         "roster": [
           {
             "id": "cha_1",
-            "name": "Hornets 核心主力 #1",
+            "name": "黃蜂核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 4.9,
@@ -2487,7 +2476,7 @@
           },
           {
             "id": "cha_2",
-            "name": "Hornets 副核心 #2",
+            "name": "黃蜂副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 3.4,
@@ -2499,7 +2488,7 @@
           },
           {
             "id": "cha_3",
-            "name": "Hornets 先發主力 #3",
+            "name": "黃蜂主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 2.7,
@@ -2511,7 +2500,7 @@
           },
           {
             "id": "cha_4",
-            "name": "Hornets 輪換先發 #4",
+            "name": "黃蜂輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 2.1,
@@ -2521,7 +2510,7 @@
           },
           {
             "id": "cha_5",
-            "name": "Hornets 防守大鎖 #5",
+            "name": "黃蜂大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 2.0,
@@ -2571,7 +2560,7 @@
         "id": "UTA",
         "name": "Utah Jazz",
         "zh_name": "猶他爵士",
-        "elo": 1472.5,
+        "elo": 1467.7,
         "off_rating": 114.7,
         "def_rating": 115.8,
         "pace": 99.0,
@@ -2601,7 +2590,7 @@
         "roster": [
           {
             "id": "uta_1",
-            "name": "Jazz 核心主力 #1",
+            "name": "爵士核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 4.4,
@@ -2614,7 +2603,7 @@
           },
           {
             "id": "uta_2",
-            "name": "Jazz 副核心 #2",
+            "name": "爵士副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 3.0,
@@ -2626,7 +2615,7 @@
           },
           {
             "id": "uta_3",
-            "name": "Jazz 先發主力 #3",
+            "name": "爵士主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 2.4,
@@ -2638,7 +2627,7 @@
           },
           {
             "id": "uta_4",
-            "name": "Jazz 輪換先發 #4",
+            "name": "爵士輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 1.9,
@@ -2648,7 +2637,7 @@
           },
           {
             "id": "uta_5",
-            "name": "Jazz 防守大鎖 #5",
+            "name": "爵士大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 1.8,
@@ -2698,7 +2687,7 @@
         "id": "IND",
         "name": "Indiana Pacers",
         "zh_name": "印第安納溜馬",
-        "elo": 1528.6,
+        "elo": 1527.3,
         "off_rating": 116.5,
         "def_rating": 114.3,
         "pace": 99.0,
@@ -2728,7 +2717,7 @@
         "roster": [
           {
             "id": "ind_1",
-            "name": "Pacers 核心主力 #1",
+            "name": "溜馬核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 5.1,
@@ -2741,7 +2730,7 @@
           },
           {
             "id": "ind_2",
-            "name": "Pacers 副核心 #2",
+            "name": "溜馬副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 3.5,
@@ -2753,7 +2742,7 @@
           },
           {
             "id": "ind_3",
-            "name": "Pacers 先發主力 #3",
+            "name": "溜馬主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 2.8,
@@ -2765,7 +2754,7 @@
           },
           {
             "id": "ind_4",
-            "name": "Pacers 輪換先發 #4",
+            "name": "溜馬輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 2.2,
@@ -2775,7 +2764,7 @@
           },
           {
             "id": "ind_5",
-            "name": "Pacers 防守大鎖 #5",
+            "name": "溜馬大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 2.0,
@@ -2825,7 +2814,7 @@
         "id": "BKN",
         "name": "Brooklyn Nets",
         "zh_name": "布魯克林籃網",
-        "elo": 1507.3,
+        "elo": 1504.6,
         "off_rating": 115.8,
         "def_rating": 114.9,
         "pace": 99.0,
@@ -2855,7 +2844,7 @@
         "roster": [
           {
             "id": "bkn_1",
-            "name": "Nets 核心主力 #1",
+            "name": "籃網核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 4.9,
@@ -2868,7 +2857,7 @@
           },
           {
             "id": "bkn_2",
-            "name": "Nets 副核心 #2",
+            "name": "籃網副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 3.4,
@@ -2880,7 +2869,7 @@
           },
           {
             "id": "bkn_3",
-            "name": "Nets 先發主力 #3",
+            "name": "籃網主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 2.7,
@@ -2892,7 +2881,7 @@
           },
           {
             "id": "bkn_4",
-            "name": "Nets 輪換先發 #4",
+            "name": "籃網輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 2.1,
@@ -2902,7 +2891,7 @@
           },
           {
             "id": "bkn_5",
-            "name": "Nets 防守大鎖 #5",
+            "name": "籃網大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 2.0,
@@ -2928,7 +2917,7 @@
         "id": "NOP",
         "name": "New Orleans Pelicans",
         "zh_name": "紐奧良鵜鶘",
-        "elo": 1469.9,
+        "elo": 1465.0,
         "off_rating": 114.6,
         "def_rating": 115.9,
         "pace": 99.0,
@@ -2958,7 +2947,7 @@
         "roster": [
           {
             "id": "nop_1",
-            "name": "Pelicans 核心主力 #1",
+            "name": "鵜鶘核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 4.4,
@@ -2971,7 +2960,7 @@
           },
           {
             "id": "nop_2",
-            "name": "Pelicans 副核心 #2",
+            "name": "鵜鶘副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 3.0,
@@ -2983,7 +2972,7 @@
           },
           {
             "id": "nop_3",
-            "name": "Pelicans 先發主力 #3",
+            "name": "鵜鶘主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 2.4,
@@ -2995,7 +2984,7 @@
           },
           {
             "id": "nop_4",
-            "name": "Pelicans 輪換先發 #4",
+            "name": "鵜鶘輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 1.9,
@@ -3005,7 +2994,7 @@
           },
           {
             "id": "nop_5",
-            "name": "Pelicans 防守大鎖 #5",
+            "name": "鵜鶘大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 1.8,
@@ -3043,7 +3032,7 @@
         "id": "ORL",
         "name": "Orlando Magic",
         "zh_name": "奧蘭多魔術",
-        "elo": 1555.5,
+        "elo": 1555.8,
         "off_rating": 117.4,
         "def_rating": 113.6,
         "pace": 99.0,
@@ -3073,7 +3062,7 @@
         "roster": [
           {
             "id": "orl_1",
-            "name": "Magic 核心主力 #1",
+            "name": "魔術核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 5.6,
@@ -3086,7 +3075,7 @@
           },
           {
             "id": "orl_2",
-            "name": "Magic 副核心 #2",
+            "name": "魔術副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 3.7,
@@ -3098,7 +3087,7 @@
           },
           {
             "id": "orl_3",
-            "name": "Magic 先發主力 #3",
+            "name": "魔術主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 2.9,
@@ -3110,7 +3099,7 @@
           },
           {
             "id": "orl_4",
-            "name": "Magic 輪換先發 #4",
+            "name": "魔術輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 2.3,
@@ -3120,7 +3109,7 @@
           },
           {
             "id": "orl_5",
-            "name": "Magic 防守大鎖 #5",
+            "name": "魔術大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 2.2,
@@ -3170,7 +3159,7 @@
         "id": "TOR",
         "name": "Toronto Raptors",
         "zh_name": "多倫多暴龍",
-        "elo": 1517.9,
+        "elo": 1516.0,
         "off_rating": 116.2,
         "def_rating": 114.6,
         "pace": 99.0,
@@ -3200,7 +3189,7 @@
         "roster": [
           {
             "id": "tor_1",
-            "name": "Raptors 核心主力 #1",
+            "name": "暴龍核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 5.0,
@@ -3213,7 +3202,7 @@
           },
           {
             "id": "tor_2",
-            "name": "Raptors 副核心 #2",
+            "name": "暴龍副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 3.4,
@@ -3225,7 +3214,7 @@
           },
           {
             "id": "tor_3",
-            "name": "Raptors 先發主力 #3",
+            "name": "暴龍主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 2.7,
@@ -3237,7 +3226,7 @@
           },
           {
             "id": "tor_4",
-            "name": "Raptors 輪換先發 #4",
+            "name": "暴龍輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 2.1,
@@ -3247,7 +3236,7 @@
           },
           {
             "id": "tor_5",
-            "name": "Raptors 防守大鎖 #5",
+            "name": "暴龍大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 2.0,
@@ -3297,7 +3286,7 @@
         "id": "CHI",
         "name": "Chicago Bulls",
         "zh_name": "芝加哥公牛",
-        "elo": 1528.6,
+        "elo": 1527.3,
         "off_rating": 116.5,
         "def_rating": 114.3,
         "pace": 99.0,
@@ -3327,7 +3316,7 @@
         "roster": [
           {
             "id": "chi_1",
-            "name": "Bulls 核心主力 #1",
+            "name": "公牛核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 5.1,
@@ -3340,7 +3329,7 @@
           },
           {
             "id": "chi_2",
-            "name": "Bulls 副核心 #2",
+            "name": "公牛副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 3.5,
@@ -3352,7 +3341,7 @@
           },
           {
             "id": "chi_3",
-            "name": "Bulls 先發主力 #3",
+            "name": "公牛主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 2.8,
@@ -3364,7 +3353,7 @@
           },
           {
             "id": "chi_4",
-            "name": "Bulls 輪換先發 #4",
+            "name": "公牛輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 2.2,
@@ -3374,7 +3363,7 @@
           },
           {
             "id": "chi_5",
-            "name": "Bulls 防守大鎖 #5",
+            "name": "公牛大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 2.0,
@@ -3424,7 +3413,7 @@
         "id": "DET",
         "name": "Detroit Pistons",
         "zh_name": "底特律活塞",
-        "elo": 1571.3,
+        "elo": 1572.6,
         "off_rating": 118.0,
         "def_rating": 113.2,
         "pace": 99.0,
@@ -3454,7 +3443,7 @@
         "roster": [
           {
             "id": "det_1",
-            "name": "Pistons 核心主力 #1",
+            "name": "活塞核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 5.9,
@@ -3467,7 +3456,7 @@
           },
           {
             "id": "det_2",
-            "name": "Pistons 副核心 #2",
+            "name": "活塞副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 4.0,
@@ -3479,7 +3468,7 @@
           },
           {
             "id": "det_3",
-            "name": "Pistons 先發主力 #3",
+            "name": "活塞主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 3.1,
@@ -3491,7 +3480,7 @@
           },
           {
             "id": "det_4",
-            "name": "Pistons 輪換先發 #4",
+            "name": "活塞輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 2.5,
@@ -3501,7 +3490,7 @@
           },
           {
             "id": "det_5",
-            "name": "Pistons 防守大鎖 #5",
+            "name": "活塞大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 2.3,
@@ -3551,7 +3540,7 @@
         "id": "DAL",
         "name": "Dallas Mavericks",
         "zh_name": "達拉斯獨行俠",
-        "elo": 1588.6,
+        "elo": 1591.0,
         "off_rating": 118.5,
         "def_rating": 112.7,
         "pace": 99.0,
@@ -3581,24 +3570,25 @@
         "roster": [
           {
             "id": "dal_1",
-            "name": "Mavericks 核心主力 #1",
+            "name": "Kyrie Irving",
             "pos": "PG",
             "usage": 0.29,
             "impact": 6.1,
-            "vorp": 4.9,
-            "status": "Active",
+            "vorp": 5.0,
+            "status": "Out",
             "synergy": [
               "dal_2",
               "dal_3"
-            ]
+            ],
+            "injury_note": "Irving (knee) has been ruled out for Saturday's game against the Suns."
           },
           {
             "id": "dal_2",
-            "name": "Mavericks 副核心 #2",
+            "name": "Klay Thompson",
             "pos": "SG",
-            "usage": 0.25,
-            "impact": 4.1,
-            "vorp": 3.4,
+            "usage": 0.22,
+            "impact": 3.0,
+            "vorp": 2.5,
             "status": "Active",
             "synergy": [
               "dal_1"
@@ -3606,11 +3596,11 @@
           },
           {
             "id": "dal_3",
-            "name": "Mavericks 先發主力 #3",
-            "pos": "SF",
-            "usage": 0.21,
-            "impact": 3.2,
-            "vorp": 2.7,
+            "name": "P.J. Washington",
+            "pos": "PF",
+            "usage": 0.2,
+            "impact": 2.9,
+            "vorp": 2.4,
             "status": "Active",
             "synergy": [
               "dal_1"
@@ -3618,21 +3608,21 @@
           },
           {
             "id": "dal_4",
-            "name": "Mavericks 輪換先發 #4",
-            "pos": "PF",
-            "usage": 0.18,
-            "impact": 2.5,
-            "vorp": 2.2,
+            "name": "Dereck Lively II",
+            "pos": "C",
+            "usage": 0.16,
+            "impact": 3.3,
+            "vorp": 2.7,
             "status": "Active",
             "synergy": []
           },
           {
             "id": "dal_5",
-            "name": "Mavericks 防守大鎖 #5",
+            "name": "Daniel Gafford",
             "pos": "C",
-            "usage": 0.16,
-            "impact": 2.4,
-            "vorp": 2.0,
+            "usage": 0.17,
+            "impact": 3.0,
+            "vorp": 2.5,
             "status": "Active",
             "synergy": []
           },
@@ -3678,7 +3668,7 @@
         "id": "PHX",
         "name": "Phoenix Suns",
         "zh_name": "鳳凰城太陽",
-        "elo": 1549.9,
+        "elo": 1550.0,
         "off_rating": 117.2,
         "def_rating": 113.8,
         "pace": 99.0,
@@ -3708,11 +3698,11 @@
         "roster": [
           {
             "id": "phx_1",
-            "name": "Suns 核心主力 #1",
-            "pos": "PG",
-            "usage": 0.29,
-            "impact": 5.5,
-            "vorp": 4.4,
+            "name": "Kevin Durant",
+            "pos": "PF",
+            "usage": 0.3,
+            "impact": 6.8,
+            "vorp": 5.6,
             "status": "Active",
             "synergy": [
               "phx_2",
@@ -3721,11 +3711,11 @@
           },
           {
             "id": "phx_2",
-            "name": "Suns 副核心 #2",
+            "name": "Devin Booker",
             "pos": "SG",
-            "usage": 0.25,
-            "impact": 3.7,
-            "vorp": 3.1,
+            "usage": 0.3,
+            "impact": 6.3,
+            "vorp": 5.2,
             "status": "Active",
             "synergy": [
               "phx_1"
@@ -3733,11 +3723,11 @@
           },
           {
             "id": "phx_3",
-            "name": "Suns 先發主力 #3",
-            "pos": "SF",
-            "usage": 0.21,
-            "impact": 2.9,
-            "vorp": 2.5,
+            "name": "Bradley Beal",
+            "pos": "SG",
+            "usage": 0.23,
+            "impact": 3.2,
+            "vorp": 2.6,
             "status": "Active",
             "synergy": [
               "phx_1"
@@ -3745,21 +3735,21 @@
           },
           {
             "id": "phx_4",
-            "name": "Suns 輪換先發 #4",
-            "pos": "PF",
-            "usage": 0.18,
-            "impact": 2.3,
-            "vorp": 2.0,
+            "name": "Tyus Jones",
+            "pos": "PG",
+            "usage": 0.16,
+            "impact": 2.6,
+            "vorp": 2.1,
             "status": "Active",
             "synergy": []
           },
           {
             "id": "phx_5",
-            "name": "Suns 防守大鎖 #5",
-            "pos": "C",
+            "name": "Grayson Allen",
+            "pos": "SF",
             "usage": 0.16,
-            "impact": 2.2,
-            "vorp": 1.9,
+            "impact": 2.4,
+            "vorp": 2.0,
             "status": "Active",
             "synergy": []
           },
@@ -3805,7 +3795,7 @@
         "id": "LAC",
         "name": "LA Clippers",
         "zh_name": "洛杉磯快艇",
-        "elo": 1456.1,
+        "elo": 1450.3,
         "off_rating": 114.2,
         "def_rating": 116.2,
         "pace": 99.0,
@@ -3835,7 +3825,7 @@
         "roster": [
           {
             "id": "lac_1",
-            "name": "Clippers 核心主力 #1",
+            "name": "快艇核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 4.1,
@@ -3848,7 +3838,7 @@
           },
           {
             "id": "lac_2",
-            "name": "Clippers 副核心 #2",
+            "name": "快艇副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 2.8,
@@ -3860,7 +3850,7 @@
           },
           {
             "id": "lac_3",
-            "name": "Clippers 先發主力 #3",
+            "name": "快艇主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 2.2,
@@ -3872,7 +3862,7 @@
           },
           {
             "id": "lac_4",
-            "name": "Clippers 輪換先發 #4",
+            "name": "快艇輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 1.7,
@@ -3882,7 +3872,7 @@
           },
           {
             "id": "lac_5",
-            "name": "Clippers 防守大鎖 #5",
+            "name": "快艇大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 1.6,
@@ -3932,7 +3922,7 @@
         "id": "MEM",
         "name": "Memphis Grizzlies",
         "zh_name": "曼斐斯灰熊",
-        "elo": 1599.9,
+        "elo": 1603.1,
         "off_rating": 118.9,
         "def_rating": 112.4,
         "pace": 99.0,
@@ -3962,11 +3952,11 @@
         "roster": [
           {
             "id": "mem_1",
-            "name": "Grizzlies 核心主力 #1",
+            "name": "Ja Morant",
             "pos": "PG",
-            "usage": 0.29,
-            "impact": 6.2,
-            "vorp": 5.0,
+            "usage": 0.31,
+            "impact": 6.5,
+            "vorp": 5.3,
             "status": "Active",
             "synergy": [
               "mem_2",
@@ -3975,11 +3965,11 @@
           },
           {
             "id": "mem_2",
-            "name": "Grizzlies 副核心 #2",
-            "pos": "SG",
-            "usage": 0.25,
-            "impact": 4.2,
-            "vorp": 3.5,
+            "name": "Jaren Jackson Jr.",
+            "pos": "PF",
+            "usage": 0.27,
+            "impact": 5.6,
+            "vorp": 4.6,
             "status": "Active",
             "synergy": [
               "mem_1"
@@ -3987,11 +3977,11 @@
           },
           {
             "id": "mem_3",
-            "name": "Grizzlies 先發主力 #3",
-            "pos": "SF",
-            "usage": 0.21,
-            "impact": 3.3,
-            "vorp": 2.8,
+            "name": "Desmond Bane",
+            "pos": "SG",
+            "usage": 0.25,
+            "impact": 4.6,
+            "vorp": 3.8,
             "status": "Active",
             "synergy": [
               "mem_1"
@@ -3999,20 +3989,20 @@
           },
           {
             "id": "mem_4",
-            "name": "Grizzlies 輪換先發 #4",
-            "pos": "PF",
+            "name": "Zach Edey",
+            "pos": "C",
             "usage": 0.18,
-            "impact": 2.6,
+            "impact": 2.8,
             "vorp": 2.3,
             "status": "Active",
             "synergy": []
           },
           {
             "id": "mem_5",
-            "name": "Grizzlies 防守大鎖 #5",
-            "pos": "C",
-            "usage": 0.16,
-            "impact": 2.4,
+            "name": "Marcus Smart",
+            "pos": "PG",
+            "usage": 0.17,
+            "impact": 2.6,
             "vorp": 2.1,
             "status": "Active",
             "synergy": []
@@ -4059,7 +4049,7 @@
         "id": "HOU",
         "name": "Houston Rockets",
         "zh_name": "休士頓火箭",
-        "elo": 1624.6,
+        "elo": 1629.3,
         "off_rating": 119.7,
         "def_rating": 111.8,
         "pace": 99.0,
@@ -4089,7 +4079,7 @@
         "roster": [
           {
             "id": "hou_1",
-            "name": "Rockets 核心主力 #1",
+            "name": "火箭核心(PG)",
             "pos": "PG",
             "usage": 0.29,
             "impact": 6.6,
@@ -4102,7 +4092,7 @@
           },
           {
             "id": "hou_2",
-            "name": "Rockets 副核心 #2",
+            "name": "火箭副核(SG)",
             "pos": "SG",
             "usage": 0.25,
             "impact": 4.4,
@@ -4114,7 +4104,7 @@
           },
           {
             "id": "hou_3",
-            "name": "Rockets 先發主力 #3",
+            "name": "火箭主力(SF)",
             "pos": "SF",
             "usage": 0.21,
             "impact": 3.5,
@@ -4126,7 +4116,7 @@
           },
           {
             "id": "hou_4",
-            "name": "Rockets 輪換先發 #4",
+            "name": "火箭輪換(PF)",
             "pos": "PF",
             "usage": 0.18,
             "impact": 2.8,
@@ -4136,7 +4126,7 @@
           },
           {
             "id": "hou_5",
-            "name": "Rockets 防守大鎖 #5",
+            "name": "火箭大鎖(C)",
             "pos": "C",
             "usage": 0.16,
             "impact": 2.6,
@@ -4162,7 +4152,7 @@
         "id": "CLE",
         "name": "Cleveland Cavaliers",
         "zh_name": "克里夫蘭騎士",
-        "elo": 1534.5,
+        "elo": 1533.5,
         "off_rating": 116.7,
         "def_rating": 114.2,
         "pace": 99.0,
@@ -4192,11 +4182,11 @@
         "roster": [
           {
             "id": "cle_1",
-            "name": "Cavaliers 核心主力 #1",
-            "pos": "PG",
-            "usage": 0.29,
-            "impact": 5.2,
-            "vorp": 4.2,
+            "name": "Donovan Mitchell",
+            "pos": "SG",
+            "usage": 0.31,
+            "impact": 7.1,
+            "vorp": 5.8,
             "status": "Active",
             "synergy": [
               "cle_2",
@@ -4205,11 +4195,11 @@
           },
           {
             "id": "cle_2",
-            "name": "Cavaliers 副核心 #2",
-            "pos": "SG",
-            "usage": 0.25,
-            "impact": 3.6,
-            "vorp": 3.0,
+            "name": "Evan Mobley",
+            "pos": "PF",
+            "usage": 0.23,
+            "impact": 5.7,
+            "vorp": 4.7,
             "status": "Active",
             "synergy": [
               "cle_1"
@@ -4217,11 +4207,11 @@
           },
           {
             "id": "cle_3",
-            "name": "Cavaliers 先發主力 #3",
-            "pos": "SF",
-            "usage": 0.21,
-            "impact": 2.8,
-            "vorp": 2.4,
+            "name": "Darius Garland",
+            "pos": "PG",
+            "usage": 0.26,
+            "impact": 5.1,
+            "vorp": 4.2,
             "status": "Active",
             "synergy": [
               "cle_1"
@@ -4229,21 +4219,21 @@
           },
           {
             "id": "cle_4",
-            "name": "Cavaliers 輪換先發 #4",
-            "pos": "PF",
+            "name": "Jarrett Allen",
+            "pos": "C",
             "usage": 0.18,
-            "impact": 2.2,
-            "vorp": 2.0,
+            "impact": 4.6,
+            "vorp": 3.8,
             "status": "Active",
             "synergy": []
           },
           {
             "id": "cle_5",
-            "name": "Cavaliers 防守大鎖 #5",
-            "pos": "C",
+            "name": "Max Strus",
+            "pos": "SF",
             "usage": 0.16,
-            "impact": 2.1,
-            "vorp": 1.8,
+            "impact": 2.6,
+            "vorp": 2.1,
             "status": "Active",
             "synergy": []
           },
@@ -4886,7 +4876,7 @@
         "roster": [
           {
             "id": "cin_1",
-            "name": "Reds 核心主力 #1",
+            "name": "紅人核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -4899,7 +4889,7 @@
           },
           {
             "id": "cin_2",
-            "name": "Reds 副核心 #2",
+            "name": "紅人副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -4911,7 +4901,7 @@
           },
           {
             "id": "cin_3",
-            "name": "Reds 先發主力 #3",
+            "name": "紅人主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -4923,7 +4913,7 @@
           },
           {
             "id": "cin_4",
-            "name": "Reds 輪換先發 #4",
+            "name": "紅人輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -4933,7 +4923,7 @@
           },
           {
             "id": "cin_5",
-            "name": "Reds 防守大鎖 #5",
+            "name": "紅人大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -4978,7 +4968,7 @@
         "roster": [
           {
             "id": "cle_1",
-            "name": "Guardians 核心主力 #1",
+            "name": "護者核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -4991,7 +4981,7 @@
           },
           {
             "id": "cle_2",
-            "name": "Guardians 副核心 #2",
+            "name": "護者副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -5003,7 +4993,7 @@
           },
           {
             "id": "cle_3",
-            "name": "Guardians 先發主力 #3",
+            "name": "護者主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -5015,7 +5005,7 @@
           },
           {
             "id": "cle_4",
-            "name": "Guardians 輪換先發 #4",
+            "name": "護者輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -5025,7 +5015,7 @@
           },
           {
             "id": "cle_5",
-            "name": "Guardians 防守大鎖 #5",
+            "name": "護者大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -5070,7 +5060,7 @@
         "roster": [
           {
             "id": "pit_1",
-            "name": "Pirates 核心主力 #1",
+            "name": "海盜核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -5083,7 +5073,7 @@
           },
           {
             "id": "pit_2",
-            "name": "Pirates 副核心 #2",
+            "name": "海盜副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -5095,7 +5085,7 @@
           },
           {
             "id": "pit_3",
-            "name": "Pirates 先發主力 #3",
+            "name": "海盜主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -5107,7 +5097,7 @@
           },
           {
             "id": "pit_4",
-            "name": "Pirates 輪換先發 #4",
+            "name": "海盜輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -5117,7 +5107,7 @@
           },
           {
             "id": "pit_5",
-            "name": "Pirates 防守大鎖 #5",
+            "name": "海盜大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -5162,7 +5152,7 @@
         "roster": [
           {
             "id": "tor_1",
-            "name": "Jays 核心主力 #1",
+            "name": "藍鳥核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -5175,7 +5165,7 @@
           },
           {
             "id": "tor_2",
-            "name": "Jays 副核心 #2",
+            "name": "藍鳥副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -5187,7 +5177,7 @@
           },
           {
             "id": "tor_3",
-            "name": "Jays 先發主力 #3",
+            "name": "藍鳥主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -5199,7 +5189,7 @@
           },
           {
             "id": "tor_4",
-            "name": "Jays 輪換先發 #4",
+            "name": "藍鳥輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -5209,7 +5199,7 @@
           },
           {
             "id": "tor_5",
-            "name": "Jays 防守大鎖 #5",
+            "name": "藍鳥大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -5254,7 +5244,7 @@
         "roster": [
           {
             "id": "det_1",
-            "name": "Tigers 核心主力 #1",
+            "name": "老虎核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -5267,7 +5257,7 @@
           },
           {
             "id": "det_2",
-            "name": "Tigers 副核心 #2",
+            "name": "老虎副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -5279,7 +5269,7 @@
           },
           {
             "id": "det_3",
-            "name": "Tigers 先發主力 #3",
+            "name": "老虎主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -5291,7 +5281,7 @@
           },
           {
             "id": "det_4",
-            "name": "Tigers 輪換先發 #4",
+            "name": "老虎輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -5301,7 +5291,7 @@
           },
           {
             "id": "det_5",
-            "name": "Tigers 防守大鎖 #5",
+            "name": "老虎大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -5346,7 +5336,7 @@
         "roster": [
           {
             "id": "bal_1",
-            "name": "Orioles 核心主力 #1",
+            "name": "金鶯核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -5359,7 +5349,7 @@
           },
           {
             "id": "bal_2",
-            "name": "Orioles 副核心 #2",
+            "name": "金鶯副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -5371,7 +5361,7 @@
           },
           {
             "id": "bal_3",
-            "name": "Orioles 先發主力 #3",
+            "name": "金鶯主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -5383,7 +5373,7 @@
           },
           {
             "id": "bal_4",
-            "name": "Orioles 輪換先發 #4",
+            "name": "金鶯輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -5393,7 +5383,7 @@
           },
           {
             "id": "bal_5",
-            "name": "Orioles 防守大鎖 #5",
+            "name": "金鶯大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -5438,7 +5428,7 @@
         "roster": [
           {
             "id": "nym_1",
-            "name": "Mets 核心主力 #1",
+            "name": "都會核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -5451,7 +5441,7 @@
           },
           {
             "id": "nym_2",
-            "name": "Mets 副核心 #2",
+            "name": "都會副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -5463,7 +5453,7 @@
           },
           {
             "id": "nym_3",
-            "name": "Mets 先發主力 #3",
+            "name": "都會主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -5475,7 +5465,7 @@
           },
           {
             "id": "nym_4",
-            "name": "Mets 輪換先發 #4",
+            "name": "都會輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -5485,7 +5475,7 @@
           },
           {
             "id": "nym_5",
-            "name": "Mets 防守大鎖 #5",
+            "name": "都會大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -5530,7 +5520,7 @@
         "roster": [
           {
             "id": "mia_1",
-            "name": "Marlins 核心主力 #1",
+            "name": "林魚核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -5543,7 +5533,7 @@
           },
           {
             "id": "mia_2",
-            "name": "Marlins 副核心 #2",
+            "name": "林魚副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -5555,7 +5545,7 @@
           },
           {
             "id": "mia_3",
-            "name": "Marlins 先發主力 #3",
+            "name": "林魚主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -5567,7 +5557,7 @@
           },
           {
             "id": "mia_4",
-            "name": "Marlins 輪換先發 #4",
+            "name": "林魚輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -5577,7 +5567,7 @@
           },
           {
             "id": "mia_5",
-            "name": "Marlins 防守大鎖 #5",
+            "name": "林魚大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -5622,7 +5612,7 @@
         "roster": [
           {
             "id": "stl_1",
-            "name": "Cardinals 核心主力 #1",
+            "name": "紅雀核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -5635,7 +5625,7 @@
           },
           {
             "id": "stl_2",
-            "name": "Cardinals 副核心 #2",
+            "name": "紅雀副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -5647,7 +5637,7 @@
           },
           {
             "id": "stl_3",
-            "name": "Cardinals 先發主力 #3",
+            "name": "紅雀主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -5659,7 +5649,7 @@
           },
           {
             "id": "stl_4",
-            "name": "Cardinals 輪換先發 #4",
+            "name": "紅雀輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -5669,7 +5659,7 @@
           },
           {
             "id": "stl_5",
-            "name": "Cardinals 防守大鎖 #5",
+            "name": "紅雀大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -5714,7 +5704,7 @@
         "roster": [
           {
             "id": "kc_1",
-            "name": "Royals 核心主力 #1",
+            "name": "皇家核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -5727,7 +5717,7 @@
           },
           {
             "id": "kc_2",
-            "name": "Royals 副核心 #2",
+            "name": "皇家副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -5739,7 +5729,7 @@
           },
           {
             "id": "kc_3",
-            "name": "Royals 先發主力 #3",
+            "name": "皇家主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -5751,7 +5741,7 @@
           },
           {
             "id": "kc_4",
-            "name": "Royals 輪換先發 #4",
+            "name": "皇家輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -5761,7 +5751,7 @@
           },
           {
             "id": "kc_5",
-            "name": "Royals 防守大鎖 #5",
+            "name": "皇家大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -5806,7 +5796,7 @@
         "roster": [
           {
             "id": "tex_1",
-            "name": "Rangers 核心主力 #1",
+            "name": "騎兵核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -5819,7 +5809,7 @@
           },
           {
             "id": "tex_2",
-            "name": "Rangers 副核心 #2",
+            "name": "騎兵副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -5831,7 +5821,7 @@
           },
           {
             "id": "tex_3",
-            "name": "Rangers 先發主力 #3",
+            "name": "騎兵主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -5843,7 +5833,7 @@
           },
           {
             "id": "tex_4",
-            "name": "Rangers 輪換先發 #4",
+            "name": "騎兵輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -5853,7 +5843,7 @@
           },
           {
             "id": "tex_5",
-            "name": "Rangers 防守大鎖 #5",
+            "name": "騎兵大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -5898,7 +5888,7 @@
         "roster": [
           {
             "id": "ath_1",
-            "name": "Athletics 核心主力 #1",
+            "name": "動家核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -5911,7 +5901,7 @@
           },
           {
             "id": "ath_2",
-            "name": "Athletics 副核心 #2",
+            "name": "動家副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -5923,7 +5913,7 @@
           },
           {
             "id": "ath_3",
-            "name": "Athletics 先發主力 #3",
+            "name": "動家主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -5935,7 +5925,7 @@
           },
           {
             "id": "ath_4",
-            "name": "Athletics 輪換先發 #4",
+            "name": "動家輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -5945,7 +5935,7 @@
           },
           {
             "id": "ath_5",
-            "name": "Athletics 防守大鎖 #5",
+            "name": "動家大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -5990,7 +5980,7 @@
         "roster": [
           {
             "id": "chc_1",
-            "name": "Cubs 核心主力 #1",
+            "name": "小熊核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -6003,7 +5993,7 @@
           },
           {
             "id": "chc_2",
-            "name": "Cubs 副核心 #2",
+            "name": "小熊副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -6015,7 +6005,7 @@
           },
           {
             "id": "chc_3",
-            "name": "Cubs 先發主力 #3",
+            "name": "小熊主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -6027,7 +6017,7 @@
           },
           {
             "id": "chc_4",
-            "name": "Cubs 輪換先發 #4",
+            "name": "小熊輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -6037,7 +6027,7 @@
           },
           {
             "id": "chc_5",
-            "name": "Cubs 防守大鎖 #5",
+            "name": "小熊大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -6082,7 +6072,7 @@
         "roster": [
           {
             "id": "sf_1",
-            "name": "Giants 核心主力 #1",
+            "name": "巨人核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -6095,7 +6085,7 @@
           },
           {
             "id": "sf_2",
-            "name": "Giants 副核心 #2",
+            "name": "巨人副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -6107,7 +6097,7 @@
           },
           {
             "id": "sf_3",
-            "name": "Giants 先發主力 #3",
+            "name": "巨人主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -6119,7 +6109,7 @@
           },
           {
             "id": "sf_4",
-            "name": "Giants 輪換先發 #4",
+            "name": "巨人輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -6129,7 +6119,7 @@
           },
           {
             "id": "sf_5",
-            "name": "Giants 防守大鎖 #5",
+            "name": "巨人大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -6174,7 +6164,7 @@
         "roster": [
           {
             "id": "ari_1",
-            "name": "Diamondbacks 核心主力 #1",
+            "name": "尾蛇核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -6187,7 +6177,7 @@
           },
           {
             "id": "ari_2",
-            "name": "Diamondbacks 副核心 #2",
+            "name": "尾蛇副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -6199,7 +6189,7 @@
           },
           {
             "id": "ari_3",
-            "name": "Diamondbacks 先發主力 #3",
+            "name": "尾蛇主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -6211,7 +6201,7 @@
           },
           {
             "id": "ari_4",
-            "name": "Diamondbacks 輪換先發 #4",
+            "name": "尾蛇輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -6221,7 +6211,7 @@
           },
           {
             "id": "ari_5",
-            "name": "Diamondbacks 防守大鎖 #5",
+            "name": "尾蛇大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -6266,7 +6256,7 @@
         "roster": [
           {
             "id": "chw_1",
-            "name": "Sox 核心主力 #1",
+            "name": "白襪核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -6279,7 +6269,7 @@
           },
           {
             "id": "chw_2",
-            "name": "Sox 副核心 #2",
+            "name": "白襪副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -6291,7 +6281,7 @@
           },
           {
             "id": "chw_3",
-            "name": "Sox 先發主力 #3",
+            "name": "白襪主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -6303,7 +6293,7 @@
           },
           {
             "id": "chw_4",
-            "name": "Sox 輪換先發 #4",
+            "name": "白襪輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -6313,7 +6303,7 @@
           },
           {
             "id": "chw_5",
-            "name": "Sox 防守大鎖 #5",
+            "name": "白襪大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -6358,7 +6348,7 @@
         "roster": [
           {
             "id": "sea_1",
-            "name": "Mariners 核心主力 #1",
+            "name": "水手核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -6371,7 +6361,7 @@
           },
           {
             "id": "sea_2",
-            "name": "Mariners 副核心 #2",
+            "name": "水手副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -6383,7 +6373,7 @@
           },
           {
             "id": "sea_3",
-            "name": "Mariners 先發主力 #3",
+            "name": "水手主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -6395,7 +6385,7 @@
           },
           {
             "id": "sea_4",
-            "name": "Mariners 輪換先發 #4",
+            "name": "水手輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -6405,7 +6395,7 @@
           },
           {
             "id": "sea_5",
-            "name": "Mariners 防守大鎖 #5",
+            "name": "水手大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -6450,7 +6440,7 @@
         "roster": [
           {
             "id": "sd_1",
-            "name": "Padres 核心主力 #1",
+            "name": "教士核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -6463,7 +6453,7 @@
           },
           {
             "id": "sd_2",
-            "name": "Padres 副核心 #2",
+            "name": "教士副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -6475,7 +6465,7 @@
           },
           {
             "id": "sd_3",
-            "name": "Padres 先發主力 #3",
+            "name": "教士主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -6487,7 +6477,7 @@
           },
           {
             "id": "sd_4",
-            "name": "Padres 輪換先發 #4",
+            "name": "教士輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -6497,7 +6487,7 @@
           },
           {
             "id": "sd_5",
-            "name": "Padres 防守大鎖 #5",
+            "name": "教士大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -6542,7 +6532,7 @@
         "roster": [
           {
             "id": "mil_1",
-            "name": "Brewers 核心主力 #1",
+            "name": "酒人核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -6555,7 +6545,7 @@
           },
           {
             "id": "mil_2",
-            "name": "Brewers 副核心 #2",
+            "name": "酒人副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -6567,7 +6557,7 @@
           },
           {
             "id": "mil_3",
-            "name": "Brewers 先發主力 #3",
+            "name": "酒人主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -6579,7 +6569,7 @@
           },
           {
             "id": "mil_4",
-            "name": "Brewers 輪換先發 #4",
+            "name": "酒人輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -6589,7 +6579,7 @@
           },
           {
             "id": "mil_5",
-            "name": "Brewers 防守大鎖 #5",
+            "name": "酒人大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -6634,7 +6624,7 @@
         "roster": [
           {
             "id": "laa_1",
-            "name": "Angels 核心主力 #1",
+            "name": "天使核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -6647,7 +6637,7 @@
           },
           {
             "id": "laa_2",
-            "name": "Angels 副核心 #2",
+            "name": "天使副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -6659,7 +6649,7 @@
           },
           {
             "id": "laa_3",
-            "name": "Angels 先發主力 #3",
+            "name": "天使主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -6671,7 +6661,7 @@
           },
           {
             "id": "laa_4",
-            "name": "Angels 輪換先發 #4",
+            "name": "天使輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -6681,7 +6671,7 @@
           },
           {
             "id": "laa_5",
-            "name": "Angels 防守大鎖 #5",
+            "name": "天使大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -6726,7 +6716,7 @@
         "roster": [
           {
             "id": "wsh_1",
-            "name": "Nationals 核心主力 #1",
+            "name": "國民核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -6739,7 +6729,7 @@
           },
           {
             "id": "wsh_2",
-            "name": "Nationals 副核心 #2",
+            "name": "國民副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -6751,7 +6741,7 @@
           },
           {
             "id": "wsh_3",
-            "name": "Nationals 先發主力 #3",
+            "name": "國民主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -6763,7 +6753,7 @@
           },
           {
             "id": "wsh_4",
-            "name": "Nationals 輪換先發 #4",
+            "name": "國民輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -6773,7 +6763,7 @@
           },
           {
             "id": "wsh_5",
-            "name": "Nationals 防守大鎖 #5",
+            "name": "國民大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -6818,7 +6808,7 @@
         "roster": [
           {
             "id": "min_1",
-            "name": "Twins 核心主力 #1",
+            "name": "雙城核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -6831,7 +6821,7 @@
           },
           {
             "id": "min_2",
-            "name": "Twins 副核心 #2",
+            "name": "雙城副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -6843,7 +6833,7 @@
           },
           {
             "id": "min_3",
-            "name": "Twins 先發主力 #3",
+            "name": "雙城主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -6855,7 +6845,7 @@
           },
           {
             "id": "min_4",
-            "name": "Twins 輪換先發 #4",
+            "name": "雙城輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -6865,7 +6855,7 @@
           },
           {
             "id": "min_5",
-            "name": "Twins 防守大鎖 #5",
+            "name": "雙城大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -6910,7 +6900,7 @@
         "roster": [
           {
             "id": "tb_1",
-            "name": "Rays 核心主力 #1",
+            "name": "光芒核心(SP)",
             "pos": "SP",
             "usage": 0.29,
             "impact": 5.5,
@@ -6923,7 +6913,7 @@
           },
           {
             "id": "tb_2",
-            "name": "Rays 副核心 #2",
+            "name": "光芒副核(DH)",
             "pos": "DH",
             "usage": 0.25,
             "impact": 3.7,
@@ -6935,7 +6925,7 @@
           },
           {
             "id": "tb_3",
-            "name": "Rays 先發主力 #3",
+            "name": "光芒主力(SS)",
             "pos": "SS",
             "usage": 0.21,
             "impact": 2.9,
@@ -6947,7 +6937,7 @@
           },
           {
             "id": "tb_4",
-            "name": "Rays 輪換先發 #4",
+            "name": "光芒輪換(1B)",
             "pos": "1B",
             "usage": 0.18,
             "impact": 2.3,
@@ -6957,7 +6947,7 @@
           },
           {
             "id": "tb_5",
-            "name": "Rays 防守大鎖 #5",
+            "name": "光芒大鎖(CF)",
             "pos": "CF",
             "usage": 0.16,
             "impact": 2.2,
@@ -6973,7 +6963,7 @@
         "id": "MCI",
         "name": "Manchester City",
         "zh_name": "曼城",
-        "elo": 1810.1,
+        "elo": 1813.8,
         "xg_for": 2.28,
         "xg_against": 0.94,
         "tactical_style": "Possession Control (高控球傳控)",
@@ -7070,7 +7060,7 @@
         "id": "ARS",
         "name": "Arsenal",
         "zh_name": "兵工廠 (阿森納)",
-        "elo": 1849.9,
+        "elo": 1856.2,
         "xg_for": 2.12,
         "xg_against": 0.86,
         "tactical_style": "Structured High Press (結構高壓逼搶)",
@@ -7167,7 +7157,7 @@
         "id": "LIV",
         "name": "Liverpool",
         "zh_name": "利物浦",
-        "elo": 1800.1,
+        "elo": 1803.2,
         "xg_for": 2.34,
         "xg_against": 0.92,
         "tactical_style": "Direct Counter-Press (垂直反搶)",
@@ -7261,7 +7251,7 @@
         "id": "CHE",
         "name": "Chelsea",
         "zh_name": "切爾西",
-        "elo": 1750.1,
+        "elo": 1750.0,
         "xg_for": 1.98,
         "xg_against": 1.18,
         "tactical_style": "Vertical Transition (快速縱向轉換)",
@@ -7355,7 +7345,7 @@
         "id": "AVL",
         "name": "Aston Villa",
         "zh_name": "阿斯頓維拉",
-        "elo": 1779.9,
+        "elo": 1781.9,
         "xg_for": 1.76,
         "xg_against": 1.24,
         "tactical_style": "High Line Offside Trap (高位越位陷阱)",
@@ -7449,7 +7439,7 @@
         "id": "TOT",
         "name": "Tottenham Hotspur",
         "zh_name": "熱刺",
-        "elo": 1740.1,
+        "elo": 1739.4,
         "xg_for": 2.02,
         "xg_against": 1.48,
         "tactical_style": "Ultra-High Press (極端高位逼搶)",
@@ -7543,7 +7533,7 @@
         "id": "LEE",
         "name": "Leeds United",
         "zh_name": "里茲聯",
-        "elo": 1789.9,
+        "elo": 1792.5,
         "xg_for": 1.92,
         "xg_against": 1.2,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7572,7 +7562,7 @@
         "roster": [
           {
             "id": "lee_1",
-            "name": "United 核心主力 #1",
+            "name": "茲聯核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 6.1,
@@ -7585,7 +7575,7 @@
           },
           {
             "id": "lee_2",
-            "name": "United 副核心 #2",
+            "name": "茲聯副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 4.1,
@@ -7597,7 +7587,7 @@
           },
           {
             "id": "lee_3",
-            "name": "United 先發主力 #3",
+            "name": "茲聯主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 3.2,
@@ -7609,7 +7599,7 @@
           },
           {
             "id": "lee_4",
-            "name": "United 輪換先發 #4",
+            "name": "茲聯輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 2.5,
@@ -7619,7 +7609,7 @@
           },
           {
             "id": "lee_5",
-            "name": "United 防守大鎖 #5",
+            "name": "茲聯大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 2.4,
@@ -7633,7 +7623,7 @@
         "id": "EVE",
         "name": "Everton",
         "zh_name": "艾佛頓",
-        "elo": 1729.9,
+        "elo": 1728.7,
         "xg_for": 1.7,
         "xg_against": 1.35,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7662,7 +7652,7 @@
         "roster": [
           {
             "id": "eve_1",
-            "name": "Everton 核心主力 #1",
+            "name": "佛頓核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 5.2,
@@ -7675,7 +7665,7 @@
           },
           {
             "id": "eve_2",
-            "name": "Everton 副核心 #2",
+            "name": "佛頓副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 3.5,
@@ -7687,7 +7677,7 @@
           },
           {
             "id": "eve_3",
-            "name": "Everton 先發主力 #3",
+            "name": "佛頓主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 2.8,
@@ -7699,7 +7689,7 @@
           },
           {
             "id": "eve_4",
-            "name": "Everton 輪換先發 #4",
+            "name": "佛頓輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 2.2,
@@ -7709,7 +7699,7 @@
           },
           {
             "id": "eve_5",
-            "name": "Everton 防守大鎖 #5",
+            "name": "佛頓大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 2.0,
@@ -7723,7 +7713,7 @@
         "id": "SUN",
         "name": "Sunderland",
         "zh_name": "桑德蘭",
-        "elo": 1699.9,
+        "elo": 1696.9,
         "xg_for": 1.6,
         "xg_against": 1.42,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7752,7 +7742,7 @@
         "roster": [
           {
             "id": "sun_1",
-            "name": "Sunderland 核心主力 #1",
+            "name": "德蘭核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 4.8,
@@ -7765,7 +7755,7 @@
           },
           {
             "id": "sun_2",
-            "name": "Sunderland 副核心 #2",
+            "name": "德蘭副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 3.2,
@@ -7777,7 +7767,7 @@
           },
           {
             "id": "sun_3",
-            "name": "Sunderland 先發主力 #3",
+            "name": "德蘭主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 2.6,
@@ -7789,7 +7779,7 @@
           },
           {
             "id": "sun_4",
-            "name": "Sunderland 輪換先發 #4",
+            "name": "德蘭輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 2.0,
@@ -7799,7 +7789,7 @@
           },
           {
             "id": "sun_5",
-            "name": "Sunderland 防守大鎖 #5",
+            "name": "德蘭大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 1.9,
@@ -7813,7 +7803,7 @@
         "id": "FUL",
         "name": "Fulham",
         "zh_name": "富勒姆",
-        "elo": 1699.9,
+        "elo": 1696.9,
         "xg_for": 1.6,
         "xg_against": 1.42,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7842,7 +7832,7 @@
         "roster": [
           {
             "id": "ful_1",
-            "name": "Fulham 核心主力 #1",
+            "name": "勒姆核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 4.8,
@@ -7855,7 +7845,7 @@
           },
           {
             "id": "ful_2",
-            "name": "Fulham 副核心 #2",
+            "name": "勒姆副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 3.2,
@@ -7867,7 +7857,7 @@
           },
           {
             "id": "ful_3",
-            "name": "Fulham 先發主力 #3",
+            "name": "勒姆主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 2.6,
@@ -7879,7 +7869,7 @@
           },
           {
             "id": "ful_4",
-            "name": "Fulham 輪換先發 #4",
+            "name": "勒姆輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 2.0,
@@ -7889,7 +7879,7 @@
           },
           {
             "id": "ful_5",
-            "name": "Fulham 防守大鎖 #5",
+            "name": "勒姆大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 1.9,
@@ -7903,7 +7893,7 @@
         "id": "BHA",
         "name": "Brighton & Hove Albion",
         "zh_name": "布萊頓",
-        "elo": 1799.9,
+        "elo": 1803.1,
         "xg_for": 1.95,
         "xg_against": 1.17,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7932,7 +7922,7 @@
         "roster": [
           {
             "id": "bha_1",
-            "name": "Albion 核心主力 #1",
+            "name": "萊頓核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 6.2,
@@ -7945,7 +7935,7 @@
           },
           {
             "id": "bha_2",
-            "name": "Albion 副核心 #2",
+            "name": "萊頓副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 4.2,
@@ -7957,7 +7947,7 @@
           },
           {
             "id": "bha_3",
-            "name": "Albion 先發主力 #3",
+            "name": "萊頓主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 3.3,
@@ -7969,7 +7959,7 @@
           },
           {
             "id": "bha_4",
-            "name": "Albion 輪換先發 #4",
+            "name": "萊頓輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 2.6,
@@ -7979,7 +7969,7 @@
           },
           {
             "id": "bha_5",
-            "name": "Albion 防守大鎖 #5",
+            "name": "萊頓大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 2.4,
@@ -7993,7 +7983,7 @@
         "id": "IPS",
         "name": "Ipswich Town",
         "zh_name": "伊普斯威奇",
-        "elo": 1679.9,
+        "elo": 1675.6,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8022,7 +8012,7 @@
         "roster": [
           {
             "id": "ips_1",
-            "name": "Town 核心主力 #1",
+            "name": "威奇核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 4.5,
@@ -8035,7 +8025,7 @@
           },
           {
             "id": "ips_2",
-            "name": "Town 副核心 #2",
+            "name": "威奇副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 3.0,
@@ -8047,7 +8037,7 @@
           },
           {
             "id": "ips_3",
-            "name": "Town 先發主力 #3",
+            "name": "威奇主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 2.4,
@@ -8059,7 +8049,7 @@
           },
           {
             "id": "ips_4",
-            "name": "Town 輪換先發 #4",
+            "name": "威奇輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 1.9,
@@ -8069,7 +8059,7 @@
           },
           {
             "id": "ips_5",
-            "name": "Town 防守大鎖 #5",
+            "name": "威奇大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 1.8,
@@ -8083,7 +8073,7 @@
         "id": "BRE",
         "name": "Brentford",
         "zh_name": "布倫特福德",
-        "elo": 1779.9,
+        "elo": 1781.9,
         "xg_for": 1.88,
         "xg_against": 1.22,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8112,7 +8102,7 @@
         "roster": [
           {
             "id": "bre_1",
-            "name": "Brentford 核心主力 #1",
+            "name": "福德核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 6.0,
@@ -8125,7 +8115,7 @@
           },
           {
             "id": "bre_2",
-            "name": "Brentford 副核心 #2",
+            "name": "福德副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 4.0,
@@ -8137,7 +8127,7 @@
           },
           {
             "id": "bre_3",
-            "name": "Brentford 先發主力 #3",
+            "name": "福德主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 3.1,
@@ -8149,7 +8139,7 @@
           },
           {
             "id": "bre_4",
-            "name": "Brentford 輪換先發 #4",
+            "name": "福德輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 2.5,
@@ -8159,7 +8149,7 @@
           },
           {
             "id": "bre_5",
-            "name": "Brentford 防守大鎖 #5",
+            "name": "福德大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 2.3,
@@ -8173,7 +8163,7 @@
         "id": "BOU",
         "name": "AFC Bournemouth",
         "zh_name": "伯恩茅斯",
-        "elo": 1759.9,
+        "elo": 1760.6,
         "xg_for": 1.81,
         "xg_against": 1.27,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8202,7 +8192,7 @@
         "roster": [
           {
             "id": "bou_1",
-            "name": "Bournemouth 核心主力 #1",
+            "name": "茅斯核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 5.6,
@@ -8215,7 +8205,7 @@
           },
           {
             "id": "bou_2",
-            "name": "Bournemouth 副核心 #2",
+            "name": "茅斯副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 3.8,
@@ -8227,7 +8217,7 @@
           },
           {
             "id": "bou_3",
-            "name": "Bournemouth 先發主力 #3",
+            "name": "茅斯主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 3.0,
@@ -8239,7 +8229,7 @@
           },
           {
             "id": "bou_4",
-            "name": "Bournemouth 輪換先發 #4",
+            "name": "茅斯輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 2.4,
@@ -8249,7 +8239,7 @@
           },
           {
             "id": "bou_5",
-            "name": "Bournemouth 防守大鎖 #5",
+            "name": "茅斯大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 2.2,
@@ -8263,7 +8253,7 @@
         "id": "HUL",
         "name": "Hull City",
         "zh_name": "Hull City",
-        "elo": 1769.9,
+        "elo": 1771.2,
         "xg_for": 1.85,
         "xg_against": 1.25,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8292,7 +8282,7 @@
         "roster": [
           {
             "id": "hul_1",
-            "name": "City 核心主力 #1",
+            "name": "ty核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 5.8,
@@ -8305,7 +8295,7 @@
           },
           {
             "id": "hul_2",
-            "name": "City 副核心 #2",
+            "name": "ty副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 4.0,
@@ -8317,7 +8307,7 @@
           },
           {
             "id": "hul_3",
-            "name": "City 先發主力 #3",
+            "name": "ty主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 3.1,
@@ -8329,7 +8319,7 @@
           },
           {
             "id": "hul_4",
-            "name": "City 輪換先發 #4",
+            "name": "ty輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 2.5,
@@ -8339,7 +8329,7 @@
           },
           {
             "id": "hul_5",
-            "name": "City 防守大鎖 #5",
+            "name": "ty大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 2.3,
@@ -8353,7 +8343,7 @@
         "id": "NEW",
         "name": "Newcastle United",
         "zh_name": "紐卡索聯",
-        "elo": 1769.9,
+        "elo": 1771.2,
         "xg_for": 1.85,
         "xg_against": 1.25,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8382,7 +8372,7 @@
         "roster": [
           {
             "id": "new_1",
-            "name": "United 核心主力 #1",
+            "name": "索聯核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 5.8,
@@ -8395,7 +8385,7 @@
           },
           {
             "id": "new_2",
-            "name": "United 副核心 #2",
+            "name": "索聯副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 4.0,
@@ -8407,7 +8397,7 @@
           },
           {
             "id": "new_3",
-            "name": "United 先發主力 #3",
+            "name": "索聯主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 3.1,
@@ -8419,7 +8409,7 @@
           },
           {
             "id": "new_4",
-            "name": "United 輪換先發 #4",
+            "name": "索聯輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 2.5,
@@ -8429,7 +8419,7 @@
           },
           {
             "id": "new_5",
-            "name": "United 防守大鎖 #5",
+            "name": "索聯大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 2.3,
@@ -8443,7 +8433,7 @@
         "id": "COV",
         "name": "Coventry City",
         "zh_name": "Coventry City",
-        "elo": 1699.9,
+        "elo": 1696.9,
         "xg_for": 1.6,
         "xg_against": 1.42,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8472,7 +8462,7 @@
         "roster": [
           {
             "id": "cov_1",
-            "name": "City 核心主力 #1",
+            "name": "ty核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 4.8,
@@ -8485,7 +8475,7 @@
           },
           {
             "id": "cov_2",
-            "name": "City 副核心 #2",
+            "name": "ty副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 3.2,
@@ -8497,7 +8487,7 @@
           },
           {
             "id": "cov_3",
-            "name": "City 先發主力 #3",
+            "name": "ty主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 2.6,
@@ -8509,7 +8499,7 @@
           },
           {
             "id": "cov_4",
-            "name": "City 輪換先發 #4",
+            "name": "ty輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 2.0,
@@ -8519,7 +8509,7 @@
           },
           {
             "id": "cov_5",
-            "name": "City 防守大鎖 #5",
+            "name": "ty大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 1.9,
@@ -8533,7 +8523,7 @@
         "id": "MAN",
         "name": "Manchester United",
         "zh_name": "Manchester United",
-        "elo": 1679.9,
+        "elo": 1675.6,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8562,7 +8552,7 @@
         "roster": [
           {
             "id": "man_1",
-            "name": "United 核心主力 #1",
+            "name": "ed核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 4.5,
@@ -8575,7 +8565,7 @@
           },
           {
             "id": "man_2",
-            "name": "United 副核心 #2",
+            "name": "ed副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 3.0,
@@ -8587,7 +8577,7 @@
           },
           {
             "id": "man_3",
-            "name": "United 先發主力 #3",
+            "name": "ed主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 2.4,
@@ -8599,7 +8589,7 @@
           },
           {
             "id": "man_4",
-            "name": "United 輪換先發 #4",
+            "name": "ed輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 1.9,
@@ -8609,7 +8599,7 @@
           },
           {
             "id": "man_5",
-            "name": "United 防守大鎖 #5",
+            "name": "ed大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 1.8,
@@ -8623,7 +8613,7 @@
         "id": "NFO",
         "name": "Nottingham Forest",
         "zh_name": "諾丁漢森林",
-        "elo": 1729.9,
+        "elo": 1728.7,
         "xg_for": 1.7,
         "xg_against": 1.35,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8652,7 +8642,7 @@
         "roster": [
           {
             "id": "nfo_1",
-            "name": "Forest 核心主力 #1",
+            "name": "森林核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 5.2,
@@ -8665,7 +8655,7 @@
           },
           {
             "id": "nfo_2",
-            "name": "Forest 副核心 #2",
+            "name": "森林副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 3.5,
@@ -8677,7 +8667,7 @@
           },
           {
             "id": "nfo_3",
-            "name": "Forest 先發主力 #3",
+            "name": "森林主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 2.8,
@@ -8689,7 +8679,7 @@
           },
           {
             "id": "nfo_4",
-            "name": "Forest 輪換先發 #4",
+            "name": "森林輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 2.2,
@@ -8699,7 +8689,7 @@
           },
           {
             "id": "nfo_5",
-            "name": "Forest 防守大鎖 #5",
+            "name": "森林大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 2.0,
@@ -8713,7 +8703,7 @@
         "id": "CRY",
         "name": "Crystal Palace",
         "zh_name": "水晶宮",
-        "elo": 1679.9,
+        "elo": 1675.6,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8742,7 +8732,7 @@
         "roster": [
           {
             "id": "cry_1",
-            "name": "Palace 核心主力 #1",
+            "name": "晶宮核心(ST)",
             "pos": "ST",
             "usage": 0.29,
             "impact": 4.5,
@@ -8755,7 +8745,7 @@
           },
           {
             "id": "cry_2",
-            "name": "Palace 副核心 #2",
+            "name": "晶宮副核(CAM)",
             "pos": "CAM",
             "usage": 0.25,
             "impact": 3.0,
@@ -8767,7 +8757,7 @@
           },
           {
             "id": "cry_3",
-            "name": "Palace 先發主力 #3",
+            "name": "晶宮主力(RW)",
             "pos": "RW",
             "usage": 0.21,
             "impact": 2.4,
@@ -8779,7 +8769,7 @@
           },
           {
             "id": "cry_4",
-            "name": "Palace 輪換先發 #4",
+            "name": "晶宮輪換(CDM)",
             "pos": "CDM",
             "usage": 0.18,
             "impact": 1.9,
@@ -8789,7 +8779,7 @@
           },
           {
             "id": "cry_5",
-            "name": "Palace 防守大鎖 #5",
+            "name": "晶宮大鎖(CB)",
             "pos": "CB",
             "usage": 0.16,
             "impact": 1.8,

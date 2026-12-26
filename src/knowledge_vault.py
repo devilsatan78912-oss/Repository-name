@@ -249,13 +249,22 @@ class KnowledgeVault:
             if total_n < MIN_SAMPLES_FOR_ADAPTATION:
                 return
 
-            # Do not overwrite an actively observing shadow test
-            active_exp = conn.execute(
-                "SELECT 1 FROM shadow_experiments WHERE sport = ? AND status = 'observing'",
+            # Do not overwrite an actively observing shadow test, and enforce cooldown
+            # so a completed shadow experiment stays visible for at least SHADOW_EVAL_WINDOW new games
+            existing_exp = conn.execute(
+                "SELECT status, eval_samples FROM shadow_experiments WHERE sport = ?",
                 (sport,),
             ).fetchone()
-            if active_exp:
-                return
+            if existing_exp:
+                if existing_exp["status"] == "observing":
+                    return
+                last_n_row = conn.execute(
+                    "SELECT value FROM vault_meta WHERE key = ?",
+                    (f"shadow_last_n_{sport}",),
+                ).fetchone()
+                last_n = int(last_n_row["value"]) if last_n_row else 0
+                if total_n - last_n < SHADOW_EVAL_WINDOW:
+                    return
 
             err_rows = conn.execute(
                 """
@@ -299,6 +308,10 @@ class KnowledgeVault:
                 VALUES (?, 'observing', ?, ?, 0, 0.0, 0.0, ?, ?)
                 """,
                 (sport, json.dumps(clamped, ensure_ascii=False), rationale, now, now),
+            )
+            conn.execute(
+                "INSERT OR REPLACE INTO vault_meta (key, value) VALUES (?, ?)",
+                (f"shadow_last_n_{sport}", str(total_n + SHADOW_EVAL_WINDOW)),
             )
 
     def record_outcome(

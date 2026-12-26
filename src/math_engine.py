@@ -263,18 +263,25 @@ class SportsMathEngine:
         score = max(-1.0, min(1.0, raw_graph))
         non_zero_edges = sum(1 for row in adj for val in row if val != 0.0)
 
-        # Build structured nodes & edges for Cyberpunk Directed Weighted Graph Visualizer
-        graph_nodes = [
-            {
-                "id": p["id"],
-                "name": p["name"],
-                "pos": p["pos"],
-                "team": "home" if team_map[p["id"]] == "home" else "away",
-                "status": p["status"],
-                "vorp": p["vorp"],
-            }
-            for p in all_players[:10]
-        ]
+        # Build balanced 5 Home + 5 Away unique nodes for Cyberpunk Directed Weighted Graph Visualizer
+        selected_players = home_players[:5] + away_players[:5]
+        seen_names = set()
+        graph_nodes = []
+        for p in selected_players:
+            disp_name = p["name"]
+            if disp_name in seen_names:
+                disp_name = f"{disp_name} ({p['pos']})"
+            seen_names.add(disp_name)
+            graph_nodes.append(
+                {
+                    "id": p["id"],
+                    "name": disp_name,
+                    "pos": p["pos"],
+                    "team": "home" if team_map[p["id"]] == "home" else "away",
+                    "status": p["status"],
+                    "vorp": p["vorp"],
+                }
+            )
         node_ids = {nd["id"] for nd in graph_nodes}
         graph_edges: List[Dict[str, Any]] = []
         for e in edges:
@@ -305,7 +312,7 @@ class SportsMathEngine:
 
         # Add intra-team synergy edges
         seen_syn = set()
-        for p in all_players[:10]:
+        for p in selected_players:
             for partner_id in p.get("synergy", []):
                 if partner_id in node_ids:
                     pair = tuple(sorted((p["id"], partner_id)))

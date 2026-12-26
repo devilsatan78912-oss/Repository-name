@@ -776,18 +776,18 @@ function renderMatchupGraphSVG(nodes, edges, homeName, awayName) {
     return;
   }
 
-  const W = 520, H = 225;
+  const W = 540, H = 228;
   const homeNodes = nodes.filter((n) => n.team === "home");
   const awayNodes = nodes.filter((n) => n.team === "away");
   const pos = {};
 
   homeNodes.forEach((n, i) => {
     const y = 38 + i * ((H - 60) / Math.max(1, homeNodes.length - 1));
-    pos[n.id] = { x: 118, y, ...n };
+    pos[n.id] = { x: 142, y, ...n };
   });
   awayNodes.forEach((n, i) => {
     const y = 38 + i * ((H - 60) / Math.max(1, awayNodes.length - 1));
-    pos[n.id] = { x: W - 118, y, ...n };
+    pos[n.id] = { x: W - 142, y, ...n };
   });
 
   const edgeSvg = edges
@@ -814,19 +814,19 @@ function renderMatchupGraphSVG(nodes, edges, homeName, awayName) {
       const fill = isOut ? "#ff2a6d" : n.team === "home" ? "#00f5ff" : "#ff00aa";
       const labelX = n.team === "home" ? n.x - 14 : n.x + 14;
       const anchor = n.team === "home" ? "end" : "start";
-      const shortName = n.name.length > 14 ? n.name.slice(0, 13) + "…" : n.name;
+      const shortName = n.name.length > 18 ? n.name.slice(0, 17) + "…" : n.name;
       return `
         <g>
           <circle cx="${n.x}" cy="${n.y}" r="${isOut ? 6 : 8}" fill="${fill}" fill-opacity="0.28" stroke="${fill}" stroke-width="2" ${isOut ? 'stroke-dasharray="3,2"' : ""}>
-            <title>${n.name} (${n.pos}) · VORP ${n.vorp} · ${n.status}</title>
+            <title>${escapeHtml(n.name)} (${escapeHtml(n.pos)}) · VORP ${n.vorp} · ${escapeHtml(n.status)}</title>
           </circle>
-          <text x="${labelX}" y="${n.y + 4}" fill="#eef7ff" font-size="10.5" text-anchor="${anchor}">${shortName}</text>
+          <text x="${labelX}" y="${n.y + 4}" fill="#eef7ff" font-size="10.2" text-anchor="${anchor}">${escapeHtml(shortName)}</text>
         </g>`;
     })
     .join("");
 
   wrap.innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" width="100%" height="220">
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="225">
       <defs>
         <marker id="arrow-cyan" viewBox="0 0 10 10" refX="14" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#00f5ff" />
@@ -835,8 +835,8 @@ function renderMatchupGraphSVG(nodes, edges, homeName, awayName) {
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff00aa" />
         </marker>
       </defs>
-      <text x="118" y="16" fill="#00f5ff" font-size="11" font-weight="700" text-anchor="middle">主：${homeName}</text>
-      <text x="${W - 118}" y="16" fill="#ff00aa" font-size="11" font-weight="700" text-anchor="middle">客：${awayName}</text>
+      <text x="142" y="16" fill="#00f5ff" font-size="11" font-weight="700" text-anchor="middle">主：${escapeHtml(homeName)}</text>
+      <text x="${W - 142}" y="16" fill="#ff00aa" font-size="11" font-weight="700" text-anchor="middle">客：${escapeHtml(awayName)}</text>
       ${edgeSvg}
       ${nodeSvg}
     </svg>

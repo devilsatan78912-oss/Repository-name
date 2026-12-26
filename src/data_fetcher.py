@@ -613,6 +613,20 @@ ZH_TEAM_NAMES: Dict[str, Dict[str, str]] = {
     },
 }
 
+# Real core star rosters for major live NBA teams beyond the 6 built-in featured teams
+LIVE_NBA_STAR_ROSTERS: Dict[str, List[tuple[str, str, float, float]]] = {
+    "NYK": [("Jalen Brunson", "PG", 0.31, 5.4), ("Karl-Anthony Towns", "C", 0.28, 4.9), ("Mikal Bridges", "SF", 0.22, 3.2), ("OG Anunoby", "PF", 0.20, 3.4), ("Josh Hart", "SG", 0.16, 2.8)],
+    "SAS": [("Victor Wembanyama", "C", 0.32, 7.2), ("De'Aaron Fox", "PG", 0.28, 4.6), ("Devin Vassell", "SG", 0.23, 2.9), ("Stephon Castle", "PG", 0.20, 2.5), ("Jeremy Sochan", "PF", 0.18, 2.2)],
+    "MIA": [("Bam Adebayo", "C", 0.26, 4.5), ("Tyler Herro", "SG", 0.28, 4.2), ("Andrew Wiggins", "SF", 0.22, 2.8), ("Jaime Jaquez Jr.", "SF", 0.20, 2.3), ("Terry Rozier", "PG", 0.21, 2.0)],
+    "PHI": [("Joel Embiid", "C", 0.34, 6.8), ("Tyrese Maxey", "PG", 0.29, 5.1), ("Paul George", "SF", 0.25, 3.9), ("Kelly Oubre Jr.", "SG", 0.20, 2.2), ("Caleb Martin", "PF", 0.16, 1.9)],
+    "MIN": [("Anthony Edwards", "SG", 0.32, 6.1), ("Julius Randle", "PF", 0.26, 3.7), ("Rudy Gobert", "C", 0.16, 4.3), ("Jaden McDaniels", "SF", 0.17, 2.4), ("Mike Conley", "PG", 0.16, 2.1)],
+    "DAL": [("Kyrie Irving", "PG", 0.29, 5.0), ("Klay Thompson", "SG", 0.22, 2.5), ("P.J. Washington", "PF", 0.20, 2.4), ("Dereck Lively II", "C", 0.16, 2.7), ("Daniel Gafford", "C", 0.17, 2.5)],
+    "PHX": [("Kevin Durant", "PF", 0.30, 5.6), ("Devin Booker", "SG", 0.30, 5.2), ("Bradley Beal", "SG", 0.23, 2.6), ("Tyus Jones", "PG", 0.16, 2.1), ("Grayson Allen", "SF", 0.16, 2.0)],
+    "CLE": [("Donovan Mitchell", "SG", 0.31, 5.8), ("Evan Mobley", "PF", 0.23, 4.7), ("Darius Garland", "PG", 0.26, 4.2), ("Jarrett Allen", "C", 0.18, 3.8), ("Max Strus", "SF", 0.16, 2.1)],
+    "MEM": [("Ja Morant", "PG", 0.31, 5.3), ("Jaren Jackson Jr.", "PF", 0.27, 4.6), ("Desmond Bane", "SG", 0.25, 3.8), ("Zach Edey", "C", 0.18, 2.3), ("Marcus Smart", "PG", 0.17, 2.1)],
+    "ATL": [("Trae Young", "PG", 0.31, 5.0), ("Jalen Johnson", "PF", 0.25, 4.1), ("Dyson Daniels", "SG", 0.18, 3.1), ("De'Andre Hunter", "SF", 0.21, 2.4), ("Clint Capela", "C", 0.15, 2.0)],
+}
+
 # Normalize ESPN abbreviations to our built-in IDs where they differ
 ESPN_ABBR_ALIAS: Dict[str, Dict[str, str]] = {
     "basketball": {"GS": "GSW", "NY": "NYK", "SA": "SAS", "NO": "NOP", "UTAH": "UTA", "WSH": "WAS"},
@@ -855,9 +869,14 @@ class SportsDataFetcher:
                 team["record"] = record_str
             if win_rate is not None:
                 base_elo = 1750.0 if sport == "soccer" else 1550.0
-                live_elo = base_elo + (win_rate - 0.5) * 320.0
-                team["elo"] = round(0.55 * team["elo"] + 0.45 * live_elo, 1)
-            return tid
+                live_elo = base_elo + (win_rate - 0.5) * 340.0
+                # Weight live season record strongly (70%) so current form reflects real standings
+                team["elo"] = round(0.30 * team["elo"] + 0.70 * live_elo, 1)
+            # Auto-upgrade any stale cached placeholder roster names to real stars / concise unique labels
+            if any("核心主力 #" in p.get("name", "") for p in team.get("roster", [])):
+                del self._teams[sport][tid]
+            else:
+                return tid
 
         # Build a consistent profile for teams dynamically discovered from ESPN live schedule
         wr = win_rate if win_rate is not None else 0.50
@@ -876,13 +895,44 @@ class SportsDataFetcher:
             else (["SP", "DH", "SS", "1B", "CF"] if sport == "baseball" else ["ST", "CAM", "RW", "CDM", "CB"])
         )
 
-        roster = [
-            {"id": f"{tid.lower()}_1", "name": f"{display_name.split()[-1]} 核心主力 #1", "pos": pos_list[0], "usage": 0.29, "impact": round(star_vorp * 1.25, 1), "vorp": star_vorp, "status": "Active", "synergy": [f"{tid.lower()}_2", f"{tid.lower()}_3"]},
-            {"id": f"{tid.lower()}_2", "name": f"{display_name.split()[-1]} 副核心 #2", "pos": pos_list[1], "usage": 0.25, "impact": round(sec_vorp * 1.2, 1), "vorp": sec_vorp, "status": "Active", "synergy": [f"{tid.lower()}_1"]},
-            {"id": f"{tid.lower()}_3", "name": f"{display_name.split()[-1]} 先發主力 #3", "pos": pos_list[2], "usage": 0.21, "impact": round(sec_vorp * 0.95, 1), "vorp": round(sec_vorp * 0.8, 1), "status": "Active", "synergy": [f"{tid.lower()}_1"]},
-            {"id": f"{tid.lower()}_4", "name": f"{display_name.split()[-1]} 輪換先發 #4", "pos": pos_list[3], "usage": 0.18, "impact": round(sec_vorp * 0.75, 1), "vorp": round(sec_vorp * 0.65, 1), "status": "Active", "synergy": []},
-            {"id": f"{tid.lower()}_5", "name": f"{display_name.split()[-1]} 防守大鎖 #5", "pos": pos_list[4], "usage": 0.16, "impact": round(sec_vorp * 0.7, 1), "vorp": round(sec_vorp * 0.6, 1), "status": "Active", "synergy": []},
-        ]
+        # Use real NBA star names when available, otherwise concise unique Chinese short-name labels (zero truncation collision!)
+        short_zh = zh_name[-2:] if len(zh_name) >= 2 else tid
+        if sport == "basketball" and tid in LIVE_NBA_STAR_ROSTERS:
+            stars = LIVE_NBA_STAR_ROSTERS[tid]
+            roster = [
+                {
+                    "id": f"{tid.lower()}_{idx + 1}",
+                    "name": s_name,
+                    "pos": s_pos,
+                    "usage": s_usg,
+                    "impact": round(s_vorp * 1.22, 1),
+                    "vorp": s_vorp,
+                    "status": "Active",
+                    "synergy": [f"{tid.lower()}_2", f"{tid.lower()}_3"] if idx == 0 else ([f"{tid.lower()}_1"] if idx in (1, 2) else []),
+                }
+                for idx, (s_name, s_pos, s_usg, s_vorp) in enumerate(stars)
+            ]
+        else:
+            role_tags = [
+                (f"{short_zh}核心({pos_list[0]})", 0.29, round(star_vorp * 1.25, 1), star_vorp, [f"{tid.lower()}_2", f"{tid.lower()}_3"]),
+                (f"{short_zh}副核({pos_list[1]})", 0.25, round(sec_vorp * 1.2, 1), sec_vorp, [f"{tid.lower()}_1"]),
+                (f"{short_zh}主力({pos_list[2]})", 0.21, round(sec_vorp * 0.95, 1), round(sec_vorp * 0.8, 1), [f"{tid.lower()}_1"]),
+                (f"{short_zh}輪換({pos_list[3]})", 0.18, round(sec_vorp * 0.75, 1), round(sec_vorp * 0.65, 1), []),
+                (f"{short_zh}大鎖({pos_list[4]})", 0.16, round(sec_vorp * 0.7, 1), round(sec_vorp * 0.6, 1), []),
+            ]
+            roster = [
+                {
+                    "id": f"{tid.lower()}_{idx + 1}",
+                    "name": r_name,
+                    "pos": pos_list[idx],
+                    "usage": r_usg,
+                    "impact": r_imp,
+                    "vorp": r_vorp,
+                    "status": "Active",
+                    "synergy": r_syn,
+                }
+                for idx, (r_name, r_usg, r_imp, r_vorp, r_syn) in enumerate(role_tags)
+            ]
 
         if sport == "basketball":
             team_obj: Dict[str, Any] = {

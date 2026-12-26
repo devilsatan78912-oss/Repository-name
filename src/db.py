@@ -107,6 +107,26 @@ class _TursoConnection:
         return None
 
 
+class _ClosingSQLiteConnection:
+    """Context manager wrapper ensuring sqlite3.Connection commits AND closes cleanly on exit."""
+
+    def __init__(self, conn: sqlite3.Connection) -> None:
+        self._conn = conn
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._conn, name)
+
+    def __enter__(self) -> sqlite3.Connection:
+        self._conn.__enter__()
+        return self._conn
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        try:
+            self._conn.__exit__(exc_type, exc, tb)
+        finally:
+            self._conn.close()
+
+
 class DatabaseClient:
     """
     Unified database client:
@@ -142,4 +162,4 @@ class DatabaseClient:
             return _TursoConnection(self.turso_http_url, self.turso_token)
         conn = sqlite3.connect(str(self.local_db_path))
         conn.row_factory = sqlite3.Row
-        return conn
+        return _ClosingSQLiteConnection(conn)
