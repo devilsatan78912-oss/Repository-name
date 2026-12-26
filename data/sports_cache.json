@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T19:59:30.611606+00:00",
+  "last_sync_at": "2026-12-26T20:36:32.492386+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -12,16 +12,16 @@
         "sport": "basketball",
         "start_time_tw": "12/27 02:00 (台北)",
         "day_tag": "今日",
-        "status": "11:50 - 4th",
+        "status": "Final",
         "venue": "Capital One Arena",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "WAS",
         "home_zh": "華盛頓巫師",
-        "home_record": "11-20",
+        "home_record": "12-20",
         "away_id": "POR",
         "away_zh": "波特蘭拓荒者",
-        "away_record": "17-13"
+        "away_record": "17-14"
       },
       {
         "event_id": "401910188",
@@ -62,8 +62,8 @@
         "day_tag": "今日",
         "status": "12/26 - 6:00 PM EST",
         "venue": "Barclays Center",
-        "market_line": "BKN -2.5 · O/U 223.5",
-        "market_home_prob": 60.6,
+        "market_line": "BKN -1.5 · O/U 223.5",
+        "market_home_prob": 56.4,
         "home_id": "BKN",
         "home_zh": "布魯克林籃網",
         "home_record": "11-19",
@@ -165,7 +165,7 @@
         "home_record": "14-17",
         "away_id": "WAS",
         "away_zh": "華盛頓巫師",
-        "away_record": "11-20"
+        "away_record": "12-20"
       },
       {
         "event_id": "401910197",
@@ -245,7 +245,7 @@
         "home_record": "17-13",
         "away_id": "POR",
         "away_zh": "波特蘭拓荒者",
-        "away_record": "17-13"
+        "away_record": "17-14"
       },
       {
         "event_id": "401910202",
@@ -656,7 +656,7 @@
         "sport": "soccer",
         "start_time_tw": "12/27 04:00 (台北)",
         "day_tag": "今日",
-        "status": "Scheduled",
+        "status": "36'",
         "venue": "St. James' Park",
         "market_line": "MNC -110 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -2051,12 +2051,12 @@
         "id": "WAS",
         "name": "Washington Wizards",
         "zh_name": "華盛頓巫師",
-        "elo": 1500.6,
+        "elo": 1507.4,
         "off_rating": 115.7,
         "def_rating": 115.0,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "11-20",
+        "record": "12-20",
         "recent_results": [
           "W",
           "L",
@@ -2178,12 +2178,12 @@
         "id": "POR",
         "name": "Portland Trail Blazers",
         "zh_name": "波特蘭拓荒者",
-        "elo": 1572.6,
+        "elo": 1566.5,
         "off_rating": 118.0,
         "def_rating": 113.2,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "17-13",
+        "record": "17-14",
         "recent_results": [
           "W",
           "L",
@@ -2647,6 +2647,30 @@
           },
           {
             "id": "espn_uta_0",
+            "name": "Josh Green",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Green (ankle) was cleared to return to practice Saturday."
+          },
+          {
+            "id": "espn_uta_1",
+            "name": "Darryn Peterson",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Peterson (adductor) will be re-evaluated in one week."
+          },
+          {
+            "id": "espn_uta_2",
             "name": "Lauri Markkanen",
             "pos": "F",
             "usage": 0.18,
@@ -2656,30 +2680,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Markkanen (calf) is listed as questionable for Saturday's game versus "
-          },
-          {
-            "id": "espn_uta_1",
-            "name": "Jusuf Nurkic",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Nurkic is questionable for Saturday's game against the Pacers due to a"
-          },
-          {
-            "id": "espn_uta_2",
-            "name": "Josh Green",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Green (ankle) was spotted participating in shooting drills during Tues"
           }
         ]
       },
@@ -7284,7 +7284,7 @@
         "id": "LIV",
         "name": "Liverpool",
         "zh_name": "利物浦",
-        "elo": 1800.3,
+        "elo": 1800.0,
         "xg_for": 2.34,
         "xg_against": 0.92,
         "tactical_style": "Direct Counter-Press (垂直反搶)",
@@ -8380,7 +8380,7 @@
         "id": "HUL",
         "name": "Hull City",
         "zh_name": "Hull City",
-        "elo": 1770.1,
+        "elo": 1770.0,
         "xg_for": 1.85,
         "xg_against": 1.25,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
