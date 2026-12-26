@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T00:49:27.180757+00:00",
+  "last_sync_at": "2026-12-26T01:52:20.839039+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -60,10 +60,10 @@
         "sport": "basketball",
         "start_time_tw": "12/26 09:00 (台北)",
         "day_tag": "今日",
-        "status": "12/25 - 8:00 PM EST",
+        "status": "6:36 - 2nd",
         "venue": "Target Center",
-        "market_line": "MIN -4.5 · O/U 223.5",
-        "market_home_prob": 68.5,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "MIN",
         "home_zh": "明尼蘇達灰狼",
         "home_record": "21-10",
@@ -1102,7 +1102,7 @@
         "id": "LAL",
         "name": "Los Angeles Lakers",
         "zh_name": "洛杉磯湖人",
-        "elo": 1629.8,
+        "elo": 1628.1,
         "off_rating": 115.6,
         "def_rating": 114.8,
         "pace": 99.1,
@@ -1809,7 +1809,7 @@
         "id": "PHI",
         "name": "Philadelphia 76ers",
         "zh_name": "費城 76 人",
-        "elo": 1595.3,
+        "elo": 1596.1,
         "off_rating": 118.7,
         "def_rating": 112.6,
         "pace": 99.0,
@@ -3885,34 +3885,34 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Jackson (illness) has been ruled out for Wednesday's game against the "
           },
           {
             "id": "espn_lac_1",
-            "name": "Keaton Wagler",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Head coach Tyronn Lue said that Wagler is day-to-day due to groin sore"
-          },
-          {
-            "id": "espn_lac_2",
             "name": "Darius Garland",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Garland (ankle) appeared to tweak his ankle during Wednesday's 114-109"
+          },
+          {
+            "id": "espn_lac_2",
+            "name": "Bradley Beal",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Beal (knee) will not be ready for the start of the regular season, NBA"
           }
         ]
       },
@@ -4015,7 +4015,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Post (ankle) has been ruled out for Wednesday's game against the Rapto"
+            "injury_note": "Post (ankle) is listed as out for Saturday's game versus the Clippers."
           },
           {
             "id": "espn_mem_1",
