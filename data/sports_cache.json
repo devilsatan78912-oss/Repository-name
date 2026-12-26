@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T02:42:25.348504+00:00",
+  "last_sync_at": "2026-12-26T03:40:16.132082+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -60,16 +60,16 @@
         "sport": "basketball",
         "start_time_tw": "12/26 09:00 (台北)",
         "day_tag": "今日",
-        "status": "4:23 - 3rd",
+        "status": "Final",
         "venue": "Target Center",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "MIN",
         "home_zh": "明尼蘇達灰狼",
-        "home_record": "21-10",
+        "home_record": "21-11",
         "away_id": "OKC",
         "away_zh": "奧克拉荷馬雷霆",
-        "away_record": "16-14"
+        "away_record": "17-14"
       },
       {
         "event_id": "401909101",
@@ -78,7 +78,7 @@
         "day_tag": "今日",
         "status": "12/25 - 10:30 PM EST",
         "venue": "Chase Center",
-        "market_line": "DEN -3.5 · O/U 236.5",
+        "market_line": "DEN -3.5 · O/U 235.5",
         "market_home_prob": 35.4,
         "home_id": "GSW",
         "home_zh": "金州勇士",
@@ -229,7 +229,7 @@
         "home_record": "22-8",
         "away_id": "OKC",
         "away_zh": "奧克拉荷馬雷霆",
-        "away_record": "16-14"
+        "away_record": "17-14"
       },
       {
         "event_id": "401910196",
@@ -674,7 +674,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "Coventry Building Society Arena",
-        "market_line": "CHE -155 · O/U 3.5",
+        "market_line": "CHE -155 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "COV",
         "home_zh": "Coventry City",
@@ -967,12 +967,12 @@
         "id": "OKC",
         "name": "Oklahoma City Thunder",
         "zh_name": "奧克拉荷馬雷霆",
-        "elo": 1560.7,
+        "elo": 1565.1,
         "off_rating": 119.5,
         "def_rating": 107.6,
         "pace": 100.8,
         "tactical_style": "Switch-Heavy Transition (壓迫轉換)",
-        "record": "16-14",
+        "record": "17-14",
         "recent_results": [
           "W",
           "W",
@@ -1102,7 +1102,7 @@
         "id": "LAL",
         "name": "Los Angeles Lakers",
         "zh_name": "洛杉磯湖人",
-        "elo": 1627.6,
+        "elo": 1627.5,
         "off_rating": 115.6,
         "def_rating": 114.8,
         "pace": 99.1,
@@ -1936,12 +1936,12 @@
         "id": "MIN",
         "name": "Minnesota Timberwolves",
         "zh_name": "明尼蘇達灰狼",
-        "elo": 1606.7,
+        "elo": 1602.0,
         "off_rating": 119.1,
         "def_rating": 112.2,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "21-10",
+        "record": "21-11",
         "recent_results": [
           "W",
           "L",
@@ -2023,6 +2023,18 @@
           },
           {
             "id": "espn_min_0",
+            "name": "Jaylen Clark",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Clark (hamstring) won't return to Friday's game versus the Thunder. He"
+          },
+          {
+            "id": "espn_min_1",
             "name": "Jonathan Kuminga",
             "pos": "F",
             "usage": 0.18,
@@ -2034,7 +2046,7 @@
             "injury_note": "Kuminga (foot/heel) has been ruled out for Friday's game against the T"
           },
           {
-            "id": "espn_min_1",
+            "id": "espn_min_2",
             "name": "Terrence Shannon Jr.",
             "pos": "G",
             "usage": 0.18,
@@ -2044,18 +2056,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Shannon (wrist) has been ruled out for Friday's game against Oklahoma "
-          },
-          {
-            "id": "espn_min_2",
-            "name": "Bones Hyland",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Hyland (right ankle sprain) is out for Friday's game against the Thund"
           }
         ]
       },
@@ -2785,18 +2785,6 @@
           },
           {
             "id": "espn_ind_0",
-            "name": "Braden Smith",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Smith (illness) is listed as questionable for Wednesday's game against"
-          },
-          {
-            "id": "espn_ind_1",
             "name": "Tyrese Haliburton",
             "pos": "G",
             "usage": 0.18,
@@ -2808,7 +2796,7 @@
             "injury_note": "Haliburton (hamstring) will be re-evaluated in approximately three wee"
           },
           {
-            "id": "espn_ind_2",
+            "id": "espn_ind_1",
             "name": "Quenton Jackson",
             "pos": "G",
             "usage": 0.18,
@@ -2818,6 +2806,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak "
+          },
+          {
+            "id": "espn_ind_2",
+            "name": "Ben Sheppard",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after un"
           }
         ]
       },
