@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T10:30:09.436892+00:00",
+  "last_sync_at": "2026-12-26T11:06:13.383641+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -642,7 +642,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "The MKM Stadium",
-        "market_line": "LIV -220 · O/U 3.5",
+        "market_line": "LIV -210 · O/U 3.5",
         "market_home_prob": 5.0,
         "home_id": "HUL",
         "home_zh": "Hull City",
