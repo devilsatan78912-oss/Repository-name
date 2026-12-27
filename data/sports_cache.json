@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-27T08:39:43.622713+00:00",
+  "last_sync_at": "2026-12-27T09:34:04.268276+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -286,7 +286,7 @@
         "day_tag": "明日",
         "status": "12/27 - 8:30 PM EST",
         "venue": "Chase Center",
-        "market_line": "MIN -1.5 · O/U 226.5",
+        "market_line": "MIN -1.5 · O/U 225.5",
         "market_home_prob": 43.6,
         "home_id": "GSW",
         "home_zh": "金州勇士",
@@ -578,7 +578,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "Old Trafford",
-        "market_line": "MAN +110 · O/U 2.5",
+        "market_line": "MAN +105 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "MAN",
         "home_zh": "Manchester United",
