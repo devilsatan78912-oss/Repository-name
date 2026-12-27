@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-27T20:29:38.515466+00:00",
+  "last_sync_at": "2026-12-27T21:07:29.045241+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -13,10 +13,10 @@
         "start_time_utc": "2026-12-27T20:30Z",
         "start_time_tw": "12/28 04:30 (台北)",
         "day_tag": "今日",
-        "status": "12/27 - 3:30 PM EST",
+        "status": "End of 1st",
         "venue": "Toyota Center (Houston)",
-        "market_line": "HOU -17.5 · O/U 218.5",
-        "market_home_prob": 95.0,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "HOU",
         "home_zh": "休士頓火箭",
         "home_record": "22-8",
@@ -66,7 +66,7 @@
         "day_tag": "今日",
         "status": "12/27 - 6:00 PM EST",
         "venue": "Madison Square Garden",
-        "market_line": "NY -10.5 · O/U 211.5",
+        "market_line": "NY -10.5 · O/U 212.5",
         "market_home_prob": 85.9,
         "home_id": "NYK",
         "home_zh": "紐約尼克",
@@ -134,8 +134,8 @@
         "day_tag": "今日",
         "status": "12/27 - 7:00 PM EST",
         "venue": "Frost Bank Center",
-        "market_line": "SA -4.5 · O/U 219.5",
-        "market_home_prob": 68.5,
+        "market_line": "SA -3.5 · O/U 218.5",
+        "market_home_prob": 64.6,
         "home_id": "SAS",
         "home_zh": "聖安東尼奧馬刺",
         "home_record": "27-6",
@@ -202,7 +202,7 @@
         "day_tag": "今日",
         "status": "12/27 - 9:00 PM EST",
         "venue": "crypto.com Arena",
-        "market_line": "LAL -2.5 · O/U 221.5",
+        "market_line": "LAL -2.5 · O/U 222.5",
         "market_home_prob": 60.6,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
@@ -629,16 +629,16 @@
         "start_time_utc": "2026-12-27T19:00Z",
         "start_time_tw": "12/28 03:00 (台北)",
         "day_tag": "今日",
-        "status": "72'",
+        "status": "FT",
         "venue": "Selhurst Park",
-        "market_line": "ARS -230 · O/U 2.5",
-        "market_home_prob": 5.0,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "CRY",
         "home_zh": "水晶宮",
-        "home_record": "3-3-10",
+        "home_record": "3-4-10",
         "away_id": "ARS",
         "away_zh": "兵工廠 (阿森納)",
-        "away_record": "11-4-1"
+        "away_record": "11-5-1"
       },
       {
         "event_id": "401879190",
@@ -1654,8 +1654,9 @@
             "usage": 0.2,
             "impact": 3.0,
             "vorp": 2.5,
-            "status": "Active",
-            "synergy": []
+            "status": "Questionable",
+            "synergy": [],
+            "injury_note": "Castle (biceps) is listed as questionable for Sunday's game against th"
           },
           {
             "id": "sas_5",
@@ -1674,10 +1675,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "McLaughlin (illness) has been downgraded to doubtful for Sunday's game"
+            "injury_note": "McLaughlin (illness) has been ruled out for Sunday's game against Atla"
           },
           {
             "id": "espn_sas_1",
@@ -1690,18 +1691,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound"
-          },
-          {
-            "id": "espn_sas_2",
-            "name": "Jayden Quaintance",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Quaintance (knee) has been ruled out for Tuesday's game against the Ca"
           }
         ]
       },
@@ -1888,6 +1877,18 @@
           },
           {
             "id": "espn_phi_0",
+            "name": "LeBron James",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "James (back) is available for Friday's game against the Lakers, Austin"
+          },
+          {
+            "id": "espn_phi_1",
             "name": "Ariel Hukporti",
             "pos": "C",
             "usage": 0.18,
@@ -2754,30 +2755,18 @@
           },
           {
             "id": "espn_ind_0",
-            "name": "Aaron Nesmith",
+            "name": "T.J. McConnell",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Nesmith registered 24 points (7-8 FG, 3-3 3Pt, 7-8 FT), three rebounds"
+            "injury_note": "McConnell (hamstring) is listed as questionable for Sunday's game agai"
           },
           {
             "id": "espn_ind_1",
-            "name": "Pascal Siakam",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Siakam (personal) has been ruled out for Sunday's game at Denver."
-          },
-          {
-            "id": "espn_ind_2",
             "name": "Johnny Furphy",
             "pos": "G",
             "usage": 0.18,
@@ -2786,7 +2775,19 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Furphy (knee) is available for Wednesday's game in Phoenix."
+            "injury_note": "Furphy (knee) is listed as questionable for Sunday's game against the "
+          },
+          {
+            "id": "espn_ind_2",
+            "name": "Aaron Nesmith",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Nesmith (ankle) has been ruled out for Sunday's game against the Nugge"
           }
         ]
       },
@@ -7144,11 +7145,11 @@
         "id": "ARS",
         "name": "Arsenal",
         "zh_name": "兵工廠 (阿森納)",
-        "elo": 1856.2,
+        "elo": 1850.6,
         "xg_for": 2.12,
         "xg_against": 0.86,
         "tactical_style": "Structured High Press (結構高壓逼搶)",
-        "record": "11-4-1",
+        "record": "11-5-1",
         "recent_results": [
           "W",
           "D",
@@ -8787,11 +8788,11 @@
         "id": "CRY",
         "name": "Crystal Palace",
         "zh_name": "水晶宮",
-        "elo": 1675.6,
+        "elo": 1679.6,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
-        "record": "3-3-10",
+        "record": "3-4-10",
         "recent_results": [
           "W",
           "L",
