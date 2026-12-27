@@ -596,10 +596,10 @@ class DailyPredictionTracker:
                 h_pre = g.get("home_pre_wr")
                 a_pre = g.get("away_pre_wr")
                 if h_pre is not None and a_pre is not None:
-                    diff = (h_pre - a_pre) * 2.6 + (0.06 if sport == "basketball" else 0.08)
+                    diff = (h_pre - a_pre) * 2.1 + (0.08 if sport == "basketball" else 0.10)
                 else:
                     diff = 0.08
-                p_home = 1.0 / (1.0 + math.exp(-max(-6.0, min(6.0, diff * 2.3))))
+                p_home = 1.0 / (1.0 + math.exp(-max(-3.0, min(3.0, diff))))
                 h_prob = round(p_home * 100.0, 1)
                 a_prob = round((1.0 - p_home) * 100.0, 1)
 
