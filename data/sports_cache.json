@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-26T23:32:56.135527+00:00",
+  "last_sync_at": "2026-12-27T00:47:03.112620+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -44,23 +44,23 @@
         "sport": "basketball",
         "start_time_tw": "12/27 06:00 (台北)",
         "day_tag": "今日",
-        "status": "8:02 - 3rd",
+        "status": "Final",
         "venue": "Delta Center",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "UTA",
         "home_zh": "猶他爵士",
-        "home_record": "8-23",
+        "home_record": "8-24",
         "away_id": "IND",
         "away_zh": "印第安納溜馬",
-        "away_record": "13-17"
+        "away_record": "14-17"
       },
       {
         "event_id": "401910190",
         "sport": "basketball",
         "start_time_tw": "12/27 07:00 (台北)",
         "day_tag": "今日",
-        "status": "59.1 - 1st",
+        "status": "3:00 - 3rd",
         "venue": "Barclays Center",
         "market_line": "",
         "market_home_prob": null,
@@ -76,10 +76,10 @@
         "sport": "basketball",
         "start_time_tw": "12/27 08:00 (台北)",
         "day_tag": "今日",
-        "status": "12/26 - 7:00 PM EST",
+        "status": "10:02 - 2nd",
         "venue": "Kia Center",
-        "market_line": "ORL -4.5 · O/U 215.5",
-        "market_home_prob": 68.5,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "ORL",
         "home_zh": "奧蘭多魔術",
         "home_record": "15-14",
@@ -126,7 +126,7 @@
         "day_tag": "今日",
         "status": "12/26 - 10:30 PM EST",
         "venue": "Intuit Dome",
-        "market_line": "MEM -9.5 · O/U 222.5",
+        "market_line": "MEM -9.5 · O/U 221.5",
         "market_home_prob": 16.3,
         "home_id": "LAC",
         "home_zh": "洛杉磯快艇",
@@ -229,7 +229,7 @@
         "home_record": "4-25",
         "away_id": "UTA",
         "away_zh": "猶他爵士",
-        "away_record": "8-23"
+        "away_record": "8-24"
       },
       {
         "event_id": "401910201",
@@ -277,7 +277,7 @@
         "home_record": "17-12",
         "away_id": "IND",
         "away_zh": "印第安納溜馬",
-        "away_record": "13-17"
+        "away_record": "14-17"
       },
       {
         "event_id": "401910204",
@@ -927,6 +927,18 @@
           },
           {
             "id": "espn_den_0",
+            "name": "Trevon Brazile",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Brazile (thumb) is out for Sunday's game against the Pacers."
+          },
+          {
+            "id": "espn_den_1",
             "name": "Rui Hachimura",
             "pos": "F",
             "usage": 0.18,
@@ -935,10 +947,10 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Hachimura (illness) has been ruled out for Friday's game against the W"
+            "injury_note": "Hachimura (illness) is listed as doubtful for Sunday's game against th"
           },
           {
-            "id": "espn_den_1",
+            "id": "espn_den_2",
             "name": "Spencer Jones",
             "pos": "F",
             "usage": 0.18,
@@ -948,18 +960,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Jones (thumb) has been ruled out for Friday's game against Golden Stat"
-          },
-          {
-            "id": "espn_den_2",
-            "name": "Trevon Brazile",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Brazile (thumb) has been ruled out for Friday's game against Golden St"
           }
         ]
       },
@@ -1002,11 +1002,12 @@
             "usage": 0.33,
             "impact": 7.8,
             "vorp": 6.0,
-            "status": "Active",
+            "status": "Out",
             "synergy": [
               "jdub",
               "holmgren"
-            ]
+            ],
+            "injury_note": "Gilgeous-Alexander (ankle) has been ruled out for Sunday's game agains"
           },
           {
             "id": "jdub",
@@ -1055,10 +1056,11 @@
             "usage": 0.16,
             "impact": 3.5,
             "vorp": 2.7,
-            "status": "Active",
+            "status": "Out",
             "synergy": [
               "sga"
-            ]
+            ],
+            "injury_note": "Hartenstein (back) has been ruled out for Sunday's game against the Ro"
           },
           {
             "id": "espn_okc_0",
@@ -1070,11 +1072,11 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Williams (illness) is out for Friday's game against the Timberwolves, "
+            "injury_note": "Williams (illness) won't play in Sunday's game against the Rockets."
           },
           {
             "id": "espn_okc_1",
-            "name": "Ajay Mitchell",
+            "name": "Alex Caruso",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
@@ -1082,19 +1084,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "The Thunder announced that Mitchell suffered a torn ACL and MCL in his"
-          },
-          {
-            "id": "espn_okc_2",
-            "name": "Thomas Sorber",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Sorber underwent an arthroscopic knee procedure Tuesday to address inf"
+            "injury_note": "Caruso is out for Sunday's game against the Rockets due to left ankle "
           }
         ]
       },
@@ -2549,12 +2539,12 @@
         "id": "UTA",
         "name": "Utah Jazz",
         "zh_name": "猶他爵士",
-        "elo": 1467.7,
+        "elo": 1465.0,
         "off_rating": 114.7,
         "def_rating": 115.8,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "8-23",
+        "record": "8-24",
         "recent_results": [
           "W",
           "L",
@@ -2676,12 +2666,12 @@
         "id": "IND",
         "name": "Indiana Pacers",
         "zh_name": "印第安納溜馬",
-        "elo": 1527.3,
+        "elo": 1533.5,
         "off_rating": 116.5,
         "def_rating": 114.3,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "13-17",
+        "record": "14-17",
         "recent_results": [
           "W",
           "L",
@@ -3362,15 +3352,15 @@
           },
           {
             "id": "espn_chi_0",
-            "name": "Noa Essengue",
+            "name": "Jalen Smith",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Essengue (hip) has been upgraded to probable for Saturday's game again"
+            "injury_note": "Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago"
           },
           {
             "id": "espn_chi_1",
@@ -3383,18 +3373,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Williams (hamstring) has been ruled out for Saturday's game against De"
-          },
-          {
-            "id": "espn_chi_2",
-            "name": "Caleb Wilson",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Wilson (hand) has been upgraded to probable for Saturday's game agains"
           }
         ]
       },
@@ -3623,10 +3601,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Lawal (ankle) has been downgraded to doubtful for Saturday's game agai"
+            "injury_note": "Lawal (ankle) is out for Saturday's game against the Suns."
           },
           {
             "id": "espn_dal_1",
@@ -3733,18 +3711,6 @@
           },
           {
             "id": "espn_phx_0",
-            "name": "Collin Gillespie",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Gillespie (ankle) is questionable for Saturday's game against the Mave"
-          },
-          {
-            "id": "espn_phx_1",
             "name": "Dillon Brooks",
             "pos": "F",
             "usage": 0.18,
@@ -3756,7 +3722,7 @@
             "injury_note": "Brooks remains week-to-week in his recovery from a left knee strain, H"
           },
           {
-            "id": "espn_phx_2",
+            "id": "espn_phx_1",
             "name": "Koa Peat",
             "pos": "F",
             "usage": 0.18,
@@ -3766,6 +3732,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Peat (ankle) remains week-to-week in his recover from a left ankle bon"
+          },
+          {
+            "id": "espn_phx_2",
+            "name": "Mark Williams",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Williams underwent surgery Thursday to repair a torn labrum in his lef"
           }
         ]
       },
