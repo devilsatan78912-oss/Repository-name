@@ -1321,7 +1321,12 @@ class SportsDataFetcher:
                             h_zh = ZH_TEAM_NAMES.get(sport, {}).get(h_id) or h["team"]["displayName"]
                             a_zh = ZH_TEAM_NAMES.get(sport, {}).get(a_id) or a["team"]["displayName"]
 
-                            date_iso = (ev.get("date") or "")[:10] or f"{day_str[:4]}-{day_str[4:6]}-{day_str[6:]}"
+                            raw_ev_dt = ev.get("date") or ""
+                            try:
+                                ev_tw = datetime.fromisoformat(raw_ev_dt.replace("Z", "+00:00")).astimezone(tw_tz)
+                                date_iso = ev_tw.date().isoformat()
+                            except Exception:
+                                date_iso = raw_ev_dt[:10] or f"{day_str[:4]}-{day_str[4:6]}-{day_str[6:]}"
                             is_draw = h_score == a_score
                             h_won = h_score > a_score
                             h_rec_str = ((h.get("records") or [{}])[0]).get("summary", "")

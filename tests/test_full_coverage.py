@@ -198,26 +198,62 @@ def test_knowledge_vault_statistical_brake_and_shadow_mode(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# 7. Daily Tracker: Parlay Selection, Immutability & Zero-Duplicate Grading
+# 7. Daily Tracker: Strict Single-Date Immutable Parlay Lock & Zero Substitution
 # ---------------------------------------------------------------------------
 def test_daily_tracker_parlay_immutability_and_zero_duplicates(tmp_path):
     db_file = tmp_path / "test_daily.db"
     v = KnowledgeVault(db_path=db_file)
-    t = DailyPredictionTracker(db_path=db_file)
+    t = DailyPredictionTracker(db_path=db_file, snapshot_path=tmp_path / "test_locked.json")
     local_fetcher = SportsDataFetcher(blocking_startup_sync=False)
     engine = SportsMathEngine()
 
-    board = t.generate_tomorrow_board("basketball", local_fetcher, engine, v)
-    assert "parlay_3leg" in board
-    legs = board["parlay_3leg"]["legs"]
-    if len(legs) >= 2:
-        # Verify legs are sorted from highest tier/prob downward
-        ranks = [(t.GRADE_RANK[l["tier"]], l["pick_prob"]) for l in legs]
-        assert ranks == sorted(ranks, reverse=True)
+    # Construct a controlled 5-game single-date NBA slate on a future date
+    fake_games = [
+        {"event_id": "990001", "sport": "basketball", "start_time_tw": "12/29 08:00 (台北)", "day_tag": "12/29", "status": "Scheduled", "venue": "TD Garden", "market_line": "BOS -8.5", "market_home_prob": 75.0, "home_id": "BOS", "home_zh": "波士頓塞爾提克", "home_record": "24-7", "away_id": "LAL", "away_zh": "洛杉磯湖人", "away_record": "18-13"},
+        {"event_id": "990002", "sport": "basketball", "start_time_tw": "12/29 09:00 (台北)", "day_tag": "12/29", "status": "Scheduled", "venue": "Paycom Center", "market_line": "OKC -7.5", "market_home_prob": 72.0, "home_id": "OKC", "home_zh": "奧克拉荷馬雷霆", "home_record": "25-6", "away_id": "GSW", "away_zh": "金州勇士", "away_record": "19-12"},
+        {"event_id": "990003", "sport": "basketball", "start_time_tw": "12/29 10:00 (台北)", "day_tag": "12/29", "status": "Scheduled", "venue": "Ball Arena", "market_line": "DEN -5.5", "market_home_prob": 66.0, "home_id": "DEN", "home_zh": "丹佛金塊", "home_record": "20-11", "away_id": "MIL", "away_zh": "密爾瓦基公鹿", "away_record": "19-12"},
+        {"event_id": "990004", "sport": "basketball", "start_time_tw": "12/29 11:00 (台北)", "day_tag": "12/29", "status": "Scheduled", "venue": "Chase Center", "market_line": "GSW -1.5", "market_home_prob": 52.0, "home_id": "GSW", "home_zh": "金州勇士", "home_record": "19-12", "away_id": "LAL", "away_zh": "洛杉磯湖人", "away_record": "18-13"},
+    ]
+    local_fetcher._live_schedules["basketball"] = list(fake_games)
+    local_fetcher._schedule_synced_at["basketball"] = __import__("datetime").datetime.now(__import__("datetime").timezone.utc)
+
+    # First run: locks exact 3 legs for 2026-12-29
+    board1 = t.generate_tomorrow_board("basketball", local_fetcher, engine, v)
+    legs1 = board1["parlay_3leg"]["legs"]
+    assert len(legs1) == 3
+    locked_ids = [l["event_id"] for l in legs1]
+    assert len({l["game_date"] for l in legs1}) == 1, "Parlay must NEVER mix two different dates!"
+
+    # Simulate Leg 1 finishing (becomes Final and drops out of upcoming schedule!)
+    local_fetcher._live_schedules["basketball"] = [
+        dict(fake_games[0], status="Final"),
+        fake_games[1],
+        fake_games[2],
+        fake_games[3],
+    ]
+    board2 = t.generate_tomorrow_board("basketball", local_fetcher, engine, v)
+    legs2 = board2["parlay_3leg"]["legs"]
+    assert [l["event_id"] for l in legs2] == locked_ids, "Locked 3-leg parlay MUST NEVER substitute a 4th game!"
 
     g1 = t.auto_grade_yesterday("basketball", local_fetcher, engine, v, force_refresh=False)
     g2 = t.auto_grade_yesterday("basketball", local_fetcher, engine, v, force_refresh=False)
     assert g1["summary"]["total_graded"] == g2["summary"]["total_graded"]
+
+
+def test_cross_sport_isolation_no_baseball_in_basketball(client):
+    mlb_only_names = ["道奇", "洋基", "費城人", "太空人", "洛磯", "釀酒人", "雙城", "大都會", "藍鳥", "馬林魚", "紅襪", "老虎"]
+    endpoints = [
+        "/api/teams?sport=basketball",
+        "/api/schedule?sport=basketball",
+        "/api/daily/tomorrow?sport=basketball",
+        "/api/daily/grading?sport=basketball",
+        "/api/backtest?sport=basketball&days=30",
+        "/api/vault?sport=basketball",
+    ]
+    for ep in endpoints:
+        txt = client.get(ep).text
+        for mlb_name in mlb_only_names:
+            assert mlb_name not in txt, f"Baseball team '{mlb_name}' leaked into Basketball endpoint {ep}!"
 
 
 # ---------------------------------------------------------------------------

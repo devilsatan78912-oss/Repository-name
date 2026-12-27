@@ -1,5 +1,6 @@
 const state = {
   sport: "basketball",
+  sportSwitchSeq: 0,
   teams: [],
   meta: null,
   lastPrediction: null,
@@ -295,17 +296,21 @@ function initCyberParticleCanvas() {
   tick();
 }
 
-async function loadTeamsForSport(sport) {
+async function loadTeamsForSport(sport, seq = null) {
   const [data, schedData] = await Promise.all([
     api(`/api/teams?sport=${sport}`),
     api(`/api/schedule?sport=${sport}`),
   ]);
+  // Prevent cross-sport race condition if user switches Basketball <-> Baseball rapidly
+  if (seq !== null && seq !== state.sportSwitchSeq) return false;
+  if (sport !== state.sport) return false;
+
   state.teams = data.teams;
   const homeSel = document.getElementById("home-select");
   const awaySel = document.getElementById("away-select");
 
   const opts = state.teams
-    .map((t) => `<option value="${t.id}">${t.zh_name} (${t.name}) · ${t.record}</option>`)
+    .map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.zh_name)} (${escapeHtml(t.name)}) · ${escapeHtml(t.record)}</option>`)
     .join("");
   homeSel.innerHTML = opts;
   awaySel.innerHTML = opts;
@@ -326,6 +331,7 @@ async function loadTeamsForSport(sport) {
     document.getElementById("sport-meta-line").textContent =
       `基礎模型：${sportInfo.base_model} ｜ 核心場館參數：${sportInfo.key_venue_factors.join("、")} ｜ 球員指標：${sportInfo.impact_metric}`;
   }
+  return true;
 }
 
 function renderLiveSchedule(schedData) {
@@ -574,7 +580,9 @@ async function recordManualOutcome(actualHomeWin) {
 // Tomorrow Predictions & Auto 3-Leg Parlay Tab
 // ---------------------------------------------------------------------------
 async function loadTomorrowBoard() {
-  const data = await api(`/api/daily/tomorrow?sport=${state.sport}`);
+  const reqSport = state.sport;
+  const data = await api(`/api/daily/tomorrow?sport=${reqSport}`);
+  if (reqSport !== state.sport) return;
   const parlay = data.parlay_3leg;
 
   document.getElementById("parlay-strategy-note").textContent = parlay.strategy_note;
@@ -637,10 +645,12 @@ async function loadTomorrowBoard() {
 // Daily Auto-Grading Tab (Yesterday's Results & History)
 // ---------------------------------------------------------------------------
 async function loadDailyGrading(forceSync = false) {
+  const reqSport = state.sport;
   const url = forceSync
-    ? `/api/daily/sync-grade?sport=${state.sport}`
-    : `/api/daily/grading?sport=${state.sport}`;
+    ? `/api/daily/sync-grade?sport=${reqSport}`
+    : `/api/daily/grading?sport=${reqSport}`;
   const data = await api(url, forceSync ? { method: "POST" } : {});
+  if (reqSport !== state.sport) return;
   const s = data.summary;
 
   document.getElementById("grading-meta").textContent =
@@ -661,18 +671,24 @@ async function loadDailyGrading(forceSync = false) {
   const pGrid = document.getElementById("yesterday-parlay-grid");
   pGrid.innerHTML =
     (data.yesterday_parlay || [])
-      .map(
-        (r, idx) => `
+      .map((r, idx) => {
+        const isGraded = r.status === "graded" && r.is_hit !== null && r.is_hit !== undefined;
+        const badgeCls = !isGraded ? "st-Questionable" : r.is_hit ? "st-Active" : "st-Out";
+        const badgeTxt = !isGraded ? "⏳ 等待完賽" : r.is_hit ? "✅ 過關" : "❌ 倒關";
+        const scoreTxt = isGraded
+          ? `ESPN 真實比分：<strong>${escapeHtml(r.final_score || "-")}</strong>（實際勝方：${escapeHtml(r.actual_winner_zh || "-")}）`
+          : `賽前已鎖定此關（開賽時間：${escapeHtml(r.start_time_tw || r.game_date)}，絕不遞補更換）`;
+        return `
       <div class="parlay-leg leg-${r.tier}">
         <div class="leg-head">
-          <span>第 ${idx + 1} 關 · ${r.game_date}</span>
-          <span class="status-tag ${r.is_hit ? "st-Active" : "st-Out"}">${r.is_hit ? "✅ 過關" : "❌ 倒關"}</span>
+          <span>第 ${idx + 1} 關 · ${escapeHtml(r.game_date)}</span>
+          <span class="status-tag ${badgeCls}">${badgeTxt}</span>
         </div>
-        <div class="leg-pick">賽前預測：${r.pick_team_zh} (${r.pick_prob}% · ${r.tier} 級)</div>
-        <div class="leg-match">主：${r.home_zh} vs 客：${r.away_zh}</div>
-        <div class="leg-reason">ESPN 真實比分：<strong>${r.final_score}</strong>（實際勝方：${r.actual_winner_zh}）</div>
-      </div>`
-      )
+        <div class="leg-pick">賽前預測：${escapeHtml(r.pick_team_zh)} (${r.pick_prob}% · ${r.tier} 級)</div>
+        <div class="leg-match">主：${escapeHtml(r.home_zh)} vs 客：${escapeHtml(r.away_zh)}</div>
+        <div class="leg-reason">${scoreTxt}</div>
+      </div>`;
+      })
       .join("") || `<div class="muted-sm">尚無昨日串關紀錄。</div>`;
 
   document.getElementById("grading-records-body").innerHTML =
@@ -697,8 +713,10 @@ async function loadDailyGrading(forceSync = false) {
 // Backtest Tab
 // ---------------------------------------------------------------------------
 async function loadBacktest() {
+  const reqSport = state.sport;
   const days = document.getElementById("backtest-days").value;
-  const data = await api(`/api/backtest?sport=${state.sport}&days=${days}`);
+  const data = await api(`/api/backtest?sport=${reqSport}&days=${days}`);
+  if (reqSport !== state.sport) return;
   const m = data.metrics;
 
   const srcBadge = document.getElementById("backtest-source-badge");
@@ -776,18 +794,18 @@ function renderMatchupGraphSVG(nodes, edges, homeName, awayName) {
     return;
   }
 
-  const W = 540, H = 228;
+  const W = 580, H = 228;
   const homeNodes = nodes.filter((n) => n.team === "home");
   const awayNodes = nodes.filter((n) => n.team === "away");
   const pos = {};
 
   homeNodes.forEach((n, i) => {
     const y = 38 + i * ((H - 60) / Math.max(1, homeNodes.length - 1));
-    pos[n.id] = { x: 142, y, ...n };
+    pos[n.id] = { x: 162, y, ...n };
   });
   awayNodes.forEach((n, i) => {
     const y = 38 + i * ((H - 60) / Math.max(1, awayNodes.length - 1));
-    pos[n.id] = { x: W - 142, y, ...n };
+    pos[n.id] = { x: W - 162, y, ...n };
   });
 
   const edgeSvg = edges
@@ -835,8 +853,8 @@ function renderMatchupGraphSVG(nodes, edges, homeName, awayName) {
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff00aa" />
         </marker>
       </defs>
-      <text x="142" y="16" fill="#00f5ff" font-size="11" font-weight="700" text-anchor="middle">主：${escapeHtml(homeName)}</text>
-      <text x="${W - 142}" y="16" fill="#ff00aa" font-size="11" font-weight="700" text-anchor="middle">客：${escapeHtml(awayName)}</text>
+      <text x="162" y="16" fill="#00f5ff" font-size="11" font-weight="700" text-anchor="middle">主：${escapeHtml(homeName)}</text>
+      <text x="${W - 162}" y="16" fill="#ff00aa" font-size="11" font-weight="700" text-anchor="middle">客：${escapeHtml(awayName)}</text>
       ${edgeSvg}
       ${nodeSvg}
     </svg>
@@ -880,10 +898,13 @@ function renderCalibrationSVG(bins) {
 // Knowledge Vault Tab
 // ---------------------------------------------------------------------------
 async function loadVault() {
-  const v = await api("/api/vault");
+  // Strictly filter Knowledge Vault by currently selected sport so baseball teams NEVER appear under basketball!
+  const reqSport = state.sport;
+  const v = await api(`/api/vault?sport=${reqSport}`);
+  if (reqSport !== state.sport) return;
   const dbEl = document.getElementById("vault-db-backend");
   if (dbEl && v.db_backend) {
-    dbEl.textContent = `儲存引擎：${v.db_backend.label} ｜ 壓縮：${v.compression}`;
+    dbEl.textContent = `目前篩選運動：${reqSport.toUpperCase()} ｜ 儲存引擎：${v.db_backend.label}`;
   }
 
   document.getElementById("vault-kpis").innerHTML = `
@@ -1013,14 +1034,17 @@ async function runVaultDistill() {
 // Events & Initialization
 // ---------------------------------------------------------------------------
 function bindEvents() {
-  // Sport switcher
+  // Sport switcher (with race-condition guard so slow responses never overwrite new sport)
   document.querySelectorAll(".sport-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       document.querySelectorAll(".sport-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.sport = btn.dataset.sport;
-      await loadTeamsForSport(state.sport);
+      const seq = ++state.sportSwitchSeq;
+      const ok = await loadTeamsForSport(state.sport, seq);
+      if (!ok || seq !== state.sportSwitchSeq) return;
       await runPrediction();
+      if (seq !== state.sportSwitchSeq) return;
       if (document.getElementById("tab-tomorrow").classList.contains("active")) {
         await loadTomorrowBoard();
       }
@@ -1029,6 +1053,9 @@ function bindEvents() {
       }
       if (document.getElementById("tab-backtest").classList.contains("active")) {
         await loadBacktest();
+      }
+      if (document.getElementById("tab-vault").classList.contains("active")) {
+        await loadVault();
       }
     });
   });

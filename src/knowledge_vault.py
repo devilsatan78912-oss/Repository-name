@@ -507,6 +507,7 @@ class KnowledgeVault:
                 }
             )
 
+        brake_sports = [sport.lower()] if sport else ["basketball", "baseball", "soccer"]
         brake_status = [
             {
                 "sport": sp,
@@ -515,7 +516,7 @@ class KnowledgeVault:
                 "unlocked": sport_counts[sp] >= MIN_SAMPLES_FOR_ADAPTATION,
                 "lr_decay": round(1.0 / math.sqrt(max(1.0, sport_counts[sp] / float(MIN_SAMPLES_FOR_ADAPTATION))), 3),
             }
-            for sp in ("basketball", "baseball", "soccer")
+            for sp in brake_sports
         ]
 
         return {
