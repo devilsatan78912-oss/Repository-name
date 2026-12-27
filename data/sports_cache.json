@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-27T12:03:20.681529+00:00",
+  "last_sync_at": "2026-12-27T13:24:38.450148+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -10,6 +10,7 @@
       {
         "event_id": "401910187",
         "sport": "basketball",
+        "start_time_utc": "2026-12-26T18:00Z",
         "start_time_tw": "12/27 02:00 (台北)",
         "day_tag": "今日",
         "status": "Final",
@@ -26,6 +27,7 @@
       {
         "event_id": "401910188",
         "sport": "basketball",
+        "start_time_utc": "2026-12-26T20:30Z",
         "start_time_tw": "12/27 04:30 (台北)",
         "day_tag": "今日",
         "status": "Final",
@@ -42,6 +44,7 @@
       {
         "event_id": "401910189",
         "sport": "basketball",
+        "start_time_utc": "2026-12-26T22:00Z",
         "start_time_tw": "12/27 06:00 (台北)",
         "day_tag": "今日",
         "status": "Final",
@@ -58,6 +61,7 @@
       {
         "event_id": "401910190",
         "sport": "basketball",
+        "start_time_utc": "2026-12-26T23:00Z",
         "start_time_tw": "12/27 07:00 (台北)",
         "day_tag": "今日",
         "status": "Final",
@@ -74,6 +78,7 @@
       {
         "event_id": "401910191",
         "sport": "basketball",
+        "start_time_utc": "2026-12-27T00:00Z",
         "start_time_tw": "12/27 08:00 (台北)",
         "day_tag": "今日",
         "status": "Final",
@@ -90,6 +95,7 @@
       {
         "event_id": "401910192",
         "sport": "basketball",
+        "start_time_utc": "2026-12-27T01:00Z",
         "start_time_tw": "12/27 09:00 (台北)",
         "day_tag": "今日",
         "status": "Final",
@@ -106,6 +112,7 @@
       {
         "event_id": "401910193",
         "sport": "basketball",
+        "start_time_utc": "2026-12-27T01:00Z",
         "start_time_tw": "12/27 09:00 (台北)",
         "day_tag": "今日",
         "status": "Final",
@@ -122,6 +129,7 @@
       {
         "event_id": "401910194",
         "sport": "basketball",
+        "start_time_utc": "2026-12-27T03:30Z",
         "start_time_tw": "12/27 11:30 (台北)",
         "day_tag": "今日",
         "status": "Final",
@@ -138,6 +146,7 @@
       {
         "event_id": "401910195",
         "sport": "basketball",
+        "start_time_utc": "2026-12-27T20:30Z",
         "start_time_tw": "12/28 04:30 (台北)",
         "day_tag": "明日",
         "status": "12/27 - 3:30 PM EST",
@@ -154,6 +163,7 @@
       {
         "event_id": "401910196",
         "sport": "basketball",
+        "start_time_utc": "2026-12-27T23:00Z",
         "start_time_tw": "12/28 07:00 (台北)",
         "day_tag": "明日",
         "status": "12/27 - 6:00 PM EST",
@@ -170,6 +180,7 @@
       {
         "event_id": "401910197",
         "sport": "basketball",
+        "start_time_utc": "2026-12-27T23:00Z",
         "start_time_tw": "12/28 07:00 (台北)",
         "day_tag": "明日",
         "status": "12/27 - 6:00 PM EST",
@@ -186,6 +197,7 @@
       {
         "event_id": "401910198",
         "sport": "basketball",
+        "start_time_utc": "2026-12-27T23:00Z",
         "start_time_tw": "12/28 07:00 (台北)",
         "day_tag": "明日",
         "status": "12/27 - 6:00 PM EST",
@@ -202,6 +214,7 @@
       {
         "event_id": "401910199",
         "sport": "basketball",
+        "start_time_utc": "2026-12-27T23:00Z",
         "start_time_tw": "12/28 07:00 (台北)",
         "day_tag": "明日",
         "status": "12/27 - 6:00 PM EST",
@@ -218,11 +231,12 @@
       {
         "event_id": "401910200",
         "sport": "basketball",
+        "start_time_utc": "2026-12-27T23:00Z",
         "start_time_tw": "12/28 07:00 (台北)",
         "day_tag": "明日",
         "status": "12/27 - 6:00 PM EST",
         "venue": "Golden 1 Center",
-        "market_line": "UTAH -2.5 · O/U 234.5",
+        "market_line": "UTAH -2.5 · O/U 233.5",
         "market_home_prob": 39.4,
         "home_id": "SAC",
         "home_zh": "沙加緬度國王",
@@ -234,6 +248,7 @@
       {
         "event_id": "401910201",
         "sport": "basketball",
+        "start_time_utc": "2026-12-28T00:00Z",
         "start_time_tw": "12/28 08:00 (台北)",
         "day_tag": "明日",
         "status": "12/27 - 7:00 PM EST",
@@ -250,11 +265,12 @@
       {
         "event_id": "401910202",
         "sport": "basketball",
+        "start_time_utc": "2026-12-28T00:00Z",
         "start_time_tw": "12/28 08:00 (台北)",
         "day_tag": "明日",
         "status": "12/27 - 7:00 PM EST",
         "venue": "Frost Bank Center",
-        "market_line": "SA -5.5 · O/U 220.5",
+        "market_line": "SA -5.5 · O/U 221.5",
         "market_home_prob": 72.1,
         "home_id": "SAS",
         "home_zh": "聖安東尼奧馬刺",
@@ -266,6 +282,7 @@
       {
         "event_id": "401910203",
         "sport": "basketball",
+        "start_time_utc": "2026-12-28T01:00Z",
         "start_time_tw": "12/28 09:00 (台北)",
         "day_tag": "明日",
         "status": "12/27 - 8:00 PM EST",
@@ -282,6 +299,7 @@
       {
         "event_id": "401910204",
         "sport": "basketball",
+        "start_time_utc": "2026-12-28T01:30Z",
         "start_time_tw": "12/28 09:30 (台北)",
         "day_tag": "明日",
         "status": "12/27 - 8:30 PM EST",
@@ -300,6 +318,7 @@
       {
         "event_id": "401917876",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T05:00Z",
         "start_time_tw": "02/19 13:00 (台北)",
         "day_tag": "2/19",
         "status": "TBD",
@@ -316,6 +335,7 @@
       {
         "event_id": "401917883",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T18:05Z",
         "start_time_tw": "02/20 02:05 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 1:05 PM EST",
@@ -332,6 +352,7 @@
       {
         "event_id": "401917885",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T18:05Z",
         "start_time_tw": "02/20 02:05 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 1:05 PM EST",
@@ -348,6 +369,7 @@
       {
         "event_id": "401917886",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T18:05Z",
         "start_time_tw": "02/20 02:05 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 1:05 PM EST",
@@ -364,6 +386,7 @@
       {
         "event_id": "401917890",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T18:07Z",
         "start_time_tw": "02/20 02:07 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 1:07 PM EST",
@@ -380,6 +403,7 @@
       {
         "event_id": "401917888",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T18:10Z",
         "start_time_tw": "02/20 02:10 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 1:10 PM EST",
@@ -396,6 +420,7 @@
       {
         "event_id": "401917889",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T18:10Z",
         "start_time_tw": "02/20 02:10 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 1:10 PM EST",
@@ -412,6 +437,7 @@
       {
         "event_id": "401917882",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T19:35Z",
         "start_time_tw": "02/20 03:35 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 2:35 PM EST",
@@ -428,6 +454,7 @@
       {
         "event_id": "401917879",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T20:05Z",
         "start_time_tw": "02/20 04:05 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 3:05 PM EST",
@@ -444,6 +471,7 @@
       {
         "event_id": "401917881",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T20:05Z",
         "start_time_tw": "02/20 04:05 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 3:05 PM EST",
@@ -460,6 +488,7 @@
       {
         "event_id": "401917887",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T20:05Z",
         "start_time_tw": "02/20 04:05 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 3:05 PM EST",
@@ -476,6 +505,7 @@
       {
         "event_id": "401917877",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T20:10Z",
         "start_time_tw": "02/20 04:10 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 3:10 PM EST",
@@ -492,6 +522,7 @@
       {
         "event_id": "401917880",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T20:10Z",
         "start_time_tw": "02/20 04:10 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 3:10 PM EST",
@@ -508,6 +539,7 @@
       {
         "event_id": "401917891",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T20:10Z",
         "start_time_tw": "02/20 04:10 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 3:10 PM EST",
@@ -524,6 +556,7 @@
       {
         "event_id": "401917878",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T23:05Z",
         "start_time_tw": "02/20 07:05 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 6:05 PM EST",
@@ -540,6 +573,7 @@
       {
         "event_id": "401917884",
         "sport": "baseball",
+        "start_time_utc": "2027-02-19T23:05Z",
         "start_time_tw": "02/20 07:05 (台北)",
         "day_tag": "2/20",
         "status": "2/19 - 6:05 PM EST",
@@ -558,6 +592,7 @@
       {
         "event_id": "401878736",
         "sport": "soccer",
+        "start_time_utc": "2026-12-27T14:00Z",
         "start_time_tw": "12/27 22:00 (台北)",
         "day_tag": "今日",
         "status": "Scheduled",
@@ -574,6 +609,7 @@
       {
         "event_id": "401879195",
         "sport": "soccer",
+        "start_time_utc": "2026-12-27T16:30Z",
         "start_time_tw": "12/28 00:30 (台北)",
         "day_tag": "明日",
         "status": "Scheduled",
@@ -590,6 +626,7 @@
       {
         "event_id": "401878735",
         "sport": "soccer",
+        "start_time_utc": "2026-12-27T19:00Z",
         "start_time_tw": "12/28 03:00 (台北)",
         "day_tag": "明日",
         "status": "Scheduled",
