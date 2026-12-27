@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-27T11:07:02.085095+00:00",
+  "last_sync_at": "2026-12-27T12:03:20.681529+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -142,7 +142,7 @@
         "day_tag": "明日",
         "status": "12/27 - 3:30 PM EST",
         "venue": "Toyota Center (Houston)",
-        "market_line": "HOU -16.5 · O/U 218.5",
+        "market_line": "HOU -16.5 · O/U 219.5",
         "market_home_prob": 94.5,
         "home_id": "HOU",
         "home_zh": "休士頓火箭",
@@ -190,7 +190,7 @@
         "day_tag": "明日",
         "status": "12/27 - 6:00 PM EST",
         "venue": "Madison Square Garden",
-        "market_line": "NY -11.5 · O/U 213.5",
+        "market_line": "NY -11.5 · O/U 212.5",
         "market_home_prob": 87.9,
         "home_id": "NYK",
         "home_zh": "紐約尼克",
