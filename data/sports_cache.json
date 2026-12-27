@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-27T23:02:19.201907+00:00",
+  "last_sync_at": "2026-12-27T23:59:44.609440+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -30,10 +30,10 @@
         "start_time_utc": "2026-12-27T23:00Z",
         "start_time_tw": "12/28 07:00 (台北)",
         "day_tag": "今日",
-        "status": "12/27 - 6:00 PM EST",
+        "status": "3:57 - 2nd",
         "venue": "Rocket Arena",
-        "market_line": "CLE -10.5 · O/U 228.5",
-        "market_home_prob": 85.9,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "CLE",
         "home_zh": "克里夫蘭騎士",
         "home_record": "14-17",
@@ -47,10 +47,10 @@
         "start_time_utc": "2026-12-27T23:00Z",
         "start_time_tw": "12/28 07:00 (台北)",
         "day_tag": "今日",
-        "status": "12/27 - 6:00 PM EST",
+        "status": "4:06 - 2nd",
         "venue": "Kaseya Center",
-        "market_line": "MIA -10.5 · O/U 216.5",
-        "market_home_prob": 85.9,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "MIA",
         "home_zh": "邁阿密熱火",
         "home_record": "20-11",
@@ -64,10 +64,10 @@
         "start_time_utc": "2026-12-27T23:00Z",
         "start_time_tw": "12/28 07:00 (台北)",
         "day_tag": "今日",
-        "status": "12/27 - 6:00 PM EST",
+        "status": "5:51 - 2nd",
         "venue": "Madison Square Garden",
-        "market_line": "NY -11.5 · O/U 212.5",
-        "market_home_prob": 87.9,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "NYK",
         "home_zh": "紐約尼克",
         "home_record": "15-16",
@@ -81,10 +81,10 @@
         "start_time_utc": "2026-12-27T23:00Z",
         "start_time_tw": "12/28 07:00 (台北)",
         "day_tag": "今日",
-        "status": "12/27 - 6:00 PM EST",
+        "status": "4:58 - 2nd",
         "venue": "Kia Center",
-        "market_line": "ORL -8.5 · O/U 222.5",
-        "market_home_prob": 81.2,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "ORL",
         "home_zh": "奧蘭多魔術",
         "home_record": "16-14",
@@ -98,10 +98,10 @@
         "start_time_utc": "2026-12-27T23:00Z",
         "start_time_tw": "12/28 07:00 (台北)",
         "day_tag": "今日",
-        "status": "12/27 - 6:00 PM EST",
+        "status": "3:03 - 2nd",
         "venue": "Golden 1 Center",
-        "market_line": "UTAH -3.5 · O/U 234.5",
-        "market_home_prob": 35.4,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "SAC",
         "home_zh": "沙加緬度國王",
         "home_record": "4-25",
@@ -134,8 +134,8 @@
         "day_tag": "今日",
         "status": "12/27 - 7:00 PM EST",
         "venue": "Frost Bank Center",
-        "market_line": "SA -3.5 · O/U 217.5",
-        "market_home_prob": 64.6,
+        "market_line": "SA -5.5 · O/U 218.5",
+        "market_home_prob": 72.1,
         "home_id": "SAS",
         "home_zh": "聖安東尼奧馬刺",
         "home_record": "27-6",
@@ -151,8 +151,8 @@
         "day_tag": "今日",
         "status": "12/27 - 8:00 PM EST",
         "venue": "Ball Arena",
-        "market_line": "DEN -12.5 · O/U 231.5",
-        "market_home_prob": 89.6,
+        "market_line": "DEN -11.5 · O/U 231.5",
+        "market_home_prob": 87.9,
         "home_id": "DEN",
         "home_zh": "丹佛金塊",
         "home_record": "17-12",
@@ -168,8 +168,8 @@
         "day_tag": "今日",
         "status": "12/27 - 8:30 PM EST",
         "venue": "Chase Center",
-        "market_line": "MIN -1.5 · O/U 230.5",
-        "market_home_prob": 43.6,
+        "market_line": "GS -1.5 · O/U 229.5",
+        "market_home_prob": 56.4,
         "home_id": "GSW",
         "home_zh": "金州勇士",
         "home_record": "15-16",
@@ -903,6 +903,18 @@
           },
           {
             "id": "espn_den_0",
+            "name": "Rui Hachimura",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Hachimura (illness) is out for Sunday's game against the Pacers, Vic L"
+          },
+          {
+            "id": "espn_den_1",
             "name": "Spencer Jones",
             "pos": "F",
             "usage": 0.18,
@@ -914,7 +926,7 @@
             "injury_note": "Jones (thumb) has been ruled out for Sunday's game against Indiana."
           },
           {
-            "id": "espn_den_1",
+            "id": "espn_den_2",
             "name": "Trevon Brazile",
             "pos": "F",
             "usage": 0.18,
@@ -924,18 +936,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Brazile (thumb) is out for Sunday's game against the Pacers."
-          },
-          {
-            "id": "espn_den_2",
-            "name": "Rui Hachimura",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Hachimura (illness) is listed as doubtful for Sunday's game against th"
           }
         ]
       },
@@ -943,7 +943,7 @@
         "id": "OKC",
         "name": "Oklahoma City Thunder",
         "zh_name": "奧克拉荷馬雷霆",
-        "elo": 1570.8,
+        "elo": 1571.2,
         "off_rating": 119.5,
         "def_rating": 107.6,
         "pace": 100.8,
@@ -978,7 +978,7 @@
             "usage": 0.33,
             "impact": 7.8,
             "vorp": 6.0,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [
               "jdub",
               "holmgren"
@@ -1032,7 +1032,7 @@
             "usage": 0.16,
             "impact": 3.5,
             "vorp": 2.7,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [
               "sga"
             ],
@@ -1040,6 +1040,18 @@
           },
           {
             "id": "espn_okc_0",
+            "name": "Alex Caruso",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Caruso is out for Sunday's game against the Rockets due to left ankle "
+          },
+          {
+            "id": "espn_okc_1",
             "name": "Jaylin Williams",
             "pos": "F",
             "usage": 0.18,
@@ -1049,18 +1061,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Williams (illness) won't play in Sunday's game against the Rockets."
-          },
-          {
-            "id": "espn_okc_1",
-            "name": "Alex Caruso",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Caruso is out for Sunday's game against the Rockets due to left ankle "
           }
         ]
       },
@@ -1679,6 +1679,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound"
+          },
+          {
+            "id": "espn_sas_2",
+            "name": "Jayden Quaintance",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Quaintance (knee) has been ruled out for Tuesday's game against the Ca"
           }
         ]
       },
@@ -2743,6 +2755,18 @@
           },
           {
             "id": "espn_ind_0",
+            "name": "Johnny Furphy",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Furphy (knee) is listed as questionable for Sunday's game against the "
+          },
+          {
+            "id": "espn_ind_1",
             "name": "T.J. McConnell",
             "pos": "G",
             "usage": 0.18,
@@ -2752,18 +2776,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "McConnell (hamstring) is listed as questionable for Sunday's game agai"
-          },
-          {
-            "id": "espn_ind_1",
-            "name": "Johnny Furphy",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Furphy (knee) is listed as questionable for Sunday's game against the "
           },
           {
             "id": "espn_ind_2",
@@ -3995,7 +4007,7 @@
         "id": "HOU",
         "name": "Houston Rockets",
         "zh_name": "休士頓火箭",
-        "elo": 1622.0,
+        "elo": 1621.4,
         "off_rating": 119.7,
         "def_rating": 111.8,
         "pace": 99.0,
