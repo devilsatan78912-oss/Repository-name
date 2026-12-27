@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-27T18:42:28.119830+00:00",
+  "last_sync_at": "2026-12-27T19:33:48.051012+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -49,8 +49,8 @@
         "day_tag": "今日",
         "status": "12/27 - 6:00 PM EST",
         "venue": "Kaseya Center",
-        "market_line": "MIA -10.5 · O/U 216.5",
-        "market_home_prob": 85.9,
+        "market_line": "MIA -9.5 · O/U 216.5",
+        "market_home_prob": 83.7,
         "home_id": "MIA",
         "home_zh": "邁阿密熱火",
         "home_record": "20-11",
@@ -134,7 +134,7 @@
         "day_tag": "今日",
         "status": "12/27 - 7:00 PM EST",
         "venue": "Frost Bank Center",
-        "market_line": "SA -4.5 · O/U 221.5",
+        "market_line": "SA -4.5 · O/U 219.5",
         "market_home_prob": 68.5,
         "home_id": "SAS",
         "home_zh": "聖安東尼奧馬刺",
@@ -202,7 +202,7 @@
         "day_tag": "今日",
         "status": "12/27 - 9:00 PM EST",
         "venue": "crypto.com Arena",
-        "market_line": "LAL -2.5 · O/U 220.5",
+        "market_line": "LAL -2.5 · O/U 221.5",
         "market_home_prob": 60.6,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
@@ -629,7 +629,7 @@
         "start_time_utc": "2026-12-27T19:00Z",
         "start_time_tw": "12/28 03:00 (台北)",
         "day_tag": "今日",
-        "status": "Scheduled",
+        "status": "33'",
         "venue": "Selhurst Park",
         "market_line": "ARS -230 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -2373,6 +2373,18 @@
           },
           {
             "id": "espn_atl_0",
+            "name": "Corey Kispert",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Kispert (personal) has been ruled out for Sunday's game against the Sp"
+          },
+          {
+            "id": "espn_atl_1",
             "name": "Aaron Wiggins",
             "pos": "G",
             "usage": 0.18,
@@ -2384,7 +2396,7 @@
             "injury_note": "Wiggins has been diagnosed with left Achilles tendinitis and will be r"
           },
           {
-            "id": "espn_atl_1",
+            "id": "espn_atl_2",
             "name": "Mouhamed Gueye",
             "pos": "F",
             "usage": 0.18,
@@ -2394,18 +2406,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Atlanta recalled Gueye (foot) from the G League's College Park Skyhawk"
-          },
-          {
-            "id": "espn_atl_2",
-            "name": "CJ McCollum",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "The Hawks announced Tuesday that McCollum (calf) has progressed to bas"
           }
         ]
       },
@@ -3468,6 +3468,18 @@
           },
           {
             "id": "espn_det_0",
+            "name": "Taurean Prince",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Prince (knee) has been ruled out for Sunday's game against the Trail B"
+          },
+          {
+            "id": "espn_det_1",
             "name": "Tolu Smith",
             "pos": "F",
             "usage": 0.18,
@@ -3476,10 +3488,10 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Smith finished with nine points (4-4 FG, 1-2 FT), five rebounds and on"
+            "injury_note": "Smith is listed as questionable for Sunday's game against Portland due"
           },
           {
-            "id": "espn_det_1",
+            "id": "espn_det_2",
             "name": "John Collins",
             "pos": "F",
             "usage": 0.18,
@@ -3489,18 +3501,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Collins (ankle) has been ruled out for Sunday's game against the Trail"
-          },
-          {
-            "id": "espn_det_2",
-            "name": "Jalen Duren",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Duren (hamstring) has been ruled out for Sunday's game against Portlan"
           }
         ]
       },
@@ -3583,7 +3583,7 @@
             "vorp": 2.7,
             "status": "Out",
             "synergy": [],
-            "injury_note": "Lively (foot) has been cleared for full-contact practices and scrimmag"
+            "injury_note": "Lively (foot) was assigned to the G League's Texas Legends on Sunday."
           },
           {
             "id": "dal_5",
@@ -8607,7 +8607,7 @@
         "id": "MAN",
         "name": "Manchester United",
         "zh_name": "Manchester United",
-        "elo": 1688.7,
+        "elo": 1689.9,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8697,7 +8697,7 @@
         "id": "NFO",
         "name": "Nottingham Forest",
         "zh_name": "諾丁漢森林",
-        "elo": 1720.8,
+        "elo": 1720.1,
         "xg_for": 1.7,
         "xg_against": 1.35,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
