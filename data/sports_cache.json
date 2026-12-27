@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-27T10:58:04.517065+00:00",
+  "last_sync_at": "2026-12-27T11:07:02.085095+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -4124,7 +4124,7 @@
         "id": "SAC",
         "name": "Sacramento Kings",
         "zh_name": "沙加緬度國王",
-        "elo": 1426.8,
+        "elo": 1426.9,
         "off_rating": 113.4,
         "def_rating": 116.8,
         "pace": 99.0,
