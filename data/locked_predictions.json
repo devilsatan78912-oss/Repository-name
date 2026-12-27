@@ -567,7 +567,7 @@
     "away_prob": 37.1,
     "confidence": 64.6,
     "tier": "C",
-    "is_parlay_leg": 0,
+    "is_parlay_leg": 1,
     "status": "pending",
     "final_score": null,
     "actual_winner_zh": null,
