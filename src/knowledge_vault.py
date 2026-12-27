@@ -399,25 +399,53 @@ class KnowledgeVault:
         return {r["factor_name"]: float(r["weight_delta"]) for r in rows}
 
     def seed_initial_records_if_empty(self, fetcher: Any, engine: Any) -> int:
-        with self._connect() as conn:
-            row = conn.execute("SELECT COUNT(*) AS cnt FROM vault_records").fetchone()
-            count = int(row["cnt"]) if row else 0
-        if count > 0:
-            return 0
-
+        """
+        Seed each sport independently if empty, preferring REAL ESPN completed historical games
+        so Basketball/Baseball/Soccer never collide and Basketball immediately runs live
+        Statistical Brake + Shadow Mode A/B evaluation on real NBA outcomes.
+        """
         inserted = 0
         for sport in ("basketball", "baseball", "soccer"):
-            hist = fetcher.get_historical_matches(sport, days=45)[:12]
+            with self._connect() as conn:
+                row = conn.execute(
+                    "SELECT COUNT(*) AS cnt FROM vault_records WHERE sport = ?",
+                    (sport,),
+                ).fetchone()
+                count = int(row["cnt"]) if row else 0
+            if count > 0:
+                continue
+
             edges = fetcher.get_matchup_edges(sport)
-            for m in hist:
-                home = fetcher.get_team(sport, m["home_id"])
-                away = fetcher.get_team(sport, m["away_id"])
-                pred = engine.predict_match(sport, home, away, edges)
+            hist_pack = fetcher.fetch_real_historical_games(sport, days=30, force_refresh=False)
+            raw_games = [g for g in hist_pack.get("games", []) if not g.get("is_draw", False)]
+            limit = 62 if sport == "basketball" else (30 if sport == "soccer" else 24)
+            selected = raw_games[-limit:]
+
+            for m in selected:
+                try:
+                    home = fetcher.get_team(sport, m["home_id"])
+                    away = fetcher.get_team(sport, m["away_id"])
+                    pred = engine.predict_match(sport, home, away, edges)
+                except ValueError:
+                    # Lightweight fallback for historical opponent not in current live team map
+                    h_pre = m.get("home_pre_wr")
+                    a_pre = m.get("away_pre_wr")
+                    diff = ((h_pre - a_pre) * 2.1 + 0.08) if (h_pre is not None and a_pre is not None) else 0.08
+                    p_home = round(100.0 / (1.0 + math.exp(-max(-3.0, min(3.0, diff)))), 1)
+                    pred = {
+                        "home_team": {"zh_name": m.get("home_name", m["home_id"])},
+                        "away_team": {"zh_name": m.get("away_name", m["away_id"])},
+                        "probabilities": {"home_win": p_home, "away_win": round(100.0 - p_home, 1), "draw": 0.0},
+                        "confidence_index": round(min(85.0, 56.0 + abs(p_home - 50.0) * 1.1), 1),
+                        "factor_contributions": {},
+                        "weights_used": {},
+                        "factors": {},
+                    }
                 self.record_outcome(
                     match_id=m["match_id"],
                     sport=sport,
                     prediction=pred,
-                    actual_home_win=m["actual_home_win"],
+                    actual_home_win=int(m["actual_home_win"]),
                     explicit_cause=m.get("surprise_event"),
                 )
                 inserted += 1
@@ -568,8 +596,10 @@ class KnowledgeVault:
                     ids = [(r["id"],) for r in stale]
                     conn.executemany("DELETE FROM vault_records WHERE id = ?", ids)
                     pruned_count += len(ids)
-            if not self.db.is_cloud:
-                conn.execute("VACUUM")
+
+        if not self.db.is_cloud and pruned_count > 0:
+            with self._connect() as vconn:
+                vconn.execute("VACUUM")
 
         for sport in ("basketball", "baseball", "soccer"):
             self._propose_shadow_candidate(sport)

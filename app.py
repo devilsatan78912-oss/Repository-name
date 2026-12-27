@@ -215,7 +215,8 @@ def record_vault_outcome(req: RecordOutcomeRequest) -> Dict[str, Any]:
     pred = predict_match(
         PredictRequest(sport=req.sport, home_id=req.home_id, away_id=req.away_id, use_vault_adaptive=True)
     )
-    match_id = f"MANUAL-{req.sport[:3].upper()}-{req.home_id}-{req.away_id}-{vault.get_summary()['total_predictions'] + 1}"
+    sp_code = {"basketball": "NBA", "baseball": "MLB", "soccer": "EPL"}.get(req.sport, req.sport.upper())
+    match_id = f"MANUAL-{sp_code}-{req.home_id}-{req.away_id}-{vault.get_summary(req.sport)['total_predictions'] + 1}"
     res = vault.record_outcome(
         match_id=match_id,
         sport=req.sport,

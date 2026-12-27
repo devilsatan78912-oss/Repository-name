@@ -64,6 +64,8 @@ class DailyPredictionTracker:
                     confidence REAL NOT NULL,
                     tier TEXT NOT NULL,
                     is_parlay_leg INTEGER NOT NULL DEFAULT 0,
+                    is_locked INTEGER NOT NULL DEFAULT 1,
+                    tipoff_utc TEXT,
                     status TEXT NOT NULL,
                     final_score TEXT,
                     actual_winner_zh TEXT,
@@ -80,10 +82,15 @@ class DailyPredictionTracker:
                 );
                 """
             )
-            try:
-                conn.execute("ALTER TABLE daily_predictions ADD COLUMN is_parlay_leg INTEGER NOT NULL DEFAULT 0")
-            except Exception:
-                pass
+            for alter_sql in (
+                "ALTER TABLE daily_predictions ADD COLUMN is_parlay_leg INTEGER NOT NULL DEFAULT 0",
+                "ALTER TABLE daily_predictions ADD COLUMN is_locked INTEGER NOT NULL DEFAULT 1",
+                "ALTER TABLE daily_predictions ADD COLUMN tipoff_utc TEXT",
+            ):
+                try:
+                    conn.execute(alter_sql)
+                except Exception:
+                    pass
 
     def _restore_locked_snapshot(self) -> None:
         """Restore immutable pre-game predictions AND per-date 3-leg parlay locks from snapshot."""
@@ -107,14 +114,16 @@ class DailyPredictionTracker:
                         INSERT OR IGNORE INTO daily_predictions
                         (event_id, sport, game_date, start_time_tw, home_id, home_zh, away_id, away_zh,
                          pick_side, pick_team_zh, pick_prob, home_prob, away_prob, confidence, tier,
-                         is_parlay_leg, status, final_score, actual_winner_zh, is_hit, updated_at)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                         is_parlay_leg, is_locked, tipoff_utc, status, final_score, actual_winner_zh, is_hit, updated_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         """,
                         (
                             r["event_id"], r["sport"], r["game_date"], r["start_time_tw"],
                             r["home_id"], r["home_zh"], r["away_id"], r["away_zh"],
                             r["pick_side"], r["pick_team_zh"], r["pick_prob"], r["home_prob"],
                             r["away_prob"], r["confidence"], r["tier"], int(r.get("is_parlay_leg", 0)),
+                            int(r.get("is_locked", 1 if r.get("status") == "graded" else 0)),
+                            r.get("tipoff_utc"),
                             r["status"], r.get("final_score"), r.get("actual_winner_zh"),
                             r.get("is_hit"), r["updated_at"],
                         ),
@@ -187,6 +196,36 @@ class DailyPredictionTracker:
                 pass
         return (today_tw + timedelta(days=1)).isoformat()
 
+    @staticmethod
+    def _derive_tipoff_utc(g: Dict[str, Any]) -> Optional[datetime]:
+        """Parse exact UTC tipoff datetime from start_time_utc or start_time_tw."""
+        raw_utc = g.get("start_time_utc") or g.get("tipoff_utc") or ""
+        if raw_utc:
+            try:
+                return datetime.fromisoformat(raw_utc.replace("Z", "+00:00")).astimezone(timezone.utc)
+            except Exception:
+                pass
+        st = g.get("start_time_tw", "")
+        # Format: "MM/DD HH:MM (台北)"
+        if len(st) >= 11 and st[2] == "/" and st[8] == ":":
+            try:
+                tw_tz = timezone(timedelta(hours=8))
+                today_tw = _tw_now().date()
+                m, d = int(st[:2]), int(st[3:5])
+                hh, mm = int(st[6:8]), int(st[9:11])
+                y = today_tw.year + (1 if (m == 1 and today_tw.month == 12) else 0)
+                return datetime(y, m, d, hh, mm, tzinfo=tw_tz).astimezone(timezone.utc)
+            except Exception:
+                pass
+        return None
+
+    @staticmethod
+    def _is_in_lock_window(tipoff_utc: Optional[datetime], lock_minutes: int = 30) -> bool:
+        """True once within `lock_minutes` of tip-off (or already started), triggering permanent freeze."""
+        if tipoff_utc is None:
+            return True
+        return datetime.now(timezone.utc) >= (tipoff_utc - timedelta(minutes=lock_minutes))
+
     def _build_parlay_3leg(
         self,
         games: List[Dict[str, Any]],
@@ -227,7 +266,12 @@ class DailyPredictionTracker:
         s_count = sum(1 for l in legs if l["tier"] == "S")
         c_count = sum(1 for l in legs if l["tier"] == "C")
         avg_conf = round(sum(l["confidence"] for l in legs) / len(legs), 1)
-        lock_prefix = f"🔒 已鎖定 {parlay_date} 單日 3 關（開打後絕不遞補更換）｜" if parlay_date else ""
+        if locked and parlay_date:
+            lock_prefix = f"🔒 已於開賽前 30 分鐘封盤鎖死 {parlay_date} 單日 3 關（開打後絕不遞補更換）｜"
+        elif parlay_date:
+            lock_prefix = f"🔄 賽前動態追蹤中（{parlay_date} 將於首場開賽前 30 分鐘隨最新傷兵封盤鎖死）｜"
+        else:
+            lock_prefix = ""
 
         if s_count == 3:
             note = f"{lock_prefix}🔥 3 關全數為最高等級 S 級黃金精選盤！多因子高度共振，屬最佳串關配置。"
@@ -303,11 +347,16 @@ class DailyPredictionTracker:
                     clv_pct = round(pick_prob - mkt_pick_p, 1)
 
                 game_date = self._derive_game_date(g)
+                tipoff_dt = self._derive_tipoff_utc(g)
+                tipoff_iso = tipoff_dt.isoformat() if tipoff_dt else None
+                in_lock_window = self._is_in_lock_window(tipoff_dt, lock_minutes=30)
                 top_f = max(pred["factor_contributions"].items(), key=lambda kv: abs(kv[1]))
                 item = {
                     "event_id": str(g["event_id"]),
                     "sport": sport,
                     "game_date": game_date,
+                    "tipoff_utc": tipoff_iso,
+                    "is_locked": in_lock_window,
                     "day_tag": g.get("day_tag", "明日"),
                     "start_time_tw": g["start_time_tw"],
                     "venue": g.get("venue", home["venue"]["name"]),
@@ -333,28 +382,49 @@ class DailyPredictionTracker:
                 }
                 predictions.append(item)
 
-                # Lock original pre-game pick once per event_id (`INSERT OR IGNORE`)
-                conn.execute(
-                    """
-                    INSERT OR IGNORE INTO daily_predictions
-                    (event_id, sport, game_date, start_time_tw, home_id, home_zh, away_id, away_zh,
-                     pick_side, pick_team_zh, pick_prob, home_prob, away_prob, confidence, tier,
-                     is_parlay_leg, status, updated_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'pending', ?)
-                    """,
-                    (
-                        item["event_id"], sport, game_date, item["start_time_tw"],
-                        item["home_id"], item["home_zh"], item["away_id"], item["away_zh"],
-                        pick_side, pick_team, pick_prob, h_p, a_p, item["confidence"], tier, now_iso,
-                    ),
-                )
+                # Pre-Tipoff 30-Min Lock Policy:
+                # - Before tipoff - 30 min: refresh pending prediction with latest ESPN injuries/records.
+                # - Within 30 min of tipoff (or already locked/graded): permanently freeze (`is_locked = 1`).
+                existing_row = conn.execute(
+                    "SELECT status, is_locked FROM daily_predictions WHERE event_id = ?",
+                    (item["event_id"],),
+                ).fetchone()
+                if existing_row is None:
+                    conn.execute(
+                        """
+                        INSERT INTO daily_predictions
+                        (event_id, sport, game_date, start_time_tw, home_id, home_zh, away_id, away_zh,
+                         pick_side, pick_team_zh, pick_prob, home_prob, away_prob, confidence, tier,
+                         is_parlay_leg, is_locked, tipoff_utc, status, updated_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, 'pending', ?)
+                        """,
+                        (
+                            item["event_id"], sport, game_date, item["start_time_tw"],
+                            item["home_id"], item["home_zh"], item["away_id"], item["away_zh"],
+                            pick_side, pick_team, pick_prob, h_p, a_p, item["confidence"], tier,
+                            1 if in_lock_window else 0, tipoff_iso, now_iso,
+                        ),
+                    )
+                elif existing_row["status"] == "pending" and int(existing_row["is_locked"] or 0) == 0:
+                    conn.execute(
+                        """
+                        UPDATE daily_predictions
+                        SET pick_side = ?, pick_team_zh = ?, pick_prob = ?, home_prob = ?, away_prob = ?,
+                            confidence = ?, tier = ?, tipoff_utc = ?, is_locked = ?, updated_at = ?
+                        WHERE event_id = ? AND status = 'pending' AND is_locked = 0
+                        """,
+                        (
+                            pick_side, pick_team, pick_prob, h_p, a_p, item["confidence"], tier,
+                            tipoff_iso, 1 if in_lock_window else 0, now_iso, item["event_id"],
+                        ),
+                    )
 
-            # Sync every upcoming game's displayed pick with the locked pre-game DB values
+            # Sync every upcoming game's displayed pick with DB (guarantees locked games stay frozen)
             if predictions:
                 eids = [p["event_id"] for p in predictions]
                 placeholders = ",".join("?" for _ in eids)
                 saved_rows = conn.execute(
-                    f"SELECT event_id, pick_side, pick_team_zh, pick_prob, home_prob, away_prob, confidence, tier FROM daily_predictions WHERE event_id IN ({placeholders})",
+                    f"SELECT event_id, pick_side, pick_team_zh, pick_prob, home_prob, away_prob, confidence, tier, is_locked FROM daily_predictions WHERE event_id IN ({placeholders})",
                     eids,
                 ).fetchall()
                 saved_map = {str(r["event_id"]): dict(r) for r in saved_rows}
@@ -368,6 +438,7 @@ class DailyPredictionTracker:
                         p["away_prob"] = float(s["away_prob"])
                         p["confidence"] = float(s["confidence"])
                         p["tier"] = s["tier"]
+                        p["is_locked"] = bool(s["is_locked"])
 
             # STRICT SINGLE-DATE PARLAY LOCK:
             # 1) Prefer the earliest date that ALREADY has an immutable lock in daily_parlay_locks.
@@ -442,10 +513,13 @@ class DailyPredictionTracker:
                                 )
                     parlay = self._build_parlay_3leg(locked_legs, parlay_date=target_date, locked=True)
                 else:
-                    # First time locking target_date: pick Top 3 strictly from target_date and freeze permanently!
-                    parlay = self._build_parlay_3leg(by_date[target_date], parlay_date=target_date, locked=False)
+                    # Freeze target_date's Top 3 permanently ONCE the earliest game enters the 30-min pre-tipoff window!
+                    # Before that window, show live dynamic Top 3 so late injury reports are incorporated.
+                    date_games = by_date[target_date]
+                    should_freeze_parlay = any(p.get("is_locked") for p in date_games)
+                    parlay = self._build_parlay_3leg(date_games, parlay_date=target_date, locked=should_freeze_parlay)
                     locked_eids = [leg["event_id"] for leg in parlay.get("legs", [])]
-                    if locked_eids:
+                    if should_freeze_parlay and locked_eids:
                         conn.execute(
                             """
                             INSERT OR IGNORE INTO daily_parlay_locks
@@ -456,7 +530,7 @@ class DailyPredictionTracker:
                         )
                         for leid in locked_eids:
                             conn.execute(
-                                "UPDATE daily_predictions SET is_parlay_leg = 1 WHERE event_id = ? AND sport = ?",
+                                "UPDATE daily_predictions SET is_parlay_leg = 1, is_locked = 1 WHERE event_id = ? AND sport = ?",
                                 (leid, sport),
                             )
                         parlay["locked"] = True

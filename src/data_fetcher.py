@@ -1090,6 +1090,7 @@ class SportsDataFetcher:
                     {
                         "event_id": ev.get("id", f"{h_id}-{a_id}"),
                         "sport": sport,
+                        "start_time_utc": ev.get("date", ""),
                         "start_time_tw": start_tw,
                         "day_tag": day_tag,
                         "status": (ev.get("status", {}).get("type") or {}).get("shortDetail", "Scheduled"),
@@ -1334,9 +1335,10 @@ class SportsDataFetcher:
                             odds_list = comp.get("odds") or []
                             odds_first = odds_list[0] if (odds_list and isinstance(odds_list[0], dict)) else None
                             mkt_p = _spread_to_novig_home_prob(odds_first, h_raw, sport)
+                            sp_code = {"basketball": "NBA", "baseball": "MLB", "soccer": "EPL"}.get(sport, sport.upper())
                             real_games.append(
                                 {
-                                    "match_id": f"REAL-{sport[:3].upper()}-{eid}",
+                                    "match_id": f"REAL-{sp_code}-{eid}",
                                     "date": date_iso,
                                     "sport": sport,
                                     "home_id": h_id,
@@ -1416,9 +1418,10 @@ class SportsDataFetcher:
             # Simulated market implied probability (slightly noisy around true prob)
             market_home_prob = max(0.08, min(0.92, true_home_prob + rng.uniform(-0.045, 0.045)))
 
+            sp_code = {"basketball": "NBA", "baseball": "MLB", "soccer": "EPL"}.get(sport, sport.upper())
             matches.append(
                 {
-                    "match_id": f"{sport[:3].upper()}-{match_date}-{i:03d}",
+                    "match_id": f"{sp_code}-{match_date}-{i:03d}",
                     "date": match_date,
                     "sport": sport,
                     "home_id": home["id"],
