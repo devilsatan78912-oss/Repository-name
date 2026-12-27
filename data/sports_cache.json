@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-27T22:02:09.416003+00:00",
+  "last_sync_at": "2026-12-27T23:02:19.201907+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -13,16 +13,16 @@
         "start_time_utc": "2026-12-27T20:30Z",
         "start_time_tw": "12/28 04:30 (台北)",
         "day_tag": "今日",
-        "status": "9:01 - 3rd",
+        "status": "Final",
         "venue": "Toyota Center (Houston)",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "HOU",
         "home_zh": "休士頓火箭",
-        "home_record": "22-8",
+        "home_record": "22-9",
         "away_id": "OKC",
         "away_zh": "奧克拉荷馬雷霆",
-        "away_record": "17-14"
+        "away_record": "18-14"
       },
       {
         "event_id": "401910196",
@@ -66,8 +66,8 @@
         "day_tag": "今日",
         "status": "12/27 - 6:00 PM EST",
         "venue": "Madison Square Garden",
-        "market_line": "NY -10.5 · O/U 212.5",
-        "market_home_prob": 85.9,
+        "market_line": "NY -11.5 · O/U 212.5",
+        "market_home_prob": 87.9,
         "home_id": "NYK",
         "home_zh": "紐約尼克",
         "home_record": "15-16",
@@ -83,7 +83,7 @@
         "day_tag": "今日",
         "status": "12/27 - 6:00 PM EST",
         "venue": "Kia Center",
-        "market_line": "ORL -8.5 · O/U 221.5",
+        "market_line": "ORL -8.5 · O/U 222.5",
         "market_home_prob": 81.2,
         "home_id": "ORL",
         "home_zh": "奧蘭多魔術",
@@ -943,12 +943,12 @@
         "id": "OKC",
         "name": "Oklahoma City Thunder",
         "zh_name": "奧克拉荷馬雷霆",
-        "elo": 1566.5,
+        "elo": 1570.8,
         "off_rating": 119.5,
         "def_rating": 107.6,
         "pace": 100.8,
         "tactical_style": "Switch-Heavy Transition (壓迫轉換)",
-        "record": "17-14",
+        "record": "18-14",
         "recent_results": [
           "W",
           "W",
@@ -2119,18 +2119,6 @@
           },
           {
             "id": "espn_was_1",
-            "name": "Will Riley",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Riley (migraine) is listed as questionable for Sunday's game at Clevel"
-          },
-          {
-            "id": "espn_was_2",
             "name": "Kyshawn George",
             "pos": "F",
             "usage": 0.18,
@@ -2140,6 +2128,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "George (groin) has been ruled out for Sunday's game at Cleveland."
+          },
+          {
+            "id": "espn_was_2",
+            "name": "Justin Champagnie",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Champagnie (foot) is expected to miss several months, per Josh Robbins"
           }
         ]
       },
@@ -3457,6 +3457,18 @@
           },
           {
             "id": "espn_det_0",
+            "name": "Tolu Smith",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Smith (knee) has been ruled out for Sunday's game against Portland."
+          },
+          {
+            "id": "espn_det_1",
             "name": "Taurean Prince",
             "pos": "F",
             "usage": 0.18,
@@ -3466,18 +3478,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Prince (knee) has been ruled out for Sunday's game against the Trail B"
-          },
-          {
-            "id": "espn_det_1",
-            "name": "Tolu Smith",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Smith is listed as questionable for Sunday's game against Portland due"
           },
           {
             "id": "espn_det_2",
@@ -3995,12 +3995,12 @@
         "id": "HOU",
         "name": "Houston Rockets",
         "zh_name": "休士頓火箭",
-        "elo": 1629.3,
+        "elo": 1622.0,
         "off_rating": 119.7,
         "def_rating": 111.8,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "22-8",
+        "record": "22-9",
         "recent_results": [
           "W",
           "L",
@@ -7133,7 +7133,7 @@
         "id": "ARS",
         "name": "Arsenal",
         "zh_name": "兵工廠 (阿森納)",
-        "elo": 1850.1,
+        "elo": 1850.0,
         "xg_for": 2.12,
         "xg_against": 0.86,
         "tactical_style": "Structured High Press (結構高壓逼搶)",

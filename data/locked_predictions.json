@@ -23,7 +23,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:10.105477+00:00"
+      "updated_at": "2026-12-27T23:02:20.893692+00:00"
     },
     {
       "event_id": "401879186",
@@ -48,7 +48,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:10.105477+00:00"
+      "updated_at": "2026-12-27T23:02:20.893692+00:00"
     },
     {
       "event_id": "401879192",
@@ -73,7 +73,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:10.105477+00:00"
+      "updated_at": "2026-12-27T23:02:20.893692+00:00"
     },
     {
       "event_id": "401910211",
@@ -98,7 +98,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910212",
@@ -123,7 +123,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910213",
@@ -248,7 +248,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910208",
@@ -273,7 +273,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910209",
@@ -298,7 +298,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910210",
@@ -323,7 +323,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910200",
@@ -342,13 +342,13 @@
       "confidence": 68.5,
       "tier": "C",
       "is_parlay_leg": 0,
-      "is_locked": 0,
+      "is_locked": 1,
       "tipoff_utc": "2026-12-27T23:00:00+00:00",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910201",
@@ -361,10 +361,10 @@
       "away_zh": "波特蘭拓荒者",
       "pick_side": "home",
       "pick_team_zh": "底特律活塞",
-      "pick_prob": 54.2,
-      "home_prob": 54.2,
-      "away_prob": 45.8,
-      "confidence": 73.3,
+      "pick_prob": 53.5,
+      "home_prob": 53.5,
+      "away_prob": 46.5,
+      "confidence": 72.3,
       "tier": "C",
       "is_parlay_leg": 0,
       "is_locked": 0,
@@ -373,7 +373,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910202",
@@ -398,7 +398,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910203",
@@ -423,7 +423,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910204",
@@ -448,7 +448,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910198",
@@ -467,13 +467,13 @@
       "confidence": 75.8,
       "tier": "C",
       "is_parlay_leg": 0,
-      "is_locked": 0,
+      "is_locked": 1,
       "tipoff_utc": "2026-12-27T23:00:00+00:00",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910199",
@@ -492,13 +492,13 @@
       "confidence": 69.2,
       "tier": "C",
       "is_parlay_leg": 0,
-      "is_locked": 0,
+      "is_locked": 1,
       "tipoff_utc": "2026-12-27T23:00:00+00:00",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910205",
@@ -523,7 +523,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910206",
@@ -548,7 +548,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-27T22:02:07.032835+00:00"
+      "updated_at": "2026-12-27T23:02:16.928698+00:00"
     },
     {
       "event_id": "401910195",
@@ -569,11 +569,11 @@
       "is_parlay_leg": 1,
       "is_locked": 1,
       "tipoff_utc": "2026-12-27T20:30:00+00:00",
-      "status": "pending",
-      "final_score": null,
-      "actual_winner_zh": null,
-      "is_hit": null,
-      "updated_at": "2026-12-27T20:29:36.361817+00:00"
+      "status": "graded",
+      "final_score": "102 - 119",
+      "actual_winner_zh": "奧克拉荷馬雷霆",
+      "is_hit": 0,
+      "updated_at": "2026-12-27T23:02:16.922368+00:00"
     },
     {
       "event_id": "401910196",
