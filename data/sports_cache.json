@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-27T04:45:19.885445+00:00",
+  "last_sync_at": "2026-12-27T05:39:42.478718+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -124,7 +124,7 @@
         "sport": "basketball",
         "start_time_tw": "12/27 11:30 (台北)",
         "day_tag": "今日",
-        "status": "Halftime",
+        "status": "7:41 - 4th",
         "venue": "Intuit Dome",
         "market_line": "",
         "market_home_prob": null,
@@ -674,7 +674,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Coventry Building Society Arena",
-        "market_line": "CHE -155 · O/U 2.5",
+        "market_line": "CHE -145 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "COV",
         "home_zh": "Coventry City",
@@ -3637,7 +3637,7 @@
         "id": "PHX",
         "name": "Phoenix Suns",
         "zh_name": "鳳凰城太陽",
-        "elo": 1544.6,
+        "elo": 1544.5,
         "off_rating": 117.2,
         "def_rating": 113.8,
         "pace": 99.0,
