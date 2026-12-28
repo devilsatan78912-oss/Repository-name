@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-28T19:44:37.549973+00:00",
+  "last_sync_at": "2026-12-28T20:36:39.856064+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -66,7 +66,7 @@
         "day_tag": "今日",
         "status": "12/28 - 10:30 PM EST",
         "venue": "Ball Arena",
-        "market_line": "DEN -5.5 · O/U 231.5",
+        "market_line": "DEN -5.5 · O/U 229.5",
         "market_home_prob": 72.1,
         "home_id": "DEN",
         "home_zh": "丹佛金塊",
@@ -971,15 +971,15 @@
           },
           {
             "id": "espn_den_0",
-            "name": "Rui Hachimura",
+            "name": "Trevon Brazile",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Hachimura (illness) is out for Sunday's game against the Pacers, Vic L"
+            "injury_note": "Brazile (thumb) has been ruled out for Monday's game against Minnesota"
           },
           {
             "id": "espn_den_1",
@@ -991,19 +991,19 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Jones (thumb) has been ruled out for Sunday's game against Indiana."
+            "injury_note": "Jones (thumb) has been ruled out for Monday's game against the Timberw"
           },
           {
             "id": "espn_den_2",
-            "name": "Trevon Brazile",
+            "name": "Rui Hachimura",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Brazile (thumb) is out for Sunday's game against the Pacers."
+            "injury_note": "Hachimura (illness) is doubtful for Monday's game against Minnesota, p"
           }
         ]
       },
@@ -2062,39 +2062,39 @@
           },
           {
             "id": "espn_min_0",
-            "name": "Donte DiVincenzo",
-            "pos": "G",
+            "name": "Joan Beringer",
+            "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "DiVincenzo (Achilles) has been ruled out for Sunday's game against the"
+            "injury_note": "Beringer (knee) has been ruled out for Monday's game at Denver."
           },
           {
             "id": "espn_min_1",
-            "name": "Bones Hyland",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Hyland (ankle) is listed as out for Sunday's game versus Golden State."
-          },
-          {
-            "id": "espn_min_2",
             "name": "Jaylen Clark",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Clark (hamstring) has been ruled out for Sunday's game against the War"
+            "injury_note": "Clark (hamstring) has been ruled out for Monday's game at Denver."
+          },
+          {
+            "id": "espn_min_2",
+            "name": "Terrence Shannon Jr.",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Shannon (wrist) remains out for Monday's game against Minnesota, per V"
           }
         ]
       },
@@ -3424,15 +3424,15 @@
           },
           {
             "id": "espn_chi_0",
-            "name": "Patrick Williams",
-            "pos": "F",
+            "name": "Nic Claxton",
+            "pos": "C",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Williams (hamstring) has been ruled out for Saturday's game against De"
+            "injury_note": "Claxton (left midfoot sprain) is questionable for Tuesday's game again"
           },
           {
             "id": "espn_chi_1",
