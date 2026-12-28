@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-28T20:36:39.856064+00:00",
+  "last_sync_at": "2026-12-28T21:35:22.333128+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -66,7 +66,7 @@
         "day_tag": "今日",
         "status": "12/28 - 10:30 PM EST",
         "venue": "Ball Arena",
-        "market_line": "DEN -5.5 · O/U 229.5",
+        "market_line": "DEN -5.5 · O/U 230.5",
         "market_home_prob": 72.1,
         "home_id": "DEN",
         "home_zh": "丹佛金塊",
@@ -1471,30 +1471,6 @@
           },
           {
             "id": "espn_mil_0",
-            "name": "Kyle Kuzma",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Kuzma (abdomen) has been ruled out for Sunday's game against the Magic"
-          },
-          {
-            "id": "espn_mil_1",
-            "name": "Ousmane Dieng",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Dieng (finger) won't play in Sunday's game against the Magic."
-          },
-          {
-            "id": "espn_mil_2",
             "name": "Jaime Jaquez Jr.",
             "pos": "F",
             "usage": 0.18,
@@ -1503,7 +1479,31 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Jaquez (ankle) has been ruled out for Sunday's game against the Magic."
+            "injury_note": "Jaquez (ankle) has been ruled out for Tuesday's game against the Thund"
+          },
+          {
+            "id": "espn_mil_1",
+            "name": "Kyle Kuzma",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Kuzma (right external oblique muscle strain) is out for Tuesday's game"
+          },
+          {
+            "id": "espn_mil_2",
+            "name": "Myles Turner",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "The Bucks announced Monday that Turner sustained a sprained right MCL "
           }
         ]
       },
