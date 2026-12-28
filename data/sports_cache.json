@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-28T03:20:04.793996+00:00",
+  "last_sync_at": "2026-12-28T04:36:46.273125+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -149,16 +149,16 @@
         "start_time_utc": "2026-12-28T01:00Z",
         "start_time_tw": "12/28 09:00 (台北)",
         "day_tag": "今日",
-        "status": "1:38 - 4th",
+        "status": "Final",
         "venue": "Ball Arena",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "DEN",
         "home_zh": "丹佛金塊",
-        "home_record": "17-12",
+        "home_record": "18-12",
         "away_id": "IND",
         "away_zh": "印第安納溜馬",
-        "away_record": "14-17"
+        "away_record": "14-18"
       },
       {
         "event_id": "401910204",
@@ -166,16 +166,16 @@
         "start_time_utc": "2026-12-28T01:30Z",
         "start_time_tw": "12/28 09:30 (台北)",
         "day_tag": "今日",
-        "status": "End of 3rd",
+        "status": "Final",
         "venue": "Chase Center",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "GSW",
         "home_zh": "金州勇士",
-        "home_record": "15-16",
+        "home_record": "16-16",
         "away_id": "MIN",
         "away_zh": "明尼蘇達灰狼",
-        "away_record": "21-11"
+        "away_record": "21-12"
       },
       {
         "event_id": "401910205",
@@ -183,16 +183,16 @@
         "start_time_utc": "2026-12-28T02:00Z",
         "start_time_tw": "12/28 10:00 (台北)",
         "day_tag": "今日",
-        "status": "9:20 - 3rd",
+        "status": "Final",
         "venue": "Intuit Dome",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "LAC",
         "home_zh": "洛杉磯快艇",
-        "home_record": "6-24",
+        "home_record": "6-25",
         "away_id": "PHI",
         "away_zh": "費城 76 人",
-        "away_record": "20-11"
+        "away_record": "21-11"
       },
       {
         "event_id": "401910206",
@@ -200,16 +200,16 @@
         "start_time_utc": "2026-12-28T02:00Z",
         "start_time_tw": "12/28 10:00 (台北)",
         "day_tag": "今日",
-        "status": "Halftime",
+        "status": "Final",
         "venue": "crypto.com Arena",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
-        "home_record": "23-8",
+        "home_record": "24-8",
         "away_id": "MEM",
         "away_zh": "曼斐斯灰熊",
-        "away_record": "22-11"
+        "away_record": "22-12"
       },
       {
         "event_id": "401910207",
@@ -260,7 +260,7 @@
         "home_record": "15-16",
         "away_id": "GSW",
         "away_zh": "金州勇士",
-        "away_record": "15-16"
+        "away_record": "16-16"
       },
       {
         "event_id": "401910210",
@@ -274,10 +274,10 @@
         "market_home_prob": null,
         "home_id": "DEN",
         "home_zh": "丹佛金塊",
-        "home_record": "17-12",
+        "home_record": "18-12",
         "away_id": "MIN",
         "away_zh": "明尼蘇達灰狼",
-        "away_record": "21-11"
+        "away_record": "21-12"
       },
       {
         "event_id": "401910211",
@@ -810,12 +810,12 @@
         "id": "DEN",
         "name": "Denver Nuggets",
         "zh_name": "丹佛金塊",
-        "elo": 1579.3,
+        "elo": 1584.0,
         "off_rating": 118.9,
         "def_rating": 113.5,
         "pace": 97.4,
         "tactical_style": "Half-Court Post (高位策應)",
-        "record": "17-12",
+        "record": "18-12",
         "recent_results": [
           "W",
           "L",
@@ -1068,12 +1068,12 @@
         "id": "LAL",
         "name": "Los Angeles Lakers",
         "zh_name": "洛杉磯湖人",
-        "elo": 1632.2,
+        "elo": 1634.8,
         "off_rating": 115.6,
         "def_rating": 114.8,
         "pace": 99.1,
         "tactical_style": "Paint Dominance (禁區雙星)",
-        "record": "23-8",
+        "record": "24-8",
         "recent_results": [
           "L",
           "W",
@@ -1190,12 +1190,12 @@
         "id": "GSW",
         "name": "Golden State Warriors",
         "zh_name": "金州勇士",
-        "elo": 1544.5,
+        "elo": 1549.9,
         "off_rating": 116.4,
         "def_rating": 112.1,
         "pace": 100.4,
         "tactical_style": "Motion Offense (無球跑動)",
-        "record": "15-16",
+        "record": "16-16",
         "recent_results": [
           "W",
           "L",
@@ -1225,12 +1225,12 @@
             "usage": 0.31,
             "impact": 6.2,
             "vorp": 4.9,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [
               "draymond",
               "wiggins"
             ],
-            "injury_note": "Curry is probable for Sunday's game against the Timberwolves due to ri"
+            "injury_note": "Curry hyperextended his right knee during Sunday's game against the Ti"
           },
           {
             "id": "draymond",
@@ -1454,7 +1454,7 @@
         "id": "NYK",
         "name": "New York Knicks",
         "zh_name": "紐約尼克",
-        "elo": 1549.9,
+        "elo": 1550.0,
         "off_rating": 117.1,
         "def_rating": 113.9,
         "pace": 99.0,
@@ -1699,7 +1699,7 @@
         "id": "MIA",
         "name": "Miami Heat",
         "zh_name": "邁阿密熱火",
-        "elo": 1592.6,
+        "elo": 1592.5,
         "off_rating": 118.8,
         "def_rating": 112.5,
         "pace": 99.0,
@@ -1790,12 +1790,12 @@
         "id": "PHI",
         "name": "Philadelphia 76ers",
         "zh_name": "費城 76 人",
-        "elo": 1599.3,
+        "elo": 1602.8,
         "off_rating": 118.8,
         "def_rating": 112.5,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "20-11",
+        "record": "21-11",
         "recent_results": [
           "W",
           "L",
@@ -1906,12 +1906,12 @@
         "id": "MIN",
         "name": "Minnesota Timberwolves",
         "zh_name": "明尼蘇達灰狼",
-        "elo": 1603.1,
+        "elo": 1596.4,
         "off_rating": 118.9,
         "def_rating": 112.4,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "21-11",
+        "record": "21-12",
         "recent_results": [
           "W",
           "L",
@@ -1993,6 +1993,18 @@
           },
           {
             "id": "espn_min_0",
+            "name": "Jonathan Kuminga",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Kuminga will not return to Sunday's game against the Warriors due to a"
+          },
+          {
+            "id": "espn_min_1",
             "name": "Terrence Shannon Jr.",
             "pos": "G",
             "usage": 0.18,
@@ -2004,7 +2016,7 @@
             "injury_note": "Shannon (wrist) is listed as out for Sunday's game against the Warrior"
           },
           {
-            "id": "espn_min_1",
+            "id": "espn_min_2",
             "name": "Bones Hyland",
             "pos": "G",
             "usage": 0.18,
@@ -2014,18 +2026,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Hyland (ankle) is listed as out for Sunday's game versus Golden State."
-          },
-          {
-            "id": "espn_min_2",
-            "name": "Donte DiVincenzo",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "DiVincenzo (Achilles) has been ruled out for Sunday's game against the"
           }
         ]
       },
@@ -2160,7 +2160,7 @@
         "id": "POR",
         "name": "Portland Trail Blazers",
         "zh_name": "波特蘭拓荒者",
-        "elo": 1561.2,
+        "elo": 1560.7,
         "off_rating": 118.0,
         "def_rating": 113.2,
         "pace": 99.0,
@@ -2669,12 +2669,12 @@
         "id": "IND",
         "name": "Indiana Pacers",
         "zh_name": "印第安納溜馬",
-        "elo": 1533.5,
+        "elo": 1529.2,
         "off_rating": 116.5,
         "def_rating": 114.3,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "14-17",
+        "record": "14-18",
         "recent_results": [
           "W",
           "L",
@@ -3383,7 +3383,7 @@
         "id": "DET",
         "name": "Detroit Pistons",
         "zh_name": "底特律活塞",
-        "elo": 1581.5,
+        "elo": 1581.9,
         "off_rating": 118.0,
         "def_rating": 113.2,
         "pace": 99.0,
@@ -3754,12 +3754,12 @@
         "id": "LAC",
         "name": "LA Clippers",
         "zh_name": "洛杉磯快艇",
-        "elo": 1448.0,
+        "elo": 1446.0,
         "off_rating": 114.2,
         "def_rating": 116.2,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "6-24",
+        "record": "6-25",
         "recent_results": [
           "W",
           "L",
@@ -3881,12 +3881,12 @@
         "id": "MEM",
         "name": "Memphis Grizzlies",
         "zh_name": "曼斐斯灰熊",
-        "elo": 1606.6,
+        "elo": 1600.6,
         "off_rating": 118.9,
         "def_rating": 112.4,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "22-11",
+        "record": "22-12",
         "recent_results": [
           "W",
           "L",
