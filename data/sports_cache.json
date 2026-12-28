@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-28T18:44:27.869282+00:00",
+  "last_sync_at": "2026-12-28T19:44:37.549973+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -15,8 +15,8 @@
         "day_tag": "今日",
         "status": "12/28 - 7:30 PM EST",
         "venue": "Scotiabank Arena",
-        "market_line": "TOR -3.5 · O/U 222.5",
-        "market_home_prob": 64.6,
+        "market_line": "TOR -4.5 · O/U 222.5",
+        "market_home_prob": 68.5,
         "home_id": "TOR",
         "home_zh": "多倫多暴龍",
         "home_record": "12-19",
@@ -1471,6 +1471,18 @@
           },
           {
             "id": "espn_mil_0",
+            "name": "Kyle Kuzma",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Kuzma (abdomen) has been ruled out for Sunday's game against the Magic"
+          },
+          {
+            "id": "espn_mil_1",
             "name": "Ousmane Dieng",
             "pos": "F",
             "usage": 0.18,
@@ -1480,18 +1492,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Dieng (finger) won't play in Sunday's game against the Magic."
-          },
-          {
-            "id": "espn_mil_1",
-            "name": "Kyle Kuzma",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Kuzma (abdomen) has been ruled out for Sunday's game against the Magic"
           },
           {
             "id": "espn_mil_2",
@@ -3170,19 +3170,7 @@
           },
           {
             "id": "espn_orl_0",
-            "name": "Jase Richardson",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Richardson (concussion) has been ruled out for Sunday's game against t"
-          },
-          {
-            "id": "espn_orl_1",
-            "name": "Franz Wagner",
+            "name": "Jonathan Isaac",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
@@ -3190,10 +3178,10 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Wagner (ankle) is progressing well in his recovery and is expected to "
+            "injury_note": "Isaac (knee) is out for Tuesday's game against Charlotte."
           },
           {
-            "id": "espn_orl_2",
+            "id": "espn_orl_1",
             "name": "Paolo Banchero",
             "pos": "F",
             "usage": 0.18,
@@ -3202,7 +3190,19 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Banchero (ankle) has been ruled out for Monday's game against the King"
+            "injury_note": "Banchero (ankle) has been ruled out for Tuesday's game at Charlotte."
+          },
+          {
+            "id": "espn_orl_2",
+            "name": "Jase Richardson",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Richardson (concussion) is questionable for Tuesday's game against the"
           }
         ]
       },
@@ -3297,6 +3297,18 @@
           },
           {
             "id": "espn_tor_0",
+            "name": "Scottie Barnes",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Barnes (right knee strain) has resumed on-court activities as part of "
+          },
+          {
+            "id": "espn_tor_1",
             "name": "Nate Bittle",
             "pos": "C",
             "usage": 0.18,
@@ -3308,7 +3320,7 @@
             "injury_note": "Bittle (shin) has been downgraded to probable for Monday's game agains"
           },
           {
-            "id": "espn_tor_1",
+            "id": "espn_tor_2",
             "name": "Jamison Battle",
             "pos": "F",
             "usage": 0.18,
@@ -3318,18 +3330,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Battle (ankle) is listed as questionable for Monday's game against the"
-          },
-          {
-            "id": "espn_tor_2",
-            "name": "Trayce Jackson-Davis",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Jackson-Davis (ankle) has been ruled out for Monday's game against New"
           }
         ]
       },
@@ -3619,7 +3619,7 @@
               "dal_2",
               "dal_3"
             ],
-            "injury_note": "Irving (knee) has been ruled out for Saturday's game against the Suns."
+            "injury_note": "Head coach Dusty May said Monday that Irving (knee) is moving well and"
           },
           {
             "id": "dal_2",
