@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-28T14:54:50.829111+00:00",
+  "last_sync_at": "2026-12-28T15:45:24.803281+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -857,7 +857,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Hachimura (illness) is out for Sunday's game against the Pacers, Vic L"
@@ -1111,6 +1111,18 @@
           },
           {
             "id": "espn_lal_0",
+            "name": "Luka Doncic",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Doncic (quadriceps) has been ruled out for Sunday's game against the G"
+          },
+          {
+            "id": "espn_lal_1",
             "name": "Cameron Carr",
             "pos": "G",
             "usage": 0.18,
@@ -1120,18 +1132,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Carr (hip) is out for Sunday's game against the Grizzlies, Thuc Nhi Ng"
-          },
-          {
-            "id": "espn_lal_1",
-            "name": "Luka Doncic",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Doncic (quadriceps) has been ruled out for Sunday's game against the G"
           }
         ]
       },
@@ -1352,6 +1352,18 @@
           },
           {
             "id": "espn_mil_0",
+            "name": "Ousmane Dieng",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Dieng (finger) won't play in Sunday's game against the Magic."
+          },
+          {
+            "id": "espn_mil_1",
             "name": "Kyle Kuzma",
             "pos": "F",
             "usage": 0.18,
@@ -1361,18 +1373,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Kuzma (abdomen) has been ruled out for Sunday's game against the Magic"
-          },
-          {
-            "id": "espn_mil_1",
-            "name": "Ousmane Dieng",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Dieng (finger) won't play in Sunday's game against the Magic."
           },
           {
             "id": "espn_mil_2",
@@ -1542,7 +1542,7 @@
             "usage": 0.32,
             "impact": 8.8,
             "vorp": 7.2,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [
               "sas_2",
               "sas_3"
@@ -1602,7 +1602,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "McLaughlin (illness) has been ruled out for Sunday's game against Atla"
@@ -1821,7 +1821,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "James (back) has been ruled out for Sunday's game against the Clippers"
@@ -1931,39 +1931,39 @@
           },
           {
             "id": "espn_min_0",
-            "name": "Jonathan Kuminga",
-            "pos": "F",
+            "name": "Donte DiVincenzo",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Kuminga will not return to Sunday's game against the Warriors due to a"
+            "injury_note": "DiVincenzo (Achilles) has been ruled out for Sunday's game against the"
           },
           {
             "id": "espn_min_1",
-            "name": "Terrence Shannon Jr.",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Shannon (wrist) is listed as out for Sunday's game against the Warrior"
-          },
-          {
-            "id": "espn_min_2",
             "name": "Bones Hyland",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Hyland (ankle) is listed as out for Sunday's game versus Golden State."
+          },
+          {
+            "id": "espn_min_2",
+            "name": "Jaylen Clark",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Clark (hamstring) has been ruled out for Sunday's game against the War"
           }
         ]
       },
@@ -2058,6 +2058,18 @@
           },
           {
             "id": "espn_was_0",
+            "name": "Kyshawn George",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "George (groin) has been ruled out for Sunday's game at Cleveland."
+          },
+          {
+            "id": "espn_was_1",
             "name": "Will Riley",
             "pos": "G",
             "usage": 0.18,
@@ -2069,7 +2081,7 @@
             "injury_note": "Riley will not return to Sunday's game against the Cavaliers due to a "
           },
           {
-            "id": "espn_was_1",
+            "id": "espn_was_2",
             "name": "Tristan Vukcevic",
             "pos": "F",
             "usage": 0.18,
@@ -2079,18 +2091,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Vukcevic (hip) has been ruled out for Sunday's game at Cleveland."
-          },
-          {
-            "id": "espn_was_2",
-            "name": "Kyshawn George",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "George (groin) has been ruled out for Sunday's game at Cleveland."
           }
         ]
       },
@@ -2185,6 +2185,18 @@
           },
           {
             "id": "espn_por_0",
+            "name": "Robert Williams III",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Williams (rest) has been ruled out for Sunday's game against Detroit."
+          },
+          {
+            "id": "espn_por_1",
             "name": "Donovan Clingan",
             "pos": "C",
             "usage": 0.18,
@@ -2194,18 +2206,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Clingan will not return to Sunday's game against the Pistons due to a "
-          },
-          {
-            "id": "espn_por_1",
-            "name": "Robert Williams III",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Williams (rest) has been ruled out for Sunday's game against Detroit."
           },
           {
             "id": "espn_por_2",
@@ -2313,19 +2313,7 @@
           },
           {
             "id": "espn_atl_0",
-            "name": "Corey Kispert",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Kispert (personal) has been ruled out for Sunday's game against the Sp"
-          },
-          {
-            "id": "espn_atl_1",
-            "name": "Aaron Wiggins",
+            "name": "CJ McCollum",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
@@ -2333,7 +2321,19 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Wiggins has been diagnosed with left Achilles tendinitis and will be r"
+            "injury_note": "Atlanta recalled McCollum (calf) from the G League's College Park Skyh"
+          },
+          {
+            "id": "espn_atl_1",
+            "name": "Corey Kispert",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Kispert (personal) has been ruled out for Sunday's game against the Sp"
           },
           {
             "id": "espn_atl_2",
@@ -2440,18 +2440,30 @@
           },
           {
             "id": "espn_cha_0",
+            "name": "Coby White",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen "
+          },
+          {
+            "id": "espn_cha_1",
             "name": "Naz Reid",
             "pos": "C",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Reid (knee) has been ruled out for Sunday's game against the Heat."
           },
           {
-            "id": "espn_cha_1",
+            "id": "espn_cha_2",
             "name": "Moussa Diabate",
             "pos": "F",
             "usage": 0.18,
@@ -2461,18 +2473,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Diabate (concussion-like symptoms) has been ruled out for Sunday's gam"
-          },
-          {
-            "id": "espn_cha_2",
-            "name": "Coby White",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen "
           }
         ]
       },
@@ -2567,6 +2567,18 @@
           },
           {
             "id": "espn_uta_0",
+            "name": "Jusuf Nurkic",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Nurkic (foot) has been ruled out for Sunday's game against the Kings."
+          },
+          {
+            "id": "espn_uta_1",
             "name": "Josh Okogie",
             "pos": "G",
             "usage": 0.18,
@@ -2576,18 +2588,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Okogie will not return to Sunday's game against the Kings due to a bac"
-          },
-          {
-            "id": "espn_uta_1",
-            "name": "Jusuf Nurkic",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Nurkic (foot) has been ruled out for Sunday's game against the Kings."
           },
           {
             "id": "espn_uta_2",
@@ -2694,15 +2694,15 @@
           },
           {
             "id": "espn_ind_0",
-            "name": "Johnny Furphy",
-            "pos": "G",
+            "name": "Pascal Siakam",
+            "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Furphy (knee) is out for Sunday's game against the Nuggets, Jeremiah J"
+            "injury_note": "Siakam (personal) has been ruled out for Sunday's game at Denver."
           },
           {
             "id": "espn_ind_1",
@@ -2711,22 +2711,22 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Nesmith (ankle) has been ruled out for Sunday's game against the Nugge"
           },
           {
             "id": "espn_ind_2",
-            "name": "Pascal Siakam",
-            "pos": "F",
+            "name": "Johnny Furphy",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Siakam (personal) has been ruled out for Sunday's game at Denver."
+            "injury_note": "Furphy (knee) is out for Sunday's game against the Nuggets, Jeremiah J"
           }
         ]
       },
@@ -3413,13 +3413,25 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Smith (knee) has been ruled out for Sunday's game against Portland."
           },
           {
             "id": "espn_det_1",
+            "name": "John Collins",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Collins (ankle) has been ruled out for Sunday's game against the Trail"
+          },
+          {
+            "id": "espn_det_2",
             "name": "Taurean Prince",
             "pos": "F",
             "usage": 0.18,
@@ -3429,18 +3441,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Prince (knee) has been ruled out for Sunday's game against the Trail B"
-          },
-          {
-            "id": "espn_det_2",
-            "name": "John Collins",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Collins (ankle) has been ruled out for Sunday's game against the Trail"
           }
         ]
       },
@@ -3784,34 +3784,34 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Miller (foot) has been ruled out for Sunday's game against the 76ers, "
           },
           {
             "id": "espn_lac_1",
-            "name": "Isaiah Jackson",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Jackson (illness) has been ruled out for Sunday's game against Philade"
-          },
-          {
-            "id": "espn_lac_2",
             "name": "Brandon Ingram",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Ingram (heel injury management) has been ruled out for Sunday's game a"
+          },
+          {
+            "id": "espn_lac_2",
+            "name": "Darius Garland",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Garland (ankle) has been ruled out for Sunday's game against Philadelp"
           }
         ]
       },
@@ -4256,7 +4256,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Black (ankle) won't play in Sunday's game against the Jazz."
