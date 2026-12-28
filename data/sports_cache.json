@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-28T21:35:22.333128+00:00",
+  "last_sync_at": "2026-12-28T22:36:14.857727+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -66,8 +66,8 @@
         "day_tag": "今日",
         "status": "12/28 - 10:30 PM EST",
         "venue": "Ball Arena",
-        "market_line": "DEN -5.5 · O/U 230.5",
-        "market_home_prob": 72.1,
+        "market_line": "DEN -6.5 · O/U 230.5",
+        "market_home_prob": 75.4,
         "home_id": "DEN",
         "home_zh": "丹佛金塊",
         "home_record": "18-12",
@@ -83,8 +83,8 @@
         "day_tag": "明日",
         "status": "12/29 - 7:00 PM EST",
         "venue": "State Farm Arena",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "ATL -4.5 · O/U 231.5",
+        "market_home_prob": 68.5,
         "home_id": "ATL",
         "home_zh": "亞特蘭大老鷹",
         "home_record": "18-13",
@@ -665,7 +665,7 @@
         "day_tag": "後天",
         "status": "Scheduled",
         "venue": "Selhurst Park",
-        "market_line": "BOU +110 · O/U 2.5",
+        "market_line": "BOU +100 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "CRY",
         "home_zh": "水晶宮",
@@ -750,7 +750,7 @@
         "day_tag": "後天",
         "status": "Scheduled",
         "venue": "Portman Road",
-        "market_line": "CHE -170 · O/U 3.5",
+        "market_line": "CHE -170 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "IPS",
         "home_zh": "伊普斯威奇",
@@ -2062,6 +2062,18 @@
           },
           {
             "id": "espn_min_0",
+            "name": "Jonathan Kuminga",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Kuminga (right shoulder AC joint sprain) is expected to miss three to "
+          },
+          {
+            "id": "espn_min_1",
             "name": "Joan Beringer",
             "pos": "F",
             "usage": 0.18,
@@ -2073,7 +2085,7 @@
             "injury_note": "Beringer (knee) has been ruled out for Monday's game at Denver."
           },
           {
-            "id": "espn_min_1",
+            "id": "espn_min_2",
             "name": "Jaylen Clark",
             "pos": "G",
             "usage": 0.18,
@@ -2083,18 +2095,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Clark (hamstring) has been ruled out for Monday's game at Denver."
-          },
-          {
-            "id": "espn_min_2",
-            "name": "Terrence Shannon Jr.",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Shannon (wrist) remains out for Monday's game against Minnesota, per V"
           }
         ]
       },
@@ -2444,18 +2444,6 @@
           },
           {
             "id": "espn_atl_0",
-            "name": "CJ McCollum",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Atlanta recalled McCollum (calf) from the G League's College Park Skyh"
-          },
-          {
-            "id": "espn_atl_1",
             "name": "Corey Kispert",
             "pos": "F",
             "usage": 0.18,
@@ -2464,7 +2452,19 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Kispert (personal) has been ruled out for Sunday's game against the Sp"
+            "injury_note": "Kispert (personal) is listed as questionable for Tuesday's game agains"
+          },
+          {
+            "id": "espn_atl_1",
+            "name": "CJ McCollum",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "McCollum (calf) is listed as questionable for Tuesday's game against t"
           },
           {
             "id": "espn_atl_2",
@@ -2576,10 +2576,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "White (groin) will be re-evaluated after Sunday's game at Miami, Owen "
+            "injury_note": "White (groin) won't play Tuesday against the Magic."
           },
           {
             "id": "espn_cha_1",
@@ -2591,7 +2591,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Reid (knee) has been ruled out for Sunday's game against the Heat."
+            "injury_note": "Reid (right patellar tendinopathy) is probable for Tuesday's game agai"
           },
           {
             "id": "espn_cha_2",
@@ -2833,31 +2833,31 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Siakam (personal) has been ruled out for Sunday's game at Denver."
+            "injury_note": "Siakam (personal reasons) is questionable for Tuesday's game against t"
           },
           {
             "id": "espn_ind_1",
-            "name": "Aaron Nesmith",
+            "name": "Tyrese Haliburton",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Nesmith (ankle) has been ruled out for Sunday's game against the Nugge"
+            "injury_note": "Haliburton (hamstring) will be re-evaluated in approximately three wee"
           },
           {
             "id": "espn_ind_2",
-            "name": "Johnny Furphy",
+            "name": "Quenton Jackson",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Furphy (knee) is out for Sunday's game against the Nuggets, Jeremiah J"
+            "injury_note": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak "
           }
         ]
       },
@@ -3910,6 +3910,18 @@
           },
           {
             "id": "espn_lac_0",
+            "name": "Isaiah Jackson",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Jackson (illness) is listed as questionable for Tuesday's game against"
+          },
+          {
+            "id": "espn_lac_1",
             "name": "Baba Miller",
             "pos": "F",
             "usage": 0.18,
@@ -3918,19 +3930,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Miller (foot) has been ruled out for Sunday's game against the 76ers, "
-          },
-          {
-            "id": "espn_lac_1",
-            "name": "Brandon Ingram",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Ingram (heel injury management) has been ruled out for Sunday's game a"
+            "injury_note": "Miller (foot) is questionable for Tuesday's game against Indiana, per "
           },
           {
             "id": "espn_lac_2",
@@ -3942,7 +3942,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Garland (ankle) has been ruled out for Sunday's game against Philadelp"
+            "injury_note": "Garland (ankle) is questionable for Tuesday's game against Indiana, pe"
           }
         ]
       },
