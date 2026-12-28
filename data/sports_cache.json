@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-28T12:51:49.164878+00:00",
+  "last_sync_at": "2026-12-28T13:59:21.026410+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -253,7 +253,7 @@
         "day_tag": "明日",
         "status": "12/28 - 9:00 PM EST",
         "venue": "Mortgage Matchup Center",
-        "market_line": "PHX -9.5 · O/U 218.5",
+        "market_line": "PHX -9.5 · O/U 219.5",
         "market_home_prob": 83.7,
         "home_id": "PHX",
         "home_zh": "鳳凰城太陽",
@@ -270,7 +270,7 @@
         "day_tag": "明日",
         "status": "12/28 - 10:30 PM EST",
         "venue": "Ball Arena",
-        "market_line": "DEN -5.5 · O/U 230.5",
+        "market_line": "DEN -5.5 · O/U 231.5",
         "market_home_prob": 72.1,
         "home_id": "DEN",
         "home_zh": "丹佛金塊",
