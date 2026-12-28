@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-28T22:36:14.857727+00:00",
+  "last_sync_at": "2026-12-28T23:36:30.411393+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -15,7 +15,7 @@
         "day_tag": "今日",
         "status": "12/28 - 7:30 PM EST",
         "venue": "Scotiabank Arena",
-        "market_line": "TOR -4.5 · O/U 222.5",
+        "market_line": "TOR -4.5 · O/U 223.5",
         "market_home_prob": 68.5,
         "home_id": "TOR",
         "home_zh": "多倫多暴龍",
@@ -32,8 +32,8 @@
         "day_tag": "今日",
         "status": "12/28 - 8:00 PM EST",
         "venue": "TD Garden",
-        "market_line": "BOS -10.5 · O/U 221.5",
-        "market_home_prob": 85.9,
+        "market_line": "BOS -9.5 · O/U 221.5",
+        "market_home_prob": 83.7,
         "home_id": "BOS",
         "home_zh": "波士頓塞爾提克",
         "home_record": "23-8",
@@ -134,8 +134,8 @@
         "day_tag": "明日",
         "status": "12/29 - 8:00 PM EST",
         "venue": "American Airlines Center",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "MIA -1.5 · O/U 231.5",
+        "market_home_prob": 43.6,
         "home_id": "DAL",
         "home_zh": "達拉斯獨行俠",
         "home_record": "19-11",
@@ -1108,18 +1108,6 @@
           },
           {
             "id": "espn_okc_0",
-            "name": "Alex Caruso",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Caruso is out for Sunday's game against the Rockets due to left ankle "
-          },
-          {
-            "id": "espn_okc_1",
             "name": "Jaylin Williams",
             "pos": "F",
             "usage": 0.18,
@@ -1128,7 +1116,31 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Williams (illness) won't play in Sunday's game against the Rockets."
+            "injury_note": "Williams (illness) is out for Tuesday's game against the Bucks."
+          },
+          {
+            "id": "espn_okc_1",
+            "name": "Ajay Mitchell",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "The Thunder announced that Mitchell suffered a torn ACL and MCL in his"
+          },
+          {
+            "id": "espn_okc_2",
+            "name": "Thomas Sorber",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Sorber underwent an arthroscopic knee procedure Tuesday to address inf"
           }
         ]
       },
@@ -1678,7 +1690,7 @@
               "sas_2",
               "sas_3"
             ],
-            "injury_note": "Wembanyama (ankle) has been ruled out for Sunday's game against the Ha"
+            "injury_note": "Wembanyama (left ankle sprain) is questionable for Tuesday's game agai"
           },
           {
             "id": "sas_2",
@@ -1736,7 +1748,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "McLaughlin (illness) has been ruled out for Sunday's game against Atla"
+            "injury_note": "McLaughlin (illness) is questionable for Tuesday's game against the Gr"
           },
           {
             "id": "espn_sas_1",
@@ -2408,7 +2420,7 @@
             "synergy": [
               "atl_1"
             ],
-            "injury_note": "Johnson will be re-evaluated in approximately 10-14 days due to a spra"
+            "injury_note": "Johnson (ankle) has progressed to on-court activities and he'll be re-"
           },
           {
             "id": "atl_3",
@@ -2444,6 +2456,30 @@
           },
           {
             "id": "espn_atl_0",
+            "name": "Mouhamed Gueye",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Gueye (foot) will be re-evaluated in approximately two weeks, Brad Row"
+          },
+          {
+            "id": "espn_atl_1",
+            "name": "Aaron Wiggins",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Wiggins (left Achilles tendinitis) is progressing in his rehabilitatio"
+          },
+          {
+            "id": "espn_atl_2",
             "name": "Corey Kispert",
             "pos": "F",
             "usage": 0.18,
@@ -2453,30 +2489,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Kispert (personal) is listed as questionable for Tuesday's game agains"
-          },
-          {
-            "id": "espn_atl_1",
-            "name": "CJ McCollum",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "McCollum (calf) is listed as questionable for Tuesday's game against t"
-          },
-          {
-            "id": "espn_atl_2",
-            "name": "Mouhamed Gueye",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Atlanta recalled Gueye (foot) from the G League's College Park Skyhawk"
           }
         ]
       },
@@ -2571,6 +2583,18 @@
           },
           {
             "id": "espn_cha_0",
+            "name": "Moussa Diabate",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Diabate (concussion-like symptoms) is listed as probable for Tuesday's"
+          },
+          {
+            "id": "espn_cha_1",
             "name": "Coby White",
             "pos": "G",
             "usage": 0.18,
@@ -2582,7 +2606,7 @@
             "injury_note": "White (groin) won't play Tuesday against the Magic."
           },
           {
-            "id": "espn_cha_1",
+            "id": "espn_cha_2",
             "name": "Naz Reid",
             "pos": "C",
             "usage": 0.18,
@@ -2592,18 +2616,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Reid (right patellar tendinopathy) is probable for Tuesday's game agai"
-          },
-          {
-            "id": "espn_cha_2",
-            "name": "Moussa Diabate",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Diabate (concussion-like symptoms) has been ruled out for Sunday's gam"
           }
         ]
       },
@@ -2825,6 +2837,18 @@
           },
           {
             "id": "espn_ind_0",
+            "name": "Jarace Walker",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Walker (illness) is listed as questionable for Tuesday's game against "
+          },
+          {
+            "id": "espn_ind_1",
             "name": "Pascal Siakam",
             "pos": "F",
             "usage": 0.18,
@@ -2836,7 +2860,7 @@
             "injury_note": "Siakam (personal reasons) is questionable for Tuesday's game against t"
           },
           {
-            "id": "espn_ind_1",
+            "id": "espn_ind_2",
             "name": "Tyrese Haliburton",
             "pos": "G",
             "usage": 0.18,
@@ -2846,18 +2870,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Haliburton (hamstring) will be re-evaluated in approximately three wee"
-          },
-          {
-            "id": "espn_ind_2",
-            "name": "Quenton Jackson",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak "
           }
         ]
       },
@@ -3309,27 +3321,27 @@
           },
           {
             "id": "espn_tor_1",
-            "name": "Nate Bittle",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Bittle (shin) has been downgraded to probable for Monday's game agains"
-          },
-          {
-            "id": "espn_tor_2",
-            "name": "Jamison Battle",
+            "name": "Trayce Jackson-Davis",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Battle (ankle) is listed as questionable for Monday's game against the"
+            "injury_note": "Jackson-Davis (ankle) has been ruled out for Monday's game against New"
+          },
+          {
+            "id": "espn_tor_2",
+            "name": "Kawhi Leonard",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Leonard (knee) will be sidelined until at least the All-Star break aft"
           }
         ]
       },
@@ -3619,7 +3631,7 @@
               "dal_2",
               "dal_3"
             ],
-            "injury_note": "Head coach Dusty May said Monday that Irving (knee) is moving well and"
+            "injury_note": "Irving (left knee injury management) is out for Tuesday's game against"
           },
           {
             "id": "dal_2",
@@ -3640,10 +3652,11 @@
             "usage": 0.2,
             "impact": 2.9,
             "vorp": 2.4,
-            "status": "Active",
+            "status": "Out",
             "synergy": [
               "dal_1"
-            ]
+            ],
+            "injury_note": "Washington (finger) will remain on the inactive list for Tuesday's gam"
           },
           {
             "id": "dal_4",
@@ -3673,22 +3686,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Lawal (ankle) is out for Saturday's game against the Suns."
-          },
-          {
-            "id": "espn_dal_1",
-            "name": "Jett Howard",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Howard (knee) has been ruled out for Wednesday's game against the King"
+            "injury_note": "Lawal (ankle) has been ruled out for Tuesday's game against the Heat."
           }
         ]
       },
