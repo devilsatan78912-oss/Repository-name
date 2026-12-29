@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-29T20:39:30.382155+00:00",
+  "last_sync_at": "2026-12-29T21:36:53.904851+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -32,7 +32,7 @@
         "day_tag": "今日",
         "status": "12/29 - 7:00 PM EST",
         "venue": "Spectrum Center",
-        "market_line": "CHA -1.5 · O/U 203.5",
+        "market_line": "CHA -1.5 · O/U 204.5",
         "market_home_prob": 56.4,
         "home_id": "CHA",
         "home_zh": "夏洛特黃蜂",
@@ -49,8 +49,8 @@
         "day_tag": "今日",
         "status": "12/29 - 7:00 PM EST",
         "venue": "Gainbridge Fieldhouse",
-        "market_line": "IND -9.5 · O/U 221.5",
-        "market_home_prob": 83.7,
+        "market_line": "IND -8.5 · O/U 221.5",
+        "market_home_prob": 81.2,
         "home_id": "IND",
         "home_zh": "印第安納溜馬",
         "home_record": "14-18",
@@ -134,8 +134,8 @@
         "day_tag": "今日",
         "status": "12/29 - 10:00 PM EST",
         "venue": "Golden 1 Center",
-        "market_line": "PHI -9.5 · O/U 228.5",
-        "market_home_prob": 16.3,
+        "market_line": "PHI -8.5 · O/U 227.5",
+        "market_home_prob": 18.8,
         "home_id": "SAC",
         "home_zh": "沙加緬度國王",
         "home_record": "4-26",
@@ -595,16 +595,16 @@
         "start_time_utc": "2026-12-29T19:30Z",
         "start_time_tw": "12/30 03:30 (台北)",
         "day_tag": "今日",
-        "status": "50'",
+        "status": "FT",
         "venue": "The MKM Stadium",
-        "market_line": "LEE -130 · O/U 2.5",
-        "market_home_prob": 5.0,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "HUL",
         "home_zh": "Hull City",
-        "home_record": "6-7-4",
+        "home_record": "6-7-5",
         "away_id": "LEE",
         "away_zh": "里茲聯",
-        "away_record": "7-6-4"
+        "away_record": "8-6-4"
       },
       {
         "event_id": "401879186",
@@ -612,16 +612,16 @@
         "start_time_utc": "2026-12-29T19:30Z",
         "start_time_tw": "12/30 03:30 (台北)",
         "day_tag": "今日",
-        "status": "53'",
+        "status": "FT",
         "venue": "Tottenham Hotspur Stadium",
-        "market_line": "BHA +115 · O/U 2.5",
-        "market_home_prob": 5.0,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "TOT",
         "home_zh": "熱刺",
-        "home_record": "6-5-6",
+        "home_record": "6-6-6",
         "away_id": "BHA",
         "away_zh": "布萊頓",
-        "away_record": "10-3-4"
+        "away_record": "10-4-4"
       },
       {
         "event_id": "401879192",
@@ -629,7 +629,7 @@
         "start_time_utc": "2026-12-29T20:15Z",
         "start_time_tw": "12/30 04:15 (台北)",
         "day_tag": "今日",
-        "status": "24'",
+        "status": "62'",
         "venue": "Hill Dickinson Stadium",
         "market_line": "MNC -175 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -682,7 +682,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "Craven Cottage",
-        "market_line": "ARS -200 · O/U 2.5",
+        "market_line": "ARS -195 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "FUL",
         "home_zh": "富勒姆",
@@ -1976,10 +1976,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Brown (hamstring) is questionable for Tuesday's game against Sacrament"
+            "injury_note": "Brown (left hamstring) is out for Tuesday's game against Sacramento, p"
           },
           {
             "id": "espn_phi_1",
@@ -2352,18 +2352,6 @@
           },
           {
             "id": "espn_por_0",
-            "name": "Damian Lillard",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Lillard (calf), who remains listed as questionable, has been cleared t"
-          },
-          {
-            "id": "espn_por_1",
             "name": "Donovan Clingan",
             "pos": "C",
             "usage": 0.18,
@@ -2375,7 +2363,7 @@
             "injury_note": "Clingan (ankle) is listed as questionable for Tuesday's game against t"
           },
           {
-            "id": "espn_por_2",
+            "id": "espn_por_1",
             "name": "Vit Krejci",
             "pos": "G",
             "usage": 0.18,
@@ -2385,6 +2373,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Krejci underwent surgery on his fractured left ankle Wednesday and wil"
+          },
+          {
+            "id": "espn_por_2",
+            "name": "Shaedon Sharpe",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Sharpe suffered a torn meniscus in his knee and is expected to miss si"
           }
         ]
       },
@@ -3091,27 +3091,15 @@
           },
           {
             "id": "espn_nop_0",
-            "name": "Karlo Matkovic",
+            "name": "Saddiq Bey",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Matkovic (Achilles) is listed as questionable for Saturday's game agai"
-          },
-          {
-            "id": "espn_nop_1",
-            "name": "Bennedict Mathurin",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Mathurin (foot) is questionable for Saturday's game against the Nets."
+            "injury_note": "Bey logged 16 points (6-11 FG, 2-5 3Pt, 2-2 FT), three rebounds, two a"
           }
         ]
       },
@@ -3333,6 +3321,18 @@
           },
           {
             "id": "espn_tor_0",
+            "name": "Immanuel Quickley",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Quickley finished with 23 points (8-15 FG, 3-8 3Pt, 4-8 FT), four rebo"
+          },
+          {
+            "id": "espn_tor_1",
             "name": "Scottie Barnes",
             "pos": "F",
             "usage": 0.18,
@@ -3344,7 +3344,7 @@
             "injury_note": "Barnes (right knee strain) has resumed on-court activities as part of "
           },
           {
-            "id": "espn_tor_1",
+            "id": "espn_tor_2",
             "name": "Trayce Jackson-Davis",
             "pos": "F",
             "usage": 0.18,
@@ -3354,18 +3354,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Jackson-Davis (ankle) has been ruled out for Monday's game against New"
-          },
-          {
-            "id": "espn_tor_2",
-            "name": "Kawhi Leonard",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Leonard (knee) will be sidelined until at least the All-Star break aft"
           }
         ]
       },
@@ -3587,6 +3575,30 @@
           },
           {
             "id": "espn_det_0",
+            "name": "Tolu Smith",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Smith (knee) is questionable for Wednesday's game against the Pelicans"
+          },
+          {
+            "id": "espn_det_1",
+            "name": "Jalen Duren",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Duren (hamstring) is questionable for Wednesday's game against the Pel"
+          },
+          {
+            "id": "espn_det_2",
             "name": "John Collins",
             "pos": "F",
             "usage": 0.18,
@@ -3596,30 +3608,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Pistons head coach J.B. Bickerstaff indicated Tuesday that Collins (an"
-          },
-          {
-            "id": "espn_det_1",
-            "name": "Tolu Smith",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Smith (knee) has been ruled out for Sunday's game against Portland."
-          },
-          {
-            "id": "espn_det_2",
-            "name": "Taurean Prince",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Prince (knee) has been ruled out for Sunday's game against the Trail B"
           }
         ]
       },
@@ -4201,7 +4189,7 @@
           },
           {
             "id": "espn_hou_0",
-            "name": "Jabari Smith Jr.",
+            "name": "Tari Eason",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
@@ -4209,7 +4197,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Smith (ankle) is listed as probable for Sunday's game against the Thun"
+            "injury_note": "Eason (thigh) is questionable for Tuesday's game against the Lakers."
           }
         ]
       },
@@ -7635,7 +7623,7 @@
         "xg_for": 2.02,
         "xg_against": 1.48,
         "tactical_style": "Ultra-High Press (極端高位逼搶)",
-        "record": "6-5-6",
+        "record": "6-6-6",
         "recent_results": [
           "W",
           "L",
@@ -7725,11 +7713,11 @@
         "id": "LEE",
         "name": "Leeds United",
         "zh_name": "里茲聯",
-        "elo": 1780.0,
+        "elo": 1787.1,
         "xg_for": 1.92,
         "xg_against": 1.2,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
-        "record": "7-6-4",
+        "record": "8-6-4",
         "recent_results": [
           "W",
           "L",
@@ -8085,11 +8073,11 @@
         "id": "BHA",
         "name": "Brighton & Hove Albion",
         "zh_name": "布萊頓",
-        "elo": 1810.0,
+        "elo": 1807.0,
         "xg_for": 1.95,
         "xg_against": 1.17,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
-        "record": "10-3-4",
+        "record": "10-4-4",
         "recent_results": [
           "W",
           "L",
@@ -8445,11 +8433,11 @@
         "id": "HUL",
         "name": "Hull City",
         "zh_name": "Hull City",
-        "elo": 1770.0,
+        "elo": 1760.4,
         "xg_for": 1.85,
         "xg_against": 1.25,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
-        "record": "6-7-4",
+        "record": "6-7-5",
         "recent_results": [
           "W",
           "L",
