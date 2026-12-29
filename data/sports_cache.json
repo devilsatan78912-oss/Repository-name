@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-29T21:36:53.904851+00:00",
+  "last_sync_at": "2026-12-29T22:31:34.454577+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -49,8 +49,8 @@
         "day_tag": "今日",
         "status": "12/29 - 7:00 PM EST",
         "venue": "Gainbridge Fieldhouse",
-        "market_line": "IND -8.5 · O/U 221.5",
-        "market_home_prob": 81.2,
+        "market_line": "IND -9.5 · O/U 222.5",
+        "market_home_prob": 83.7,
         "home_id": "IND",
         "home_zh": "印第安納溜馬",
         "home_record": "14-18",
@@ -629,16 +629,16 @@
         "start_time_utc": "2026-12-29T20:15Z",
         "start_time_tw": "12/30 04:15 (台北)",
         "day_tag": "今日",
-        "status": "62'",
+        "status": "FT",
         "venue": "Hill Dickinson Stadium",
-        "market_line": "MNC -175 · O/U 2.5",
-        "market_home_prob": 5.0,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "EVE",
         "home_zh": "艾佛頓",
-        "home_record": "4-6-7",
+        "home_record": "4-7-7",
         "away_id": "MCI",
         "away_zh": "曼城",
-        "away_record": "10-4-3"
+        "away_record": "10-5-3"
       },
       {
         "event_id": "401878730",
@@ -699,7 +699,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "Old Trafford",
-        "market_line": "MAN -175 · O/U 2.5",
+        "market_line": "MAN -170 · O/U 2.5",
         "market_home_prob": 95.0,
         "home_id": "MAN",
         "home_zh": "Manchester United",
@@ -862,15 +862,15 @@
           },
           {
             "id": "espn_bos_0",
-            "name": "Amari Williams",
-            "pos": "F",
+            "name": "Devin Carter",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Williams (teeth) is out for Friday's game against the Heat, Bobby Kriv"
+            "injury_note": "Carter (right wrist sprain) is questionable for Wednesday's game again"
           }
         ]
       },
@@ -2225,6 +2225,30 @@
           },
           {
             "id": "espn_was_0",
+            "name": "Kyshawn George",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "George (groin) is questionable for Wednesday's game against Toronto."
+          },
+          {
+            "id": "espn_was_1",
+            "name": "Will Riley",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Riley (migraine) is listed as questionable for Wednesday's game at Tor"
+          },
+          {
+            "id": "espn_was_2",
             "name": "Kristaps Porzingis",
             "pos": "C",
             "usage": 0.18,
@@ -2234,30 +2258,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Porzingis (illness) was traded to the Wizards as part of Washington's "
-          },
-          {
-            "id": "espn_was_1",
-            "name": "Moses Moody",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Moody was traded by the Warriors to Washington as part of the deal for"
-          },
-          {
-            "id": "espn_was_2",
-            "name": "Draymond Green",
-            "pos": "PF",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Green was traded to the Wizards on Tuesday as part of a deal that send"
           }
         ]
       },
@@ -2480,18 +2480,6 @@
           },
           {
             "id": "espn_atl_0",
-            "name": "CJ McCollum",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "McCollum (calf) has been upgraded to probable for Tuesday's game again"
-          },
-          {
-            "id": "espn_atl_1",
             "name": "Mouhamed Gueye",
             "pos": "F",
             "usage": 0.18,
@@ -2503,7 +2491,7 @@
             "injury_note": "Gueye (foot) will be re-evaluated in approximately two weeks, Brad Row"
           },
           {
-            "id": "espn_atl_2",
+            "id": "espn_atl_1",
             "name": "Aaron Wiggins",
             "pos": "G",
             "usage": 0.18,
@@ -2513,6 +2501,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Wiggins (left Achilles tendinitis) is progressing in his rehabilitatio"
+          },
+          {
+            "id": "espn_atl_2",
+            "name": "Asa Newell",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Newell underwent surgery Tuesday for a plantar plate tear in his left "
           }
         ]
       },
@@ -3099,7 +3099,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Bey logged 16 points (6-11 FG, 2-5 3Pt, 2-2 FT), three rebounds, two a"
+            "injury_note": "Bey (illness) is questionable for Wednesday's game against the Pistons"
           }
         ]
       },
@@ -3321,6 +3321,18 @@
           },
           {
             "id": "espn_tor_0",
+            "name": "Nate Bittle",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Bittle (shin) is listed as questionable for Wednesday's game against t"
+          },
+          {
+            "id": "espn_tor_1",
             "name": "Immanuel Quickley",
             "pos": "G",
             "usage": 0.18,
@@ -3329,10 +3341,10 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Quickley finished with 23 points (8-15 FG, 3-8 3Pt, 4-8 FT), four rebo"
+            "injury_note": "Quickley (finger sprain) is questionable for Wednesday's game against "
           },
           {
-            "id": "espn_tor_1",
+            "id": "espn_tor_2",
             "name": "Scottie Barnes",
             "pos": "F",
             "usage": 0.18,
@@ -3342,18 +3354,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Barnes (right knee strain) has resumed on-court activities as part of "
-          },
-          {
-            "id": "espn_tor_2",
-            "name": "Trayce Jackson-Davis",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Jackson-Davis (ankle) has been ruled out for Monday's game against New"
           }
         ]
       },
@@ -7143,11 +7143,11 @@
         "id": "MCI",
         "name": "Manchester City",
         "zh_name": "曼城",
-        "elo": 1820.0,
+        "elo": 1816.5,
         "xg_for": 2.28,
         "xg_against": 0.94,
         "tactical_style": "Possession Control (高控球傳控)",
-        "record": "10-4-3",
+        "record": "10-5-3",
         "recent_results": [
           "W",
           "W",
@@ -7713,7 +7713,7 @@
         "id": "LEE",
         "name": "Leeds United",
         "zh_name": "里茲聯",
-        "elo": 1787.1,
+        "elo": 1787.7,
         "xg_for": 1.92,
         "xg_against": 1.2,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7803,11 +7803,11 @@
         "id": "EVE",
         "name": "Everton",
         "zh_name": "艾佛頓",
-        "elo": 1720.0,
+        "elo": 1721.5,
         "xg_for": 1.7,
         "xg_against": 1.35,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
-        "record": "4-6-7",
+        "record": "4-7-7",
         "recent_results": [
           "W",
           "L",
@@ -8073,7 +8073,7 @@
         "id": "BHA",
         "name": "Brighton & Hove Albion",
         "zh_name": "布萊頓",
-        "elo": 1807.0,
+        "elo": 1806.7,
         "xg_for": 1.95,
         "xg_against": 1.17,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8433,7 +8433,7 @@
         "id": "HUL",
         "name": "Hull City",
         "zh_name": "Hull City",
-        "elo": 1760.4,
+        "elo": 1759.5,
         "xg_for": 1.85,
         "xg_against": 1.25,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
