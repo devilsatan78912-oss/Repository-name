@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-29T06:52:50.711780+00:00",
+  "last_sync_at": "2026-12-29T08:09:32.729495+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -597,7 +597,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "The MKM Stadium",
-        "market_line": "LEE -120 · O/U 2.5",
+        "market_line": "LEE -125 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "HUL",
         "home_zh": "Hull City",
@@ -878,7 +878,7 @@
         "id": "DEN",
         "name": "Denver Nuggets",
         "zh_name": "丹佛金塊",
-        "elo": 1578.0,
+        "elo": 1577.5,
         "off_rating": 118.9,
         "def_rating": 113.5,
         "pace": 97.4,
@@ -1987,7 +1987,7 @@
         "id": "MIN",
         "name": "Minnesota Timberwolves",
         "zh_name": "明尼蘇達灰狼",
-        "elo": 1599.7,
+        "elo": 1600.0,
         "off_rating": 118.9,
         "def_rating": 112.4,
         "pace": 99.0,
