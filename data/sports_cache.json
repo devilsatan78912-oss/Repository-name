@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-29T09:24:20.797703+00:00",
+  "last_sync_at": "2026-12-29T10:22:20.207171+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -117,8 +117,8 @@
         "day_tag": "明日",
         "status": "12/29 - 7:00 PM EST",
         "venue": "Gainbridge Fieldhouse",
-        "market_line": "IND -7.5 · O/U 224.5",
-        "market_home_prob": 78.5,
+        "market_line": "IND -6.5 · O/U 224.5",
+        "market_home_prob": 75.4,
         "home_id": "IND",
         "home_zh": "印第安納溜馬",
         "home_record": "14-18",
@@ -219,7 +219,7 @@
         "day_tag": "明日",
         "status": "12/29 - 10:30 PM EST",
         "venue": "crypto.com Arena",
-        "market_line": "HOU -3.5 · O/U 226.5",
+        "market_line": "HOU -3.5 · O/U 225.5",
         "market_home_prob": 35.4,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
