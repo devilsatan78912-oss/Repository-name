@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-29T18:46:19.820391+00:00",
+  "last_sync_at": "2026-12-29T19:47:13.704059+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -32,7 +32,7 @@
         "day_tag": "今日",
         "status": "12/29 - 7:00 PM EST",
         "venue": "Spectrum Center",
-        "market_line": "CHA -1.5 · O/U 202.5",
+        "market_line": "CHA -1.5 · O/U 203.5",
         "market_home_prob": 56.4,
         "home_id": "CHA",
         "home_zh": "夏洛特黃蜂",
@@ -66,7 +66,7 @@
         "day_tag": "今日",
         "status": "12/29 - 8:00 PM EST",
         "venue": "American Airlines Center",
-        "market_line": "MIA -1.5 · O/U 229.5",
+        "market_line": "MIA -1.5 · O/U 230.5",
         "market_home_prob": 43.6,
         "home_id": "DAL",
         "home_zh": "達拉斯獨行俠",
@@ -134,7 +134,7 @@
         "day_tag": "今日",
         "status": "12/29 - 10:00 PM EST",
         "venue": "Golden 1 Center",
-        "market_line": "PHI -9.5 · O/U 229.5",
+        "market_line": "PHI -9.5 · O/U 228.5",
         "market_home_prob": 16.3,
         "home_id": "SAC",
         "home_zh": "沙加緬度國王",
@@ -151,8 +151,8 @@
         "day_tag": "今日",
         "status": "12/29 - 10:30 PM EST",
         "venue": "crypto.com Arena",
-        "market_line": "HOU -2.5 · O/U 225.5",
-        "market_home_prob": 39.4,
+        "market_line": "HOU -1.5 · O/U 224.5",
+        "market_home_prob": 43.6,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
         "home_record": "24-8",
@@ -595,7 +595,7 @@
         "start_time_utc": "2026-12-29T19:30Z",
         "start_time_tw": "12/30 03:30 (台北)",
         "day_tag": "今日",
-        "status": "Scheduled",
+        "status": "17'",
         "venue": "The MKM Stadium",
         "market_line": "LEE -130 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -612,7 +612,7 @@
         "start_time_utc": "2026-12-29T19:30Z",
         "start_time_tw": "12/30 03:30 (台北)",
         "day_tag": "今日",
-        "status": "Scheduled",
+        "status": "17'",
         "venue": "Tottenham Hotspur Stadium",
         "market_line": "BHA +115 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -631,7 +631,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Hill Dickinson Stadium",
-        "market_line": "MNC -165 · O/U 2.5",
+        "market_line": "MNC -175 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "EVE",
         "home_zh": "艾佛頓",
@@ -733,7 +733,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "Villa Park",
-        "market_line": "LIV +150 · O/U 3.5",
+        "market_line": "AVL +150 · O/U 3.5",
         "market_home_prob": 5.0,
         "home_id": "AVL",
         "home_zh": "阿斯頓維拉",
@@ -1364,6 +1364,18 @@
           },
           {
             "id": "espn_gsw_0",
+            "name": "Anthony Davis",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "The Wizards are trading Davis to the Warriors in exchange for Draymond"
+          },
+          {
+            "id": "espn_gsw_1",
             "name": "Al Horford",
             "pos": "C",
             "usage": 0.18,
@@ -1375,7 +1387,7 @@
             "injury_note": "Horford will not play in Monday's game against the Suns for rest purpo"
           },
           {
-            "id": "espn_gsw_1",
+            "id": "espn_gsw_2",
             "name": "Will Richard",
             "pos": "G",
             "usage": 0.18,
@@ -1385,18 +1397,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Richard won't return to Monday's game against the Suns due to lower ba"
-          },
-          {
-            "id": "espn_gsw_2",
-            "name": "De'Anthony Melton",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Head coach Steve Kerr stated postgame Sunday that Melton (knee) is out"
           }
         ]
       },
@@ -2225,6 +2225,18 @@
           },
           {
             "id": "espn_was_0",
+            "name": "Kristaps Porzingis",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Porzingis (illness) was traded to the Wizards as part of Washington's "
+          },
+          {
+            "id": "espn_was_1",
             "name": "Moses Moody",
             "pos": "G",
             "usage": 0.18,
@@ -2236,7 +2248,7 @@
             "injury_note": "Moody was traded by the Warriors to Washington as part of the deal for"
           },
           {
-            "id": "espn_was_1",
+            "id": "espn_was_2",
             "name": "Draymond Green",
             "pos": "PF",
             "usage": 0.18,
@@ -2246,18 +2258,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Green was traded to the Wizards on Tuesday as part of a deal that send"
-          },
-          {
-            "id": "espn_was_2",
-            "name": "Kyshawn George",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "George (groin) has been ruled out for Sunday's game at Cleveland."
           }
         ]
       },
@@ -2607,15 +2607,15 @@
           },
           {
             "id": "espn_cha_0",
-            "name": "Moussa Diabate",
-            "pos": "F",
+            "name": "Kon Knueppel",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Diabate (concussion-like symptoms) is listed as probable for Tuesday's"
+            "injury_note": "Knueppel (hamstring) is now practicing with the Hornets after progress"
           },
           {
             "id": "espn_cha_1",
@@ -2627,19 +2627,19 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "White (groin) won't play Tuesday against the Magic."
+            "injury_note": "White (groin strain) will be re-evaluated in two weeks, per Nick Carbo"
           },
           {
             "id": "espn_cha_2",
-            "name": "Naz Reid",
-            "pos": "C",
+            "name": "Moussa Diabate",
+            "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Reid (right patellar tendinopathy) is probable for Tuesday's game agai"
+            "injury_note": "Diabate (concussion-like symptoms) is listed as probable for Tuesday's"
           }
         ]
       },
@@ -3230,15 +3230,15 @@
           },
           {
             "id": "espn_orl_2",
-            "name": "Jase Richardson",
-            "pos": "G",
+            "name": "Franz Wagner",
+            "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Richardson (concussion) is questionable for Tuesday's game against the"
+            "injury_note": "Wagner (ankle) is progressing well in his recovery and is expected to "
           }
         ]
       },
