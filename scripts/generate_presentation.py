@@ -1,4 +1,4 @@
-"""Generate a 9-slide 16:9 Cyberpunk Dark-Tech Presentation for the Sports Win-Rate Analytics Platform."""
+"""Generate a 10-slide 16:9 Dark-Tech Capstone Presentation for the Sports Win-Rate Analytics Platform."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from pptx.util import Inches, Pt
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = BASE_DIR / "docs" / "Sports_WinRate_Analytics_Presentation.pptx"
 
-# Cyberpunk Dark-Tech Color Palette (consistent with Web UI)
+# Clean Dark-Tech Color Palette (consistent with Web UI)
 BG_DARK = RGBColor(5, 8, 22)          # #050816
 CARD_BG = RGBColor(12, 19, 44)        # #0C132C
 CARD_BG_ALT = RGBColor(18, 26, 58)    # #121A3A
@@ -48,7 +48,7 @@ def add_rect(
     height: float,
     fill_color: Optional[RGBColor] = CARD_BG,
     border_color: Optional[RGBColor] = CYAN,
-    border_pt: float = 1.25,
+    border_pt: float = 1.2,
     shape_type=MSO_SHAPE.RECTANGLE,
 ):
     shape = slide.shapes.add_shape(
@@ -109,7 +109,7 @@ def add_bullets(
     font_size: int = 14,
     color: RGBColor = TEXT_MAIN,
     bullet_prefix: str = "▸ ",
-    space_after: int = 6,
+    space_after: int = 8,
 ):
     tb = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
     tf = tb.text_frame
@@ -131,12 +131,10 @@ def add_bullets(
 
 def add_header_and_footer(slide, page_num: int, total_pages: int, tag: str, title: str, subtitle: str = "") -> None:
     set_slide_bg(slide)
-    # Top neon accent strip
     add_rect(slide, 0, 0, 13.333, 0.08, fill_color=CYAN, border_color=None)
     add_rect(slide, 9.2, 0, 4.133, 0.08, fill_color=MAGENTA, border_color=None)
 
-    # Tag pill
-    pill = add_rect(slide, 0.55, 0.30, 2.6, 0.32, fill_color=CARD_BG_ALT, border_color=CYAN, border_pt=1.0)
+    pill = add_rect(slide, 0.55, 0.30, 2.75, 0.32, fill_color=CARD_BG_ALT, border_color=CYAN, border_pt=1.0)
     tf = pill.text_frame
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
     p = tf.paragraphs[0]
@@ -148,22 +146,19 @@ def add_header_and_footer(slide, page_num: int, total_pages: int, tag: str, titl
     r.font.bold = True
     r.font.color.rgb = CYAN
 
-    # Title
-    add_textbox(slide, 0.55, 0.66, 12.2, 0.55, title, font_size=26, color=TEXT_MAIN, bold=True)
+    add_textbox(slide, 0.55, 0.66, 12.2, 0.52, title, font_size=26, color=TEXT_MAIN, bold=True)
     if subtitle:
-        add_textbox(slide, 0.55, 1.18, 12.2, 0.36, subtitle, font_size=13, color=TEXT_MUTED)
+        add_textbox(slide, 0.55, 1.18, 12.2, 0.34, subtitle, font_size=13, color=TEXT_MUTED)
 
-    # Divider line
     add_rect(slide, 0.55, 1.56, 12.23, 0.02, fill_color=BORDER_DIM, border_color=None)
 
-    # Footer
     add_textbox(
         slide,
         0.55,
         7.12,
         9.5,
         0.28,
-        "Sports Win-Rate Analytics Platform  |  離散數學 × 多因子量化分析 × AI 賽前簡報",
+        "Sports Win-Rate Analytics Platform  |  可驗證運動勝率數據分析與追蹤系統",
         font_size=10,
         color=TEXT_MUTED,
     )
@@ -214,21 +209,22 @@ def add_card(
     bullets: List[str],
     accent: RGBColor = CYAN,
     title_size: int = 16,
-    body_size: int = 13,
+    body_size: int = 13.5,
+    space_after: int = 7,
 ) -> None:
-    add_rect(slide, left, top, width, height, fill_color=CARD_BG, border_color=accent, border_pt=1.25)
+    add_rect(slide, left, top, width, height, fill_color=CARD_BG, border_color=accent, border_pt=1.2)
     add_rect(slide, left, top, width, 0.06, fill_color=accent, border_color=None)
-    add_textbox(slide, left + 0.16, top + 0.14, width - 0.32, 0.4, title, font_size=title_size, color=accent, bold=True)
+    add_textbox(slide, left + 0.18, top + 0.16, width - 0.36, 0.38, title, font_size=title_size, color=accent, bold=True)
     add_bullets(
         slide,
-        left + 0.16,
-        top + 0.58,
-        width - 0.32,
-        height - 0.70,
+        left + 0.18,
+        top + 0.60,
+        width - 0.36,
+        height - 0.72,
         bullets,
         font_size=body_size,
         color=TEXT_MAIN,
-        space_after=5,
+        space_after=space_after,
     )
 
 
@@ -240,60 +236,56 @@ def build_presentation() -> Path:
     total_pages = 10
 
     # =========================================================================
-    # SLIDE 1: 封面 (Cover)
+    # SLIDE 1: 封面 (Cover — 主打「可驗證、誠實記錄的系統」，避免單一子集誤導)
     # =========================================================================
     s1 = prs.slides.add_slide(blank_layout)
     set_slide_bg(s1)
-    # Decorative cyber glow strips
-    add_rect(s1, 0, 0, 13.333, 0.12, fill_color=CYAN, border_color=None)
-    add_rect(s1, 8.8, 0, 4.533, 0.12, fill_color=MAGENTA, border_color=None)
-    add_rect(s1, 0, 7.38, 13.333, 0.12, fill_color=VIOLET, border_color=None)
+    add_rect(s1, 0, 0, 13.333, 0.10, fill_color=CYAN, border_color=None)
+    add_rect(s1, 8.8, 0, 4.533, 0.10, fill_color=MAGENTA, border_color=None)
+    add_rect(s1, 0, 7.40, 13.333, 0.10, fill_color=VIOLET, border_color=None)
 
-    # Left vertical neon bar
-    add_rect(s1, 0.85, 1.45, 0.10, 4.4, fill_color=CYAN, border_color=None)
-    add_rect(s1, 0.85, 4.10, 0.10, 1.75, fill_color=MAGENTA, border_color=None)
+    add_rect(s1, 0.85, 1.45, 0.09, 4.35, fill_color=CYAN, border_color=None)
+    add_rect(s1, 0.85, 4.05, 0.09, 1.75, fill_color=MAGENTA, border_color=None)
 
-    # Cyber badge
-    badge = add_rect(s1, 1.25, 1.48, 4.3, 0.40, fill_color=CARD_BG_ALT, border_color=CYAN, border_pt=1.2)
+    badge = add_rect(s1, 1.25, 1.48, 3.85, 0.38, fill_color=CARD_BG_ALT, border_color=CYAN, border_pt=1.1)
     tf = badge.text_frame
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
     p = tf.paragraphs[0]
     p.alignment = PP_ALIGN.CENTER
     r = p.add_run()
-    r.text = "CYBER-QUANT 3D  ·  CAPSTONE PROJECT"
+    r.text = "SPORTS DATA ANALYTICS  ·  PROJECT"
     r.font.name = FONT_EN
-    r.font.size = Pt(11)
+    r.font.size = Pt(10.5)
     r.font.bold = True
     r.font.color.rgb = CYAN
 
     add_textbox(
-        s1, 1.25, 2.08, 11.2, 0.95,
+        s1, 1.25, 2.06, 11.2, 0.90,
         "Sports Win-Rate Analytics Platform",
         font_size=40, color=TEXT_MAIN, bold=True, font_name=FONT_EN,
     )
     add_textbox(
-        s1, 1.25, 3.00, 11.2, 0.65,
-        "多運動勝率數據分析與預測系統",
+        s1, 1.25, 2.96, 11.2, 0.62,
+        "多運動勝率分析與可驗證實盤追蹤系統",
         font_size=28, color=CYAN, bold=True,
     )
     add_textbox(
-        s1, 1.25, 3.78, 10.8, 0.65,
-        "結合離散數學圖論、集合論、馬可夫鏈、Walk-Forward 真實回測與知識寶庫自我進化之全端量化平台",
+        s1, 1.25, 3.74, 10.8, 0.62,
+        "整合公開賽事管線、多因子統計建模、賽前自動封盤對答案與消融回測之全端分析平台",
         font_size=15, color=TEXT_MUTED,
     )
 
-    # Bottom KPI highlight cards on cover
     cover_stats: List[Tuple[str, str, RGBColor]] = [
-        ("三大職業運動", "NBA · MLB · 英超", CYAN),
-        ("7 大量化因子", "圖論 · 集合 · 馬可夫鏈", MAGENTA),
-        ("NBA S 級實測", "85.2% (23/27)", EMERALD),
-        ("雲端公開部署", "Render Live Web App", AMBER),
+        ("支援聯賽", "NBA · MLB · 英超", CYAN),
+        ("核心驗證機制", "賽前封盤 · 自動對答案", MAGENTA),
+        ("近期純實盤紀錄", "20 / 29 (69.0%, 累積中)", EMERALD),
+        ("雲端與工程品質", "Render 部署 · 12 項測試", AMBER),
     ]
     for i, (lbl, val, col) in enumerate(cover_stats):
         cx = 1.25 + i * 2.82
-        add_rect(s1, cx, 4.85, 2.60, 1.02, fill_color=CARD_BG, border_color=col, border_pt=1.3)
-        add_textbox(s1, cx + 0.14, 4.96, 2.32, 0.30, lbl, font_size=11.5, color=TEXT_MUTED)
-        add_textbox(s1, cx + 0.14, 5.28, 2.32, 0.45, val, font_size=15.5, color=col, bold=True)
+        add_rect(s1, cx, 4.82, 2.60, 1.02, fill_color=CARD_BG, border_color=col, border_pt=1.2)
+        add_textbox(s1, cx + 0.14, 4.94, 2.32, 0.30, lbl, font_size=11.5, color=TEXT_MUTED)
+        add_textbox(s1, cx + 0.14, 5.28, 2.32, 0.45, val, font_size=15, color=col, bold=True)
 
     add_textbox(
         s1, 1.25, 6.45, 10.8, 0.40,
@@ -307,257 +299,263 @@ def build_presentation() -> Path:
     s2 = prs.slides.add_slide(blank_layout)
     add_header_and_footer(
         s2, 2, total_pages, "01 · MOTIVATION & GOALS",
-        "專案動機與核心目標",
-        "解決傳統主觀猜測與黑盒預測痛點，打造可解釋、可驗證、每日自我進化的量化分析平台",
+        "專案動機與核心設計原則",
+        "重點不在追求單一誇張勝率，而在建立「可解釋、可驗證、誠實留存實戰紀錄」的分析閉環",
     )
 
     add_card(
-        s2, 0.55, 1.80, 5.95, 2.45,
-        "🎯 傳統運動分析的三大痛點",
+        s2, 0.55, 1.82, 5.95, 2.40,
+        "問題定義",
         [
-            "主觀偏誤嚴重：過度依賴直覺或單一戰績，忽略背靠背疲勞與對位剋制。",
-            "傷兵與賽程資訊零散：賽前臨時輪休常導致勝率劇烈反轉，人工難以即時重算。",
-            "缺乏閉環復盤機制：預測失準後未系統化歸因，模型無法從錯誤中學習修正。",
+            "主觀預測難以驗證：缺乏事前存檔，容易流於事後挑準的講。",
+            "賽前資訊變動快：傷兵與輪休多在開賽前公布，人工重算不易。",
+            "缺少閉環檢討：沒有自動核對機制，難以確認模型改版是否有效。",
         ],
         accent=MAGENTA,
     )
     add_card(
-        s2, 6.83, 1.80, 5.95, 2.45,
-        "🚀 本系統核心目標與設計原則",
+        s2, 6.83, 1.82, 5.95, 2.40,
+        "系統設計原則",
         [
-            "跨運動統一架構：支援籃球 (NBA)、棒球 (MLB)、足球 (英超) 動態切換參數。",
-            "可解釋離散數學建模：每項因子貢獻度可視化拆解，非黑盒子輸出。",
-            "全自動化每日閉環：自動抓隔日賽程 → 3 關串關 → 隔日自動對答案 → 權重進化。",
+            "可解釋拆解：每個量化因子對勝率的貢獻皆透明呈現，非黑盒。",
+            "賽前封盤不可竄改：開賽前 30 分鐘鎖定預測，完賽後自動對答案。",
+            "嚴謹防過度擬合：固定基準對照、消融實驗與統計煞車機制。",
         ],
         accent=CYAN,
     )
 
-    # 3 Sport feature strips at bottom
     sports = [
-        ("🏀 籃球 (NBA)", "MOV-Elo + 淨效率值\n高海拔 / B2B 疲勞 / EPM & VORP", CYAN),
-        ("⚾ 棒球 (MLB)", "Elo + 卜瓦松得分分佈\n球場係數 / 風向屋頂 / 投打互剋 WAR", AMBER),
-        ("⚽ 足球 (英超)", "Elo + 雙變數卜瓦松 (含和局)\n草皮氣候 / 高壓逼搶 / xG 貢獻度", EMERALD),
+        ("籃球 (NBA)", "主要實盤驗證對象\nElo + 效率值、主場海拔、傷兵與近期狀態", CYAN),
+        ("足球 (英超)", "支援三態結果 (主勝 / 和局 / 客勝)\nElo + 雙變數卜瓦松 (xG / xGA)", EMERALD),
+        ("棒球 (MLB)", "休賽季期間採備援資料展示架構\nElo + 卜瓦松得分分佈、球場與天候參數", AMBER),
     ]
     for i, (stitle, sdesc, scol) in enumerate(sports):
         sx = 0.55 + i * 4.18
-        add_rect(s2, sx, 4.55, 3.88, 2.25, fill_color=CARD_BG_ALT, border_color=scol, border_pt=1.3)
-        add_rect(s2, sx, 4.55, 0.10, 2.25, fill_color=scol, border_color=None)
-        add_textbox(s2, sx + 0.24, 4.72, 3.45, 0.42, stitle, font_size=17, color=scol, bold=True)
-        add_textbox(s2, sx + 0.24, 5.25, 3.45, 1.35, sdesc, font_size=13.5, color=TEXT_MAIN)
+        add_rect(s2, sx, 4.55, 3.88, 2.22, fill_color=CARD_BG_ALT, border_color=scol, border_pt=1.2)
+        add_rect(s2, sx, 4.55, 0.10, 2.22, fill_color=scol, border_color=None)
+        add_textbox(s2, sx + 0.24, 4.74, 3.45, 0.40, stitle, font_size=17, color=scol, bold=True)
+        add_textbox(s2, sx + 0.24, 5.24, 3.45, 1.35, sdesc, font_size=13.5, color=TEXT_MAIN)
 
     # =========================================================================
     # SLIDE 3: 系統整體架構
     # =========================================================================
     s3 = prs.slides.add_slide(blank_layout)
     add_header_and_footer(
-        s3, 3, total_pages, "02 · SYSTEM ARCHITECTURE",
+        s3, 3, total_pages, "02 · ARCHITECTURE",
         "系統整體架構與雲端部署",
-        "採用 FastAPI 全端一鍵啟動架構，整合背景排程、SQLite + zlib 知識寶庫與 Render 雲端自動部署",
+        "採 FastAPI 全端單體部署搭配 GitHub Actions 解耦排程，兼顧開發效率與長期自動化運作",
     )
 
-    # 4 horizontal architectural layers
     layers = [
-        ("展示層 (Frontend UI)", "賽博龐克 3D HUD (60fps 霓虹粒子 Canvas / 360° 炫彩邊框 / 手機↔電腦一鍵響應式排版 / 動態發光 SVG 有向圖)", CYAN, 1.82),
-        ("資安與 API 層 (FastAPI)", "security.py (OWASP CSP / 限流 / 管理員鎖 / XSS 防護) + REST API：/api/predict · /api/daily/* · /api/backtest · /api/vault · /api/ai/config", MAGENTA, 3.02),
-        ("核心運算與排程引擎 (src/)", "math_engine.py (7 因子建模) ｜ backtester.py (Walk-Forward 消融) ｜ daily_tracker.py (3 關串關/自動對答案) ｜ ai_analyst.py ｜ scheduler.py", VIOLET, 4.22),
-        ("資料與基礎設施層 (Data & Cloud)", "ESPN 公開即時 API (賽程/盤口/傷兵/歷史比分) ｜ SQLite + zlib 壓縮知識寶庫 (data/) ｜ Render Cloud (render.yaml + Dockerfile)", EMERALD, 5.42),
+        ("前端介面層", "深色數據儀表板、桌機 / 手機排版切換、SVG 對位圖與校準曲線視覺化", CYAN, 1.82),
+        ("API 與資安層", "FastAPI REST API (/api/predict, /api/daily/*, /api/backtest, /api/vault) + security.py 防護中介層", MAGENTA, 3.02),
+        ("核心運算層", "math_engine.py (模型計算) ｜ daily_tracker.py (封盤與對答案) ｜ backtester.py (滾動回測) ｜ knowledge_vault.py", VIOLET, 4.22),
+        ("資料與維運層", "ESPN 公開即時介面 ｜ SQLite / Turso 雲端介面 (zlib 壓縮) ｜ GitHub Actions 30 分鐘排程 ｜ Render 雲端部署", EMERALD, 5.42),
     ]
     for title, desc, col, ly in layers:
-        add_rect(s3, 0.55, ly, 12.23, 0.96, fill_color=CARD_BG, border_color=col, border_pt=1.4)
-        add_rect(s3, 0.55, ly, 3.25, 0.96, fill_color=CARD_BG_ALT, border_color=col, border_pt=1.0)
-        add_textbox(s3, 0.70, ly + 0.24, 2.95, 0.48, title, font_size=14.5, color=col, bold=True)
-        add_textbox(s3, 3.98, ly + 0.18, 8.60, 0.65, desc, font_size=13, color=TEXT_MAIN)
+        add_rect(s3, 0.55, ly, 12.23, 0.94, fill_color=CARD_BG, border_color=col, border_pt=1.3)
+        add_rect(s3, 0.55, ly, 2.85, 0.94, fill_color=CARD_BG_ALT, border_color=col, border_pt=1.0)
+        add_textbox(s3, 0.72, ly + 0.25, 2.55, 0.44, title, font_size=15, color=col, bold=True)
+        add_textbox(s3, 3.60, ly + 0.24, 8.95, 0.52, desc, font_size=13.5, color=TEXT_MAIN)
 
-    # Downward connectors
-    for ly in (2.78, 3.98, 5.18):
-        add_textbox(s3, 6.45, ly - 0.04, 0.45, 0.30, "▼", font_size=14, color=CYAN, align=PP_ALIGN.CENTER)
+    for ly in (2.76, 3.96, 5.16):
+        add_textbox(s3, 6.45, ly - 0.04, 0.45, 0.28, "▼", font_size=13, color=CYAN, align=PP_ALIGN.CENTER)
 
     add_textbox(
         s3, 0.55, 6.56, 12.23, 0.35,
-        "安全規範：所有 API Key 透過 .env 或執行期記憶體管理，.gitignore 排除敏感金鑰與本地資料庫，零外洩風險。",
+        "金鑰管理措施：API Key 採環境變數或執行期記憶體載入，並透過 .gitignore 排除 .env 與本機資料庫檔案。",
         font_size=12, color=AMBER,
     )
 
     # =========================================================================
-    # SLIDE 4: 底層資料管線 (data_fetcher.py)
+    # SLIDE 4: 資料管線與賽前封盤機制
     # =========================================================================
     s4 = prs.slides.add_slide(blank_layout)
     add_header_and_footer(
         s4, 4, total_pages, "03 · DATA PIPELINE",
-        "底層資料管線設計 (data_fetcher.py)",
-        "整合 ESPN 公開即時介面、台北時間跨日對齊、即時傷兵同步與離線備援快取機制",
+        "資料管線與開賽前 30 分鐘封盤機制",
+        "透過自動化排程對齊台北時間、吸收賽前最新傷兵資訊，並於開賽前凍結預測紀錄",
     )
 
     steps = [
-        ("Step 1 · 公開資料抓取", "串接 ESPN Scoreboard、即時盤口 (Spread / O-U)、真實傷兵醫療報告與歷史完賽 API，零付費金鑰即取真數據。", CYAN),
-        ("Step 2 · 台北時間對齊", "統一轉換為 UTC+8 台北開賽時間，同步查詢「當日 + 隔日」並自動標記 [今日] / [明日] / [後天]。", MAGENTA),
-        ("Step 3 · 動態球隊補齊", "自動對應 30 支 NBA / MLB 與 20 支英超中文隊名，動態依即時戰績計算基準 Elo 與傷兵名單。", VIOLET),
-        ("Step 4 · 備援與強制同步", "寫入 data/ 快取防斷網，並具備跨日偵測與手動強制刷新機制，確保對答案不吃舊快取。", EMERALD),
+        ("1. 公開資料同步", "定時抓取 ESPN 即時賽程、戰績、傷兵名單與歷史完賽比分，異常時回退本地快取。", CYAN),
+        ("2. 台北時間對齊", "將 UTC 開賽與完賽時間統一轉為 UTC+8，確保明日預測與隔天對答案日期一致。", MAGENTA),
+        ("3. 賽前 30 分鐘封盤", "開賽前動態吸收最新傷兵更新；進入開賽前 30 分鐘後永久鎖定，開打後絕不修改。", VIOLET),
+        ("4. 單日串關鎖定", "透過 daily_parlay_locks 鎖定單日 3 場組合，已開打或完賽場次不遞補替換。", EMERALD),
     ]
     for i, (st, sd, sc) in enumerate(steps):
         sx = 0.55 + i * 3.12
-        add_rect(s4, sx, 1.85, 2.88, 2.65, fill_color=CARD_BG, border_color=sc, border_pt=1.35)
+        add_rect(s4, sx, 1.85, 2.88, 2.55, fill_color=CARD_BG, border_color=sc, border_pt=1.3)
         add_rect(s4, sx, 1.85, 2.88, 0.08, fill_color=sc, border_color=None)
-        add_textbox(s4, sx + 0.14, 2.05, 2.60, 0.42, st, font_size=14.5, color=sc, bold=True)
-        add_textbox(s4, sx + 0.14, 2.55, 2.60, 1.80, sd, font_size=12.5, color=TEXT_MAIN)
+        add_textbox(s4, sx + 0.16, 2.08, 2.56, 0.40, st, font_size=15, color=sc, bold=True)
+        add_textbox(s4, sx + 0.16, 2.58, 2.56, 1.65, sd, font_size=13, color=TEXT_MAIN)
         if i < 3:
-            add_textbox(s4, sx + 2.88, 2.95, 0.24, 0.40, "▶", font_size=14, color=CYAN, align=PP_ALIGN.CENTER)
+            add_textbox(s4, sx + 2.88, 2.90, 0.24, 0.36, "▶", font_size=13, color=CYAN, align=PP_ALIGN.CENTER)
 
     add_card(
-        s4, 0.55, 4.78, 12.23, 2.05,
-        "⏱️ 30 分鐘排程與每日換日自動同步 (scheduler.py)",
+        s4, 0.55, 4.72, 12.23, 2.08,
+        "解耦排程設計（GitHub Actions + Render）",
         [
-            "每 30 分鐘自動重新抓取賽程與傷兵異動，計算「與 30 分鐘前相比的勝率變化量 Δ%」，若 |Δ%| ≥ 3% 於網頁最上方觸發霓虹警示條。",
-            "每日台北時間 00:05 與 08:05 自動執行跨日換日同步：自動核對昨日 ESPN 真實最終比分，並鎖定明日最新賽事預測。",
-            "防休眠喚醒補抓：若 Render 免費版休眠後於隔天被開啟，偵測到日期已跨日即刻自動拉取最新賽程，確保畫面永遠保持最新。",
+            "將每 30 分鐘的賽程抓取、對答案與預先計算抽離至 GitHub Actions (sync_worker.py)，降低 Web 冷啟動延遲。",
+            "實務發現：早盤鎖定容易漏掉賽前臨時輪休，因此改為「開賽前 30 分鐘封盤」，兼顧資訊完整度與公平性。",
+            "所有對答案紀錄同步保存至快照檔，並提供 Turso 雲端資料庫介面以利長期累積。",
         ],
         accent=AMBER,
-        body_size=12.5,
+        body_size=13,
+        space_after=6,
     )
 
     # =========================================================================
-    # SLIDE 5: 離散數學與勝率模型核心 (math_engine.py)
+    # SLIDE 5: 多因子量化模型設計
     # =========================================================================
     s5 = prs.slides.add_slide(blank_layout)
     add_header_and_footer(
-        s5, 5, total_pages, "04 · DISCRETE MATH ENGINE",
-        "離散數學與 7 大量化勝率模型核心 (math_engine.py)",
-        "以嚴謹離散數學結構搭配統計分佈，將多維賽事資訊融合為可解釋的正規化勝率與 S/A/C 高信心分級",
+        s5, 5, total_pages, "04 · QUANT MODEL",
+        "離散數學與多因子勝率模型 (math_engine.py)",
+        "將球隊基礎實力與環境、傷兵、對位等離散結構正規化融合，並輸出可解釋之因子貢獻與分級",
     )
 
     add_card(
-        s5, 0.55, 1.78, 5.95, 2.38,
-        "1. 有向加權圖 & 鄰接矩陣 (Graph / Adjacency Matrix)",
+        s5, 0.55, 1.80, 5.95, 2.38,
+        "1. 有向加權圖與協同矩陣",
         [
-            "建構有向加權圖 G = (V, E, W)，節點 V 為雙方核心球員。",
-            "跨隊有向邊 w(u→v) 量化對位壓制（鎖防 / 投打對決）；同隊邊量化雙核協同加成。",
-            "網頁端以動態發光 SVG 網路圖即時呈現壓制流向與權重。",
+            "以球員為節點建立有向加權圖 G = (V, E, W)。",
+            "跨隊有向邊表示對位壓制，同隊邊表示核心搭配協同。",
+            "網頁端以 SVG 圖呈現雙方 5v5 節點狀態與壓制方向。",
         ],
         accent=CYAN,
-        body_size=12.5,
+        body_size=13,
     )
     add_card(
-        s5, 6.83, 1.78, 5.95, 2.38,
-        "2. 傷兵名單集合論折損 (Combinatorial Set Impact)",
+        s5, 6.83, 1.80, 5.95, 2.38,
+        "2. 傷兵集合折損 (Set Impact)",
         [
-            "定義可用陣容差集 R = U \\ I，扣除 Out / Questionable 節點。",
-            "線性折損：依使用率 × VORP × 狀態係數 α 動態重算戰力缺口。",
-            "非線性組合懲罰：多核同時缺陣加入 β · C(|I_core|, 2) 協同瓦解項。",
+            "依出賽狀態 (Out / Questionable) 計算可用陣容差集。",
+            "以使用率 × 球員影響力 (VORP) 估算線性戰力缺口。",
+            "多名核心同時缺陣時加入組合懲罰項 C(k, 2)。",
         ],
         accent=MAGENTA,
-        body_size=12.5,
+        body_size=13,
     )
     add_card(
-        s5, 0.55, 4.38, 5.95, 2.45,
-        "3. 馬可夫鏈狀態轉移矩陣 (Markov Chain)",
+        s5, 0.55, 4.40, 5.95, 2.40,
+        "3. 馬可夫鏈狀態轉移",
         [
-            "將球隊近期表現離散化為三態 S = {Hot, Steady, Cold}。",
-            "以拉普拉斯平滑估計 3×3 轉移矩陣 T，預測下場狀態向量 π_(t+1) = π_t · T。",
-            "結合近期滾動淨勝分差（Rolling Net Margin），避免短連勝雜訊誤判。",
+            "將近期連勝/平穩/連敗離散化為 3 種狀態。",
+            "以拉普拉斯平滑估計 3×3 轉移矩陣 T，預測下場狀態分佈。",
+            "搭配滾動淨勝分差，降低單場勝負波動干擾。",
         ],
         accent=VIOLET,
-        body_size=12.5,
+        body_size=13,
     )
     add_card(
-        s5, 6.83, 4.38, 5.95, 2.45,
-        "4. MOV-Elo / Poisson 融合 + 疲勞 + S 級閘門",
+        s5, 6.83, 4.40, 5.95, 2.40,
+        "4. Elo / Poisson 融合與 S/A/C 分級",
         [
-            "基礎實力：FiveThirtyEight 淨勝分加權 Elo + 棒/足卜瓦松得分分佈。",
-            "實戰環境因子：主客場分拆勝率、背靠背 (B2B) 疲勞扣分、海拔與氣候。",
-            "S 級高信心閘門：排除強隊 B2B 陷阱，僅於多因子高度共振時標記 🔥 S 級。",
+            "基礎實力採 MOV-Elo 與淨效率值（棒/足結合卜瓦松分佈）。",
+            "納入主場環境、主客分拆與背靠背 (B2B) 休息天數差。",
+            "依勝率差距、信心指數與多因子同向數標記 S / A / C 級。",
         ],
         accent=EMERALD,
-        body_size=12.5,
+        body_size=13,
     )
 
     # =========================================================================
-    # SLIDE 6: 網頁互動介面展示 (已自動嵌入實機高清截圖)
+    # SLIDE 6: 網頁互動介面展示 (保留 2 張實機高清截圖)
     # =========================================================================
     s6 = prs.slides.add_slide(blank_layout)
     add_header_and_footer(
-        s6, 6, total_pages, "05 · CYBERPUNK 3D WEB UI",
-        "網頁互動介面展示（賽博龐克 3D HUD 實機畫面）",
-        "全站採深色炫彩賽博龐克 3D 介面設計，支援即時 ESPN 賽程快選、因子拆解視覺化與電腦/手機一鍵切換",
+        s6, 6, total_pages, "05 · WEB INTERFACE",
+        "系統實機介面展示",
+        "支援桌機與手機排版一鍵切換，整合即時賽程快選、因子貢獻拆解、明日串關與每日對答案總覽",
     )
 
     assets_dir = BASE_DIR / "docs" / "assets"
     img1 = assets_dir / "desktop_dashboard.jpg"
     img2 = assets_dir / "tomorrow_parlay.jpg"
 
-    # Left Frame: Desktop Cyberpunk 3D HUD + Live 13-Game Schedule
-    add_rect(s6, 0.55, 1.76, 5.95, 3.88, fill_color=CARD_BG_ALT, border_color=CYAN, border_pt=1.8)
+    add_rect(s6, 0.55, 1.76, 5.95, 3.88, fill_color=CARD_BG_ALT, border_color=CYAN, border_pt=1.5)
     if img1.exists():
         add_picture_fit(s6, img1, 0.55, 1.76, 5.95, 3.88, pad=0.07)
 
-    # Right Frame: Tomorrow Predictions & Auto 3-Leg Parlay + Live CLV
-    add_rect(s6, 6.83, 1.76, 5.95, 3.88, fill_color=CARD_BG_ALT, border_color=MAGENTA, border_pt=1.8)
+    add_rect(s6, 6.83, 1.76, 5.95, 3.88, fill_color=CARD_BG_ALT, border_color=MAGENTA, border_pt=1.5)
     if img2.exists():
         add_picture_fit(s6, img2, 6.83, 1.76, 5.95, 3.88, pad=0.07)
 
-    # UI feature captions below screenshots
     add_card(
         s6, 0.55, 5.80, 5.95, 1.14,
-        "左圖：炫彩賽博 3D 主畫面 & 即時賽程快選",
-        ["即時顯示 ESPN 明後天 13 場賽程與盤口，支援 60fps 粒子網格、360° 炫彩邊框與手機/電腦一鍵切換。"],
-        accent=CYAN, title_size=13.5, body_size=11.5,
+        "左圖：即時單場分析與賽程快選",
+        ["點選即時賽程即可載入對戰拆解，檢視各因子貢獻、傷兵狀態與有向對位圖；支援手機 / 電腦排版切換。"],
+        accent=CYAN, title_size=13.5, body_size=11.5, space_after=2,
     )
     add_card(
         s6, 6.83, 5.80, 5.95, 1.14,
-        "右圖：明日預測總覽 & 自動 3 關串關 (含即時 CLV)",
-        ["自動依最高分級挑選 3 關組合並計算聯合過關機率與對收盤線優勢 (CLV)，右上角內建 ⚡ AI API 設定中心。"],
-        accent=MAGENTA, title_size=13.5, body_size=11.5,
+        "右圖：明日預測清單與單日 3 關鎖定",
+        ["依盤口分級排序並自動鎖定單日 3 關組合；可串接外部 AI API（或使用內建規則引擎）產出賽前摘要。"],
+        accent=MAGENTA, title_size=13.5, body_size=11.5, space_after=2,
     )
 
     # =========================================================================
-    # SLIDE 7: 預測失準復盤與知識寶庫 (knowledge_vault.py)
+    # SLIDE 7: 知識寶庫與防過度擬合治理機制
     # =========================================================================
     s7 = prs.slides.add_slide(blank_layout)
     add_header_and_footer(
         s7, 7, total_pages, "06 · KNOWLEDGE VAULT",
-        "預測失準復盤與知識寶庫 (knowledge_vault.py)",
-        "透過 SQLite + zlib 壓縮儲存與每日自動對答案回寫機制，實現 7 大因子權重自動進化的完整閉環",
+        "知識寶庫與防過度擬合機制 (knowledge_vault.py)",
+        "避免模型因短期爆冷門胡亂調權重，導入樣本門檻、單步上限與影子測試 (Shadow Mode) 治理",
     )
 
-    # Closed-loop 4 boxes
     vault_steps = [
-        ("1. 每日自動對答案 (零重複)", "daily_tracker.py 涵蓋三大運動自動核對 ESPN 真實最終比分，嚴格去重並記錄昨日 3 關串關結果。", CYAN),
-        ("2. 自動回寫雙軌歸檔", "對完答案自動寫入知識寶庫：高信心命中歸檔「🏆 黃金命中盤」，失準歸檔「🔍 失準復盤」(zlib 壓縮)。", EMERALD),
-        ("3. 六大失準原因自動診斷", "自動歸因：臨時輪休傷兵、主客場權重過高、B2B 背靠背疲勞低估、低比分紅牌失誤、馬可夫失真、對位低估。", MAGENTA),
-        ("4. 7 因子動態進化心法", "math_engine.py 預測前讀取復盤規則微調全部 7 大因子權重（具冷啟動保護），並支援一鍵 AI 復盤瘦身。", AMBER),
+        ("1. 雙軌自動歸檔與壓縮", [
+            "每日完賽對答案後自動寫入知識寶庫，依命中與誤差分類為高信心命中與失準復盤。",
+            "以 SQLite / Turso 搭配 zlib 壓縮特徵快照，降低儲存空間並便於回溯。",
+        ], CYAN),
+        ("2. 統計煞車門檻 (Anti-Overfitting)", [
+            "規定單一運動須累積滿 50 場有效樣本，才允許觸發權重微調提案。",
+            "導入學習率衰減與單步上限 (±1.5%、總偏移 ±4%)，防止過度擬合短期波動。",
+        ], EMERALD),
+        ("3. 影子測試驗證 (Shadow Mode A/B)", [
+            "候選權重不直接覆蓋線上模型，而是先在背景同步評分 14 場比賽。",
+            "僅當影子模型 Brier Score 顯著優於線上權重時才晉升，否則自動退回。",
+        ], MAGENTA),
+        ("4. 實戰攔截案例", [
+            "在 NBA 實盤累積達 50+ 場門檻後，系統首次自動啟動 14 場影子測試。",
+            "結果線上權重 Brier (0.2136) 優於候選權重 (0.2140)，機制成功擋下未改善的微調。",
+        ], AMBER),
     ]
-    for i, (vt, vd, vc) in enumerate(vault_steps):
+    for i, (vt, vbullets, vc) in enumerate(vault_steps):
         row = i // 2
         col = i % 2
         vx = 0.55 + col * 6.28
         vy = 1.82 + row * 2.48
-        add_card(s7, vx, vy, 5.95, 2.25, vt, [vd], accent=vc, title_size=16, body_size=13.5)
+        add_card(s7, vx, vy, 5.95, 2.25, vt, vbullets, accent=vc, title_size=15.5, body_size=13)
 
     # =========================================================================
-    # SLIDE 8: 系統資安防護架構 (security.py)
+    # SLIDE 8: 資安防護與測試覆蓋
     # =========================================================================
     s8_sec = prs.slides.add_slide(blank_layout)
     add_header_and_footer(
-        s8_sec, 8, total_pages, "07 · WEB SECURITY",
-        "雲端公開網站 6 層資安防護架構 (security.py)",
-        "針對公開部署環境落實 OWASP 防護標準，兼顧「訪客公開展示」與「管理權限與 API 額度安全」",
+        s8_sec, 8, total_pages, "07 · SECURITY & QA",
+        "公開服務資安防護與自動化測試",
+        "針對雲端公開展示環境實作多層防護措施，並以自動化回歸測試守護核心邏輯",
     )
 
     sec_cards = [
-        ("🔒 管理員密碼鎖 (Admin Guard)", [
-            "敏感寫入端點（AI Key 設定、手動復盤、排程觸發）受 ADMIN_ACCESS_TOKEN 保護。",
-            "採常數時間比對 (hmac.compare_digest) 防止時序攻擊。",
+        ("管理員權限驗證 (Admin Guard)", [
+            "AI Key 設定、手動復盤寫入與排程觸發端點須驗證 ADMIN_ACCESS_TOKEN。",
+            "採常數時間比對 (hmac.compare_digest)，避免時序側信道攻擊。",
         ], CYAN),
-        ("🛡️ 防刷量限流 (Rate Limiter)", [
-            "Per-IP 滑動視窗限流：一般 API 90 次/分、AI 分析與同步 15 次/分。",
-            "超量回傳 429 Too Many Requests，杜絕機器人刷爆 AI API 額度。",
+        ("請求限流與負載保護", [
+            "實作 Per-IP 滑動視窗限流（一般 API 90 次/分、敏感操作 15 次/分）。",
+            "限制請求內容上限 64KB，防範大量請求與惡意消耗 API 額度。",
         ], MAGENTA),
-        ("🧱 OWASP 安全標頭 & 隱藏端點", [
-            "全站強制 CSP、X-Frame-Options: DENY (防點擊劫持)、nosniff 與 HSTS。",
-            "雲端環境自動關閉 /docs Swagger 端點，防掃描器枚舉後端結構。",
+        ("HTTP 安全標頭與輸入驗證", [
+            "套用 CSP、X-Frame-Options: DENY、nosniff 與 HSTS 等 OWASP 建議標頭。",
+            "資料庫全面採參數化查詢，搭配 Pydantic 白名單驗證與前端 HTML 跳脫。",
         ], EMERALD),
-        ("🧹 輸入白名單 & XSS / SQLi 防護", [
-            "SQLite 全面參數化查詢防 SQL Injection；Pydantic 強制隊伍代碼正則白名單。",
-            "前端 escapeHtml() 跳脫外部 ESPN 傷兵文字，封包上限 64KB 防 DoS。",
+        ("自動化回歸測試 (pytest)", [
+            "撰寫 12 項端對端回歸測試，涵蓋數學引擎、資安防護、單日鎖盤與跨運動隔離。",
+            "總程式碼測試覆蓋率達 84%（核心數學與回測模組超過 97%）。",
         ], AMBER),
     ]
     for i, (stitle, sbullets, scol) in enumerate(sec_cards):
@@ -566,27 +564,30 @@ def build_presentation() -> Path:
         add_card(s8_sec, 0.55 + col * 6.28, 1.82 + row * 2.48, 5.95, 2.25, stitle, sbullets, accent=scol, title_size=15.5, body_size=13)
 
     # =========================================================================
-    # SLIDE 9: 歷史回測實證與未來展望 (backtester.py)
+    # SLIDE 9: 時間序滾動回測消融分析與實盤紀錄 (依建議修正統計呈現與誠實檢討)
     # =========================================================================
-    s8 = prs.slides.add_slide(blank_layout)
+    s9_bt = prs.slides.add_slide(blank_layout)
     add_header_and_footer(
-        s8, 9, total_pages, "08 · BACKTEST & ROADMAP",
-        "Walk-Forward 真實歷史回測與未來展望",
-        "以 ESPN 過去 30 天 192 場真實 NBA 完賽數據執行零未來洩漏滾動驗證，量化證明每階段因子貢獻",
+        s9_bt, 9, total_pages, "08 · EVALUATION & LIVE LOG",
+        "時間序回測消融分析與實盤驗證紀錄",
+        "採 Walk-Forward 時間序滾動評估（191 場 NBA 真實完賽樣本），並與近期純賽前封盤實戰對照",
     )
 
-    # Real Ablation Study Table
-    add_textbox(s8, 0.55, 1.72, 12.2, 0.35, "📊 NBA 真實歷史完賽數據消融實驗對照表（36 場暖機，156 場滾動實測）", font_size=14.5, color=CYAN, bold=True)
+    add_textbox(
+        s9_bt, 0.55, 1.72, 12.2, 0.34,
+        "NBA 滾動回測消融實驗（36 場暖機，191 場真實 ESPN 完賽樣本）",
+        font_size=14.5, color=CYAN, bold=True,
+    )
     rows_data = [
-        ["模型實驗階段", "有效樣本", "預測準確率", "Brier Score", "相較純 Elo 提升"],
-        ["Baseline 1：純 Elo 評分（單因子基準）", "156 場", "53.2%", "0.2513", "0.0%"],
-        ["Baseline 2：Elo + 主客場分拆 + B2B 疲勞（3 因子）", "156 場", "59.0%", "0.2380", "+5.8%"],
-        ["Full Model：完整 7 因子離散數學融合（全場次）", "156 場", "56.4%", "0.2435", "+3.2%"],
-        ["Pro Gate：完整 7 因子 + 🔥 S 級高信心閘門（精選盤）", "27 場", "85.2%", "0.1238", "+32.0%"],
+        ["模型階段", "評估樣本", "準確率", "Brier Score", "與純 Elo 差異"],
+        ["Baseline 1：純 Elo 評分（單因子基準）", "191 場", "56.5%", "0.2433", "基準"],
+        ["Baseline 2：Elo + 主客場 + 疲勞（3 因子）", "191 場", "60.2%", "0.2385", "+3.7%"],
+        ["Full Model：完整多因子融合（全場次）", "191 場", "56.5%", "0.2390", "0.0%"],
+        ["高信心子集：S 級閘門篩選（獨立子集）", "37 場", "78.4%", "0.1618", "不同樣本池不直接相減"],
     ]
-    table_shape = s8.shapes.add_table(5, 5, Inches(0.55), Inches(2.12), Inches(12.23), Inches(2.45))
+    table_shape = s9_bt.shapes.add_table(5, 5, Inches(0.55), Inches(2.10), Inches(12.23), Inches(2.38))
     table = table_shape.table
-    col_widths = [5.43, 1.40, 1.80, 1.80, 1.80]
+    col_widths = [5.13, 1.35, 1.45, 1.65, 2.65]
     for ci, cw in enumerate(col_widths):
         table.columns[ci].width = Inches(cw)
 
@@ -597,6 +598,8 @@ def build_presentation() -> Path:
             cell.fill.solid()
             if ri == 0:
                 cell.fill.fore_color.rgb = RGBColor(16, 32, 72)
+            elif ri == 2:
+                cell.fill.fore_color.rgb = RGBColor(14, 38, 62)
             elif ri == 4:
                 cell.fill.fore_color.rgb = RGBColor(8, 46, 42)
             else:
@@ -606,8 +609,8 @@ def build_presentation() -> Path:
             r = p.add_run()
             r.text = val
             r.font.name = FONT_ZH
-            r.font.size = Pt(12.5 if ri > 0 else 13)
-            r.font.bold = (ri == 0 or ri == 4)
+            r.font.size = Pt(12 if ri > 0 else 12.5)
+            r.font.bold = (ri in (0, 2, 4))
             if ri == 0:
                 r.font.color.rgb = CYAN
             elif ri == 4:
@@ -615,58 +618,63 @@ def build_presentation() -> Path:
             else:
                 r.font.color.rgb = TEXT_MAIN
 
-    # Future Roadmap cards below table
     add_card(
-        s8, 0.55, 4.80, 5.95, 2.05,
-        "🔬 實測結論（跨運動驗證）",
+        s9_bt, 0.55, 4.70, 5.95, 2.18,
+        "客觀發現與限制（不誇大複雜度）",
         [
-            "NBA 高信心 S 級閘門將準確率由 53.2% 提升至 85.2%，Brier 誤差大幅砍半至 0.1238。",
-            "英超足球真實完賽數據實測全場次準確率達 75.0%（Brier 0.1872），驗證跨運動泛化能力。",
+            "簡單核心因子（3 因子 60.2%）在全場次表現最佳；加入複雜因子後全場次未再提升，可能源於因子重疊與樣本量有限。",
+            "S 級子集（37 場 78.4%）僅代表高信心篩選潛力；英超排除和局二分類（30 場 73.3%）樣本偏小，皆仍需長期驗證。",
         ],
-        accent=EMERALD, title_size=14.5, body_size=12.5,
+        accent=AMBER, title_size=14.5, body_size=12.2, space_after=6,
     )
     add_card(
-        s8, 6.83, 4.80, 5.95, 2.05,
-        "🌟 未來展望與擴充方向",
+        s9_bt, 6.83, 4.70, 5.95, 2.18,
+        "近期純賽前封盤實盤紀錄（NBA，持續追蹤中）",
         [
-            "外部 AI 深度整合：結合 Gemini / OpenAI 即時讀取賽前文字新聞與教練訪問情緒分析。",
-            "多聯賽與雲端持久化：擴充至 NHL / 網球 / 電競，並導入雲端資料庫 (Supabase/Turso) 長期追蹤。",
+            "12/26：3/5 (60.0%) ｜ 12/27：5/8 (62.5%) ｜ 12/28：9/12 (75.0%) ｜ 12/29：3/4 (75.0%)。",
+            "4 日實盤累計 20 勝 9 敗 (69.0%)；目前已凍結參數停止微調，持續累積足夠場次以驗證長期穩定度。",
         ],
-        accent=MAGENTA, title_size=14.5, body_size=12.5,
+        accent=EMERALD, title_size=14.5, body_size=12.2, space_after=6,
     )
 
     # =========================================================================
-    # SLIDE 9: Q&A / GitHub 與 Live Demo 網址
+    # SLIDE 10: 結論、開發方式與 Q&A
     # =========================================================================
-    s9 = prs.slides.add_slide(blank_layout)
-    set_slide_bg(s9)
-    add_rect(s9, 0, 0, 13.333, 0.12, fill_color=CYAN, border_color=None)
-    add_rect(s9, 8.8, 0, 4.533, 0.12, fill_color=MAGENTA, border_color=None)
-    add_rect(s9, 0, 7.38, 13.333, 0.12, fill_color=EMERALD, border_color=None)
+    s10 = prs.slides.add_slide(blank_layout)
+    set_slide_bg(s10)
+    add_rect(s10, 0, 0, 13.333, 0.10, fill_color=CYAN, border_color=None)
+    add_rect(s10, 8.8, 0, 4.533, 0.10, fill_color=MAGENTA, border_color=None)
+    add_rect(s10, 0, 7.40, 13.333, 0.10, fill_color=EMERALD, border_color=None)
 
     add_textbox(
-        s9, 0.8, 1.25, 11.73, 0.95,
+        s10, 0.8, 1.05, 11.73, 0.85,
         "Thank You  ·  Q & A",
-        font_size=46, color=CYAN, bold=True, align=PP_ALIGN.CENTER, font_name=FONT_EN,
+        font_size=44, color=CYAN, bold=True, align=PP_ALIGN.CENTER, font_name=FONT_EN,
     )
     add_textbox(
-        s9, 0.8, 2.25, 11.73, 0.50,
-        "歡迎指導老師與評審現場體驗公開網頁並指教",
-        font_size=20, color=TEXT_MAIN, align=PP_ALIGN.CENTER,
+        s10, 0.8, 1.98, 11.73, 0.45,
+        "歡迎指導老師與評審現場檢視系統運作與實盤對答案紀錄",
+        font_size=19, color=TEXT_MAIN, align=PP_ALIGN.CENTER,
     )
 
-    # Live Demo & GitHub cards
-    add_rect(s9, 1.35, 3.20, 10.63, 1.15, fill_color=CARD_BG, border_color=EMERALD, border_pt=1.5)
-    add_textbox(s9, 1.65, 3.32, 9.8, 0.35, "🌐 Live Public Demo（公開網頁即時展示）", font_size=14, color=EMERALD, bold=True)
-    add_textbox(s9, 1.65, 3.72, 10.0, 0.45, "https://sports-win-rate-analyzer.onrender.com", font_size=19, color=TEXT_MAIN, bold=True, font_name=FONT_EN)
+    add_rect(s10, 1.35, 2.82, 10.63, 1.08, fill_color=CARD_BG, border_color=EMERALD, border_pt=1.4)
+    add_textbox(s10, 1.65, 2.94, 9.8, 0.32, "Live Public Demo（公開線上展示）", font_size=13.5, color=EMERALD, bold=True)
+    add_textbox(s10, 1.65, 3.30, 10.0, 0.45, "https://sports-win-rate-analyzer.onrender.com", font_size=19, color=TEXT_MAIN, bold=True, font_name=FONT_EN)
 
-    add_rect(s9, 1.35, 4.62, 10.63, 1.15, fill_color=CARD_BG, border_color=CYAN, border_pt=1.5)
-    add_textbox(s9, 1.65, 4.74, 9.8, 0.35, "💻 GitHub Open-Source Repository（完整原始碼與文件）", font_size=14, color=CYAN, bold=True)
-    add_textbox(s9, 1.65, 5.14, 10.0, 0.45, "https://github.com/devilsatan78912-oss/Repository-name", font_size=18, color=TEXT_MAIN, bold=True, font_name=FONT_EN)
+    add_rect(s10, 1.35, 4.14, 10.63, 1.08, fill_color=CARD_BG, border_color=CYAN, border_pt=1.4)
+    add_textbox(s10, 1.65, 4.26, 9.8, 0.32, "GitHub Repository（完整原始碼、測試與更新紀錄）", font_size=13.5, color=CYAN, bold=True)
+    add_textbox(s10, 1.65, 4.62, 10.0, 0.45, "https://github.com/devilsatan78912-oss/Repository-name", font_size=18, color=TEXT_MAIN, bold=True, font_name=FONT_EN)
+
+    add_rect(s10, 1.35, 5.46, 10.63, 0.78, fill_color=CARD_BG_ALT, border_color=BORDER_DIM, border_pt=1.0)
+    add_textbox(
+        s10, 1.60, 5.58, 10.15, 0.56,
+        "開發說明：本專案採 AI 協作開發，由開發者主導需求定義、架構迭代、實盤驗收與錯誤修正（如賽前封盤機制、跨運動隔離與資料一致性）。",
+        font_size=12, color=TEXT_MUTED, align=PP_ALIGN.LEFT,
+    )
 
     add_textbox(
-        s9, 1.0, 6.35, 11.33, 0.55,
-        "免責聲明：本專案僅供離散數學、統計建模與運動資料科學學術研究展示，所有勝率與回測指標皆基於公開統計資料推算，不構成任何形式之博弈或投資建議。",
+        s10, 1.0, 6.48, 11.33, 0.50,
+        "免責聲明：本系統僅供資料科學、統計建模與軟體工程學術研究展示，所有勝率與回測結果均基於公開資料推算，不構成任何博弈或投資建議。",
         font_size=11, color=TEXT_MUTED, align=PP_ALIGN.CENTER,
     )
 
