@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-29T11:20:47.240155+00:00",
+  "last_sync_at": "2026-12-29T12:13:34.905487+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -219,7 +219,7 @@
         "day_tag": "明日",
         "status": "12/29 - 10:30 PM EST",
         "venue": "crypto.com Arena",
-        "market_line": "HOU -3.5 · O/U 225.5",
+        "market_line": "HOU -3.5 · O/U 226.5",
         "market_home_prob": 35.4,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
