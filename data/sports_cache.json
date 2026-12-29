@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-29T14:45:48.510773+00:00",
+  "last_sync_at": "2026-12-29T15:44:33.188582+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -134,7 +134,7 @@
         "day_tag": "明日",
         "status": "12/29 - 8:00 PM EST",
         "venue": "American Airlines Center",
-        "market_line": "MIA -1.5 · O/U 233.5",
+        "market_line": "MIA -1.5 · O/U 231.5",
         "market_home_prob": 43.6,
         "home_id": "DAL",
         "home_zh": "達拉斯獨行俠",
@@ -168,7 +168,7 @@
         "day_tag": "明日",
         "status": "12/29 - 8:00 PM EST",
         "venue": "Paycom Center",
-        "market_line": "OKC -12.5 · O/U 224.5",
+        "market_line": "OKC -12.5 · O/U 226.5",
         "market_home_prob": 89.6,
         "home_id": "OKC",
         "home_zh": "奧克拉荷馬雷霆",
@@ -597,7 +597,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "The MKM Stadium",
-        "market_line": "LEE -120 · O/U 2.5",
+        "market_line": "LEE -115 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "HUL",
         "home_zh": "Hull City",
@@ -1305,7 +1305,7 @@
             "usage": 0.31,
             "impact": 6.2,
             "vorp": 4.9,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [
               "draymond",
               "wiggins"
@@ -1319,7 +1319,7 @@
             "usage": 0.16,
             "impact": 3.6,
             "vorp": 2.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [
               "curry"
             ],
@@ -1364,27 +1364,27 @@
           },
           {
             "id": "espn_gsw_0",
+            "name": "Al Horford",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Horford will not play in Monday's game against the Suns for rest purpo"
+          },
+          {
+            "id": "espn_gsw_1",
             "name": "Will Richard",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Richard won't return to Monday's game against the Suns due to lower ba"
-          },
-          {
-            "id": "espn_gsw_1",
-            "name": "De'Anthony Melton",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Head coach Steve Kerr stated postgame Sunday that Melton (knee) is out"
           }
         ]
       },
@@ -2074,6 +2074,18 @@
           },
           {
             "id": "espn_min_0",
+            "name": "Jaylen Clark",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Clark (hamstring) has been ruled out for Monday's game at Denver."
+          },
+          {
+            "id": "espn_min_1",
             "name": "Jonathan Kuminga",
             "pos": "F",
             "usage": 0.18,
@@ -2085,7 +2097,7 @@
             "injury_note": "Kuminga (right shoulder AC joint sprain) is expected to miss three to "
           },
           {
-            "id": "espn_min_1",
+            "id": "espn_min_2",
             "name": "Joan Beringer",
             "pos": "F",
             "usage": 0.18,
@@ -2095,18 +2107,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Beringer (knee) has been ruled out for Monday's game at Denver."
-          },
-          {
-            "id": "espn_min_2",
-            "name": "Jaylen Clark",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Clark (hamstring) has been ruled out for Monday's game at Denver."
           }
         ]
       },
