@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-29T22:31:34.454577+00:00",
+  "last_sync_at": "2026-12-29T23:30:39.437773+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -15,7 +15,7 @@
         "day_tag": "今日",
         "status": "12/29 - 7:00 PM EST",
         "venue": "State Farm Arena",
-        "market_line": "ATL -5.5 · O/U 233.5",
+        "market_line": "ATL -5.5 · O/U 234.5",
         "market_home_prob": 72.1,
         "home_id": "ATL",
         "home_zh": "亞特蘭大老鷹",
@@ -49,7 +49,7 @@
         "day_tag": "今日",
         "status": "12/29 - 7:00 PM EST",
         "venue": "Gainbridge Fieldhouse",
-        "market_line": "IND -9.5 · O/U 222.5",
+        "market_line": "IND -9.5 · O/U 220.5",
         "market_home_prob": 83.7,
         "home_id": "IND",
         "home_zh": "印第安納溜馬",
@@ -66,8 +66,8 @@
         "day_tag": "今日",
         "status": "12/29 - 8:00 PM EST",
         "venue": "American Airlines Center",
-        "market_line": "MIA -1.5 · O/U 230.5",
-        "market_home_prob": 43.6,
+        "market_line": "MIA -2.5 · O/U 230.5",
+        "market_home_prob": 39.4,
         "home_id": "DAL",
         "home_zh": "達拉斯獨行俠",
         "home_record": "19-11",
@@ -83,8 +83,8 @@
         "day_tag": "今日",
         "status": "12/29 - 8:00 PM EST",
         "venue": "FedExForum",
-        "market_line": "SA -3.5 · O/U 218.5",
-        "market_home_prob": 35.4,
+        "market_line": "SA -4.5 · O/U 218.5",
+        "market_home_prob": 31.5,
         "home_id": "MEM",
         "home_zh": "曼斐斯灰熊",
         "home_record": "22-12",
@@ -1622,6 +1622,30 @@
           },
           {
             "id": "espn_nyk_0",
+            "name": "Landry Shamet",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Shamet (calf) is listed as probable for Wednesday's game against the J"
+          },
+          {
+            "id": "espn_nyk_1",
+            "name": "Miles McBride",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "McBride (groin) is out for Wednesday's game against the Jazz."
+          },
+          {
+            "id": "espn_nyk_2",
             "name": "Tyler Nickel",
             "pos": "F",
             "usage": 0.18,
@@ -1631,30 +1655,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and"
-          },
-          {
-            "id": "espn_nyk_1",
-            "name": "Mohamed Diawara",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Diawara (calf) has been ruled out for Sunday's game against the Nets."
-          },
-          {
-            "id": "espn_nyk_2",
-            "name": "Miles McBride",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "McBride (groin) has been ruled out for Sunday's game against Brooklyn."
           }
         ]
       },
@@ -2628,18 +2628,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "White (groin strain) will be re-evaluated in two weeks, per Nick Carbo"
-          },
-          {
-            "id": "espn_cha_2",
-            "name": "Moussa Diabate",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Diabate (concussion-like symptoms) is listed as probable for Tuesday's"
           }
         ]
       },
@@ -2861,30 +2849,6 @@
           },
           {
             "id": "espn_ind_0",
-            "name": "Jarace Walker",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Walker (illness) is listed as questionable for Tuesday's game against "
-          },
-          {
-            "id": "espn_ind_1",
-            "name": "Pascal Siakam",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Siakam (personal reasons) is questionable for Tuesday's game against t"
-          },
-          {
-            "id": "espn_ind_2",
             "name": "Tyrese Haliburton",
             "pos": "G",
             "usage": 0.18,
@@ -2894,6 +2858,30 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Haliburton (hamstring) will be re-evaluated in approximately three wee"
+          },
+          {
+            "id": "espn_ind_1",
+            "name": "Quenton Jackson",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak "
+          },
+          {
+            "id": "espn_ind_2",
+            "name": "Ben Sheppard",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after un"
           }
         ]
       },
@@ -3448,30 +3436,6 @@
           },
           {
             "id": "espn_chi_0",
-            "name": "Zach Collins",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Collins (illness) has been downgraded to questionable for Tuesday's ga"
-          },
-          {
-            "id": "espn_chi_1",
-            "name": "Nic Claxton",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Claxton (foot) has been upgraded to probable for Tuesday's game at Atl"
-          },
-          {
-            "id": "espn_chi_2",
             "name": "Jalen Smith",
             "pos": "F",
             "usage": 0.18,
@@ -3935,39 +3899,39 @@
           },
           {
             "id": "espn_lac_0",
-            "name": "Baba Miller",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Miller (foot) has been upgraded to probable for Tuesday's game at Indi"
-          },
-          {
-            "id": "espn_lac_1",
-            "name": "Isaiah Jackson",
-            "pos": "F",
+            "name": "Darius Garland",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Jackson (illness) has been upgraded to probable for Tuesday's game aga"
+            "injury_note": "Garland (ankle) has been ruled out for Tuesday's game at Indiana."
           },
           {
-            "id": "espn_lac_2",
-            "name": "Darius Garland",
+            "id": "espn_lac_1",
+            "name": "Bradley Beal",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Garland (ankle) has been downgraded to doubtful for Tuesday's game aga"
+            "injury_note": "Beal (knee) will not be ready for the start of the regular season, NBA"
+          },
+          {
+            "id": "espn_lac_2",
+            "name": "Jordan Miller",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Miller underwent surgery Wednesday to repair a torn left rotator cuff "
           }
         ]
       },
@@ -7143,7 +7107,7 @@
         "id": "MCI",
         "name": "Manchester City",
         "zh_name": "曼城",
-        "elo": 1816.5,
+        "elo": 1816.1,
         "xg_for": 2.28,
         "xg_against": 0.94,
         "tactical_style": "Possession Control (高控球傳控)",
@@ -7713,7 +7677,7 @@
         "id": "LEE",
         "name": "Leeds United",
         "zh_name": "里茲聯",
-        "elo": 1787.7,
+        "elo": 1787.8,
         "xg_for": 1.92,
         "xg_against": 1.2,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7803,7 +7767,7 @@
         "id": "EVE",
         "name": "Everton",
         "zh_name": "艾佛頓",
-        "elo": 1721.5,
+        "elo": 1721.6,
         "xg_for": 1.7,
         "xg_against": 1.35,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
