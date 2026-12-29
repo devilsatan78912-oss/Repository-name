@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-29T19:47:13.704059+00:00",
+  "last_sync_at": "2026-12-29T20:39:30.382155+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -595,7 +595,7 @@
         "start_time_utc": "2026-12-29T19:30Z",
         "start_time_tw": "12/30 03:30 (台北)",
         "day_tag": "今日",
-        "status": "17'",
+        "status": "50'",
         "venue": "The MKM Stadium",
         "market_line": "LEE -130 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -612,7 +612,7 @@
         "start_time_utc": "2026-12-29T19:30Z",
         "start_time_tw": "12/30 03:30 (台北)",
         "day_tag": "今日",
-        "status": "17'",
+        "status": "53'",
         "venue": "Tottenham Hotspur Stadium",
         "market_line": "BHA +115 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -629,7 +629,7 @@
         "start_time_utc": "2026-12-29T20:15Z",
         "start_time_tw": "12/30 04:15 (台北)",
         "day_tag": "今日",
-        "status": "Scheduled",
+        "status": "24'",
         "venue": "Hill Dickinson Stadium",
         "market_line": "MNC -175 · O/U 2.5",
         "market_home_prob": 5.0,
