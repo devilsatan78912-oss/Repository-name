@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-29T16:44:29.808311+00:00",
+  "last_sync_at": "2026-12-29T17:40:42.045556+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -151,7 +151,7 @@
         "day_tag": "今日",
         "status": "12/29 - 10:30 PM EST",
         "venue": "crypto.com Arena",
-        "market_line": "HOU -3.5 · O/U 226.5",
+        "market_line": "HOU -3.5 · O/U 224.5",
         "market_home_prob": 35.4,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
@@ -614,7 +614,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Tottenham Hotspur Stadium",
-        "market_line": "BHA +130 · O/U 2.5",
+        "market_line": "BHA +135 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "TOT",
         "home_zh": "熱刺",
@@ -2456,6 +2456,18 @@
           },
           {
             "id": "espn_atl_0",
+            "name": "CJ McCollum",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "McCollum (calf) has been upgraded to probable for Tuesday's game again"
+          },
+          {
+            "id": "espn_atl_1",
             "name": "Mouhamed Gueye",
             "pos": "F",
             "usage": 0.18,
@@ -2467,7 +2479,7 @@
             "injury_note": "Gueye (foot) will be re-evaluated in approximately two weeks, Brad Row"
           },
           {
-            "id": "espn_atl_1",
+            "id": "espn_atl_2",
             "name": "Aaron Wiggins",
             "pos": "G",
             "usage": 0.18,
@@ -2477,18 +2489,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Wiggins (left Achilles tendinitis) is progressing in his rehabilitatio"
-          },
-          {
-            "id": "espn_atl_2",
-            "name": "Corey Kispert",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Kispert (personal) is listed as questionable for Tuesday's game agains"
           }
         ]
       },
