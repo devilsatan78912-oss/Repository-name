@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-29T17:40:42.045556+00:00",
+  "last_sync_at": "2026-12-29T18:46:19.820391+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -32,7 +32,7 @@
         "day_tag": "今日",
         "status": "12/29 - 7:00 PM EST",
         "venue": "Spectrum Center",
-        "market_line": "CHA -1.5 · O/U 203.5",
+        "market_line": "CHA -1.5 · O/U 202.5",
         "market_home_prob": 56.4,
         "home_id": "CHA",
         "home_zh": "夏洛特黃蜂",
@@ -49,8 +49,8 @@
         "day_tag": "今日",
         "status": "12/29 - 7:00 PM EST",
         "venue": "Gainbridge Fieldhouse",
-        "market_line": "IND -8.5 · O/U 223.5",
-        "market_home_prob": 81.2,
+        "market_line": "IND -9.5 · O/U 221.5",
+        "market_home_prob": 83.7,
         "home_id": "IND",
         "home_zh": "印第安納溜馬",
         "home_record": "14-18",
@@ -66,7 +66,7 @@
         "day_tag": "今日",
         "status": "12/29 - 8:00 PM EST",
         "venue": "American Airlines Center",
-        "market_line": "MIA -1.5 · O/U 230.5",
+        "market_line": "MIA -1.5 · O/U 229.5",
         "market_home_prob": 43.6,
         "home_id": "DAL",
         "home_zh": "達拉斯獨行俠",
@@ -117,8 +117,8 @@
         "day_tag": "今日",
         "status": "12/29 - 10:00 PM EST",
         "venue": "Moda Center",
-        "market_line": "POR -8.5 · O/U 221.5",
-        "market_home_prob": 81.2,
+        "market_line": "POR -9.5 · O/U 223.5",
+        "market_home_prob": 83.7,
         "home_id": "POR",
         "home_zh": "波特蘭拓荒者",
         "home_record": "17-15",
@@ -134,7 +134,7 @@
         "day_tag": "今日",
         "status": "12/29 - 10:00 PM EST",
         "venue": "Golden 1 Center",
-        "market_line": "PHI -9.5 · O/U 231.5",
+        "market_line": "PHI -9.5 · O/U 229.5",
         "market_home_prob": 16.3,
         "home_id": "SAC",
         "home_zh": "沙加緬度國王",
@@ -151,8 +151,8 @@
         "day_tag": "今日",
         "status": "12/29 - 10:30 PM EST",
         "venue": "crypto.com Arena",
-        "market_line": "HOU -3.5 · O/U 224.5",
-        "market_home_prob": 35.4,
+        "market_line": "HOU -2.5 · O/U 225.5",
+        "market_home_prob": 39.4,
         "home_id": "LAL",
         "home_zh": "洛杉磯湖人",
         "home_record": "24-8",
@@ -597,7 +597,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "The MKM Stadium",
-        "market_line": "LEE -120 · O/U 2.5",
+        "market_line": "LEE -130 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "HUL",
         "home_zh": "Hull City",
@@ -614,7 +614,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Tottenham Hotspur Stadium",
-        "market_line": "BHA +135 · O/U 2.5",
+        "market_line": "BHA +115 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "TOT",
         "home_zh": "熱刺",
@@ -648,7 +648,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "Coventry Building Society Arena",
-        "market_line": "BRE -130 · O/U 2.5",
+        "market_line": "BRE -135 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "COV",
         "home_zh": "Coventry City",
@@ -665,7 +665,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "Selhurst Park",
-        "market_line": "BOU +100 · O/U 2.5",
+        "market_line": "BOU -105 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "CRY",
         "home_zh": "水晶宮",
@@ -1385,6 +1385,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Richard won't return to Monday's game against the Suns due to lower ba"
+          },
+          {
+            "id": "espn_gsw_2",
+            "name": "De'Anthony Melton",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Head coach Steve Kerr stated postgame Sunday that Melton (knee) is out"
           }
         ]
       },
@@ -1483,6 +1495,18 @@
           },
           {
             "id": "espn_mil_0",
+            "name": "Ryan Rollins",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Rollins (lumbar spine spasm) is out for Tuesday's game against the Thu"
+          },
+          {
+            "id": "espn_mil_1",
             "name": "Jaime Jaquez Jr.",
             "pos": "F",
             "usage": 0.18,
@@ -1494,7 +1518,7 @@
             "injury_note": "Jaquez (ankle) has been ruled out for Tuesday's game against the Thund"
           },
           {
-            "id": "espn_mil_1",
+            "id": "espn_mil_2",
             "name": "Kyle Kuzma",
             "pos": "F",
             "usage": 0.18,
@@ -1504,18 +1528,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Kuzma (right external oblique muscle strain) is out for Tuesday's game"
-          },
-          {
-            "id": "espn_mil_2",
-            "name": "Myles Turner",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "The Bucks announced Monday that Turner sustained a sprained right MCL "
           }
         ]
       },
@@ -1959,6 +1971,18 @@
           },
           {
             "id": "espn_phi_0",
+            "name": "Jaylen Brown",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Brown (hamstring) is questionable for Tuesday's game against Sacrament"
+          },
+          {
+            "id": "espn_phi_1",
             "name": "LeBron James",
             "pos": "F",
             "usage": 0.18,
@@ -1970,7 +1994,7 @@
             "injury_note": "James (back) is listed as questionable for Tuesday's game against the "
           },
           {
-            "id": "espn_phi_1",
+            "id": "espn_phi_2",
             "name": "Ariel Hukporti",
             "pos": "C",
             "usage": 0.18,
@@ -2201,6 +2225,30 @@
           },
           {
             "id": "espn_was_0",
+            "name": "Moses Moody",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Moody was traded by the Warriors to Washington as part of the deal for"
+          },
+          {
+            "id": "espn_was_1",
+            "name": "Draymond Green",
+            "pos": "PF",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Green was traded to the Wizards on Tuesday as part of a deal that send"
+          },
+          {
+            "id": "espn_was_2",
             "name": "Kyshawn George",
             "pos": "F",
             "usage": 0.18,
@@ -2210,30 +2258,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "George (groin) has been ruled out for Sunday's game at Cleveland."
-          },
-          {
-            "id": "espn_was_1",
-            "name": "Will Riley",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Riley will not return to Sunday's game against the Cavaliers due to a "
-          },
-          {
-            "id": "espn_was_2",
-            "name": "Tristan Vukcevic",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Vukcevic (hip) has been ruled out for Sunday's game at Cleveland."
           }
         ]
       },
@@ -2328,6 +2352,18 @@
           },
           {
             "id": "espn_por_0",
+            "name": "Damian Lillard",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Lillard (calf), who remains listed as questionable, has been cleared t"
+          },
+          {
+            "id": "espn_por_1",
             "name": "Donovan Clingan",
             "pos": "C",
             "usage": 0.18,
@@ -2337,18 +2373,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Clingan (ankle) is listed as questionable for Tuesday's game against t"
-          },
-          {
-            "id": "espn_por_1",
-            "name": "Damian Lillard",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Lillard (calf) is questionable to play in Tuesday's game against the N"
           },
           {
             "id": "espn_por_2",
@@ -3563,6 +3587,18 @@
           },
           {
             "id": "espn_det_0",
+            "name": "John Collins",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Pistons head coach J.B. Bickerstaff indicated Tuesday that Collins (an"
+          },
+          {
+            "id": "espn_det_1",
             "name": "Tolu Smith",
             "pos": "F",
             "usage": 0.18,
@@ -3572,18 +3608,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Smith (knee) has been ruled out for Sunday's game against Portland."
-          },
-          {
-            "id": "espn_det_1",
-            "name": "John Collins",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Collins (ankle) has been ruled out for Sunday's game against the Trail"
           },
           {
             "id": "espn_det_2",
@@ -3923,18 +3947,6 @@
           },
           {
             "id": "espn_lac_0",
-            "name": "Isaiah Jackson",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Jackson (illness) is listed as questionable for Tuesday's game against"
-          },
-          {
-            "id": "espn_lac_1",
             "name": "Baba Miller",
             "pos": "F",
             "usage": 0.18,
@@ -3943,7 +3955,19 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Miller (foot) is questionable for Tuesday's game against Indiana, per "
+            "injury_note": "Miller (foot) has been upgraded to probable for Tuesday's game at Indi"
+          },
+          {
+            "id": "espn_lac_1",
+            "name": "Isaiah Jackson",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Jackson (illness) has been upgraded to probable for Tuesday's game aga"
           },
           {
             "id": "espn_lac_2",
@@ -3955,7 +3979,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Garland (ankle) is questionable for Tuesday's game against Indiana, pe"
+            "injury_note": "Garland (ankle) has been downgraded to doubtful for Tuesday's game aga"
           }
         ]
       },
