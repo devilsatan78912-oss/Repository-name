@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-30T11:12:49.845045+00:00",
+  "last_sync_at": "2026-12-30T12:10:02.685922+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -253,7 +253,7 @@
         "day_tag": "明日",
         "status": "12/30 - 10:00 PM EST",
         "venue": "Chase Center",
-        "market_line": "HOU -7.5 · O/U 220.5",
+        "market_line": "HOU -7.5 · O/U 219.5",
         "market_home_prob": 21.5,
         "home_id": "GSW",
         "home_zh": "金州勇士",
