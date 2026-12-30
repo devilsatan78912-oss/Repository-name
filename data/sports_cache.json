@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-30T21:36:11.488328+00:00",
+  "last_sync_at": "2026-12-30T22:37:21.713757+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -15,8 +15,8 @@
         "day_tag": "今日",
         "status": "12/30 - 7:00 PM EST",
         "venue": "Little Caesars Arena",
-        "market_line": "DET -9.5 · O/U 217.5",
-        "market_home_prob": 83.7,
+        "market_line": "DET -10.5 · O/U 216.5",
+        "market_home_prob": 85.9,
         "home_id": "DET",
         "home_zh": "底特律活塞",
         "home_record": "19-13",
@@ -100,7 +100,7 @@
         "day_tag": "今日",
         "status": "12/30 - 10:00 PM EST",
         "venue": "Chase Center",
-        "market_line": "HOU -4.5 · O/U 218.5",
+        "market_line": "HOU -4.5 · O/U 219.5",
         "market_home_prob": 31.5,
         "home_id": "GSW",
         "home_zh": "金州勇士",
@@ -680,16 +680,16 @@
         "start_time_utc": "2026-12-30T20:15Z",
         "start_time_tw": "12/31 04:15 (台北)",
         "day_tag": "今日",
-        "status": "56'",
+        "status": "FT",
         "venue": "Villa Park",
-        "market_line": "LIV +155 · O/U 3.5",
-        "market_home_prob": 5.0,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "AVL",
         "home_zh": "阿斯頓維拉",
-        "home_record": "7-7-3",
+        "home_record": "7-7-4",
         "away_id": "LIV",
         "away_zh": "利物浦",
-        "away_record": "8-6-3"
+        "away_record": "9-6-3"
       },
       {
         "event_id": "401879189",
@@ -697,16 +697,16 @@
         "start_time_utc": "2026-12-30T20:15Z",
         "start_time_tw": "12/31 04:15 (台北)",
         "day_tag": "今日",
-        "status": "64'",
+        "status": "FT",
         "venue": "Portman Road",
-        "market_line": "CHE -145 · O/U 2.5",
-        "market_home_prob": 5.0,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "IPS",
         "home_zh": "伊普斯威奇",
-        "home_record": "3-4-10",
+        "home_record": "3-4-11",
         "away_id": "CHE",
         "away_zh": "切爾西",
-        "away_record": "8-2-7"
+        "away_record": "9-2-7"
       },
       {
         "event_id": "401879182",
@@ -1454,10 +1454,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Rollins (lumbar spine spasm) is out for Tuesday's game against the Thu"
+            "injury_note": "Rollins (lumbar spine spasm) is out for Thursday's game against the Ha"
           },
           {
             "id": "espn_mil_1",
@@ -1466,10 +1466,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Kuzma (right external oblique muscle strain) is out for Tuesday's game"
+            "injury_note": "Kuzma (right external oblique muscle strain) is out for Thursday's gam"
           },
           {
             "id": "espn_mil_2",
@@ -2045,13 +2045,25 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Clark (hamstring) has been ruled out for Monday's game at Denver."
+            "injury_note": "Clark (hamstring) is out for Thursday's game against Denver."
           },
           {
             "id": "espn_min_1",
+            "name": "Bones Hyland",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Hyland (ankle) has been ruled out for Thursday's game against the Nugg"
+          },
+          {
+            "id": "espn_min_2",
             "name": "Jonathan Kuminga",
             "pos": "F",
             "usage": 0.18,
@@ -2061,18 +2073,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Kuminga (right shoulder AC joint sprain) is expected to miss three to "
-          },
-          {
-            "id": "espn_min_2",
-            "name": "Joan Beringer",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Beringer (knee) has been ruled out for Monday's game at Denver."
           }
         ]
       },
@@ -3021,6 +3021,18 @@
           },
           {
             "id": "espn_nop_0",
+            "name": "Michael Porter Jr.",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Porter (illness) has been ruled out for Wednesday's game against the P"
+          },
+          {
+            "id": "espn_nop_1",
             "name": "Saddiq Bey",
             "pos": "F",
             "usage": 0.18,
@@ -3030,18 +3042,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Bey (illness) has been ruled out for Wednesday's game against Detroit."
-          },
-          {
-            "id": "espn_nop_1",
-            "name": "Michael Porter Jr.",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Porter (illness) has been downgraded to questionable for Wednesday's g"
           }
         ]
       },
@@ -3541,15 +3541,15 @@
           },
           {
             "id": "espn_det_2",
-            "name": "Jalen Duren",
-            "pos": "C",
+            "name": "John Collins",
+            "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Duren (hamstring) is questionable for Wednesday's game against the Pel"
+            "injury_note": "Pistons head coach J.B. Bickerstaff indicated Tuesday that Collins (an"
           }
         ]
       },
@@ -3889,6 +3889,30 @@
           },
           {
             "id": "espn_lac_0",
+            "name": "Baba Miller",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Miller (right foot injury management) is questionable for Thursday's g"
+          },
+          {
+            "id": "espn_lac_1",
+            "name": "Keaton Wagler",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Wagler (left shoulder soreness) is listed as questionable for Thursday"
+          },
+          {
+            "id": "espn_lac_2",
             "name": "Darius Garland",
             "pos": "G",
             "usage": 0.18,
@@ -3897,31 +3921,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Garland (ankle) has been ruled out for Tuesday's game at Indiana."
-          },
-          {
-            "id": "espn_lac_1",
-            "name": "Bradley Beal",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Beal (knee) will not be ready for the start of the regular season, NBA"
-          },
-          {
-            "id": "espn_lac_2",
-            "name": "Jordan Miller",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Miller underwent surgery Wednesday to repair a torn left rotator cuff "
+            "injury_note": "Garland (ankle) is questionable for Thursday's game in Cleveland."
           }
         ]
       },
@@ -4143,6 +4143,18 @@
           },
           {
             "id": "espn_hou_0",
+            "name": "Tari Eason",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Eason (thigh) is questionable to play Wednesday against the Warriors."
+          },
+          {
+            "id": "espn_hou_1",
             "name": "Fred VanVleet",
             "pos": "G",
             "usage": 0.18,
@@ -4151,10 +4163,10 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "VanVleet accumulated 22 points (8-20 FG, 6-15 3Pt), three rebounds, th"
+            "injury_note": "VanVleet (right knee injury management) is out for Wednesday's game ag"
           },
           {
-            "id": "espn_hou_1",
+            "id": "espn_hou_2",
             "name": "Alperen Sengun",
             "pos": "C",
             "usage": 0.18,
@@ -4164,18 +4176,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Sengun (right hand sprain) is questionable for Wednesday's game agains"
-          },
-          {
-            "id": "espn_hou_2",
-            "name": "Kevin Durant",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Durant (rest) is out for Wednesday's game against the Warriors."
           }
         ]
       },
@@ -7218,7 +7218,7 @@
         "id": "ARS",
         "name": "Arsenal",
         "zh_name": "兵工廠 (阿森納)",
-        "elo": 1853.5,
+        "elo": 1853.9,
         "xg_for": 2.12,
         "xg_against": 0.86,
         "tactical_style": "Structured High Press (結構高壓逼搶)",
@@ -7315,11 +7315,11 @@
         "id": "LIV",
         "name": "Liverpool",
         "zh_name": "利物浦",
-        "elo": 1800.0,
+        "elo": 1806.1,
         "xg_for": 2.34,
         "xg_against": 0.92,
         "tactical_style": "Direct Counter-Press (垂直反搶)",
-        "record": "8-6-3",
+        "record": "9-6-3",
         "recent_results": [
           "W",
           "W",
@@ -7409,11 +7409,11 @@
         "id": "CHE",
         "name": "Chelsea",
         "zh_name": "切爾西",
-        "elo": 1760.0,
+        "elo": 1768.1,
         "xg_for": 1.98,
         "xg_against": 1.18,
         "tactical_style": "Vertical Transition (快速縱向轉換)",
-        "record": "8-2-7",
+        "record": "9-2-7",
         "recent_results": [
           "W",
           "W",
@@ -7503,11 +7503,11 @@
         "id": "AVL",
         "name": "Aston Villa",
         "zh_name": "阿斯頓維拉",
-        "elo": 1790.0,
+        "elo": 1779.4,
         "xg_for": 1.76,
         "xg_against": 1.24,
         "tactical_style": "High Line Offside Trap (高位越位陷阱)",
-        "record": "7-7-3",
+        "record": "7-7-4",
         "recent_results": [
           "L",
           "W",
@@ -7871,7 +7871,7 @@
         "id": "SUN",
         "name": "Sunderland",
         "zh_name": "桑德蘭",
-        "elo": 1703.4,
+        "elo": 1702.8,
         "xg_for": 1.6,
         "xg_against": 1.42,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7961,7 +7961,7 @@
         "id": "FUL",
         "name": "Fulham",
         "zh_name": "富勒姆",
-        "elo": 1684.4,
+        "elo": 1683.9,
         "xg_for": 1.6,
         "xg_against": 1.42,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8141,11 +8141,11 @@
         "id": "IPS",
         "name": "Ipswich Town",
         "zh_name": "伊普斯威奇",
-        "elo": 1680.0,
+        "elo": 1674.9,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
-        "record": "3-4-10",
+        "record": "3-4-11",
         "recent_results": [
           "W",
           "L",
@@ -8231,7 +8231,7 @@
         "id": "BRE",
         "name": "Brentford",
         "zh_name": "布倫特福德",
-        "elo": 1787.1,
+        "elo": 1787.7,
         "xg_for": 1.88,
         "xg_against": 1.22,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8321,7 +8321,7 @@
         "id": "BOU",
         "name": "AFC Bournemouth",
         "zh_name": "伯恩茅斯",
-        "elo": 1758.6,
+        "elo": 1759.4,
         "xg_for": 1.81,
         "xg_against": 1.27,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8591,7 +8591,7 @@
         "id": "COV",
         "name": "Coventry City",
         "zh_name": "Coventry City",
-        "elo": 1684.4,
+        "elo": 1683.9,
         "xg_for": 1.6,
         "xg_against": 1.42,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8681,7 +8681,7 @@
         "id": "MAN",
         "name": "Manchester United",
         "zh_name": "Manchester United",
-        "elo": 1701.6,
+        "elo": 1702.7,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8771,7 +8771,7 @@
         "id": "NFO",
         "name": "Nottingham Forest",
         "zh_name": "諾丁漢森林",
-        "elo": 1721.5,
+        "elo": 1721.6,
         "xg_for": 1.7,
         "xg_against": 1.35,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8861,7 +8861,7 @@
         "id": "CRY",
         "name": "Crystal Palace",
         "zh_name": "水晶宮",
-        "elo": 1674.9,
+        "elo": 1674.5,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
