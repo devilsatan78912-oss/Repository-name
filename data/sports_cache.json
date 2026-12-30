@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-30T14:47:51.103598+00:00",
+  "last_sync_at": "2026-12-30T15:44:20.596585+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -202,7 +202,7 @@
         "day_tag": "明日",
         "status": "12/30 - 8:00 PM EST",
         "venue": "United Center",
-        "market_line": "BOS -12.5 · O/U 225.5",
+        "market_line": "BOS -12.5 · O/U 226.5",
         "market_home_prob": 10.4,
         "home_id": "CHI",
         "home_zh": "芝加哥公牛",
@@ -648,7 +648,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "Old Trafford",
-        "market_line": "MAN -180 · O/U 2.5",
+        "market_line": "MAN -185 · O/U 2.5",
         "market_home_prob": 95.0,
         "home_id": "MAN",
         "home_zh": "Manchester United",
@@ -3095,6 +3095,18 @@
           },
           {
             "id": "espn_orl_0",
+            "name": "Noah Penda",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Orlando recalled Penda (hamstring) from the G League's Osceola Magic o"
+          },
+          {
+            "id": "espn_orl_1",
             "name": "Jonathan Isaac",
             "pos": "F",
             "usage": 0.18,
@@ -3106,7 +3118,7 @@
             "injury_note": "Isaac (knee) is out for Tuesday's game against Charlotte."
           },
           {
-            "id": "espn_orl_1",
+            "id": "espn_orl_2",
             "name": "Paolo Banchero",
             "pos": "F",
             "usage": 0.18,
@@ -3116,18 +3128,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Banchero (ankle) has been ruled out for Tuesday's game at Charlotte."
-          },
-          {
-            "id": "espn_orl_2",
-            "name": "Franz Wagner",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Wagner (ankle) is progressing well in his recovery and is expected to "
           }
         ]
       },
@@ -3582,6 +3582,18 @@
           },
           {
             "id": "espn_dal_0",
+            "name": "Cooper Flagg",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10"
+          },
+          {
+            "id": "espn_dal_1",
             "name": "Tobi Lawal",
             "pos": "F",
             "usage": 0.18,
@@ -3944,7 +3956,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Murray (back) has been ruled out for Tuesday's game against the Spurs."
