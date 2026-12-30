@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-30T19:46:16.484351+00:00",
+  "last_sync_at": "2026-12-30T20:39:46.488047+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -66,8 +66,8 @@
         "day_tag": "今日",
         "status": "12/30 - 9:00 PM EST",
         "venue": "Mortgage Matchup Center",
-        "market_line": "PHX -3.5 · O/U 222.5",
-        "market_home_prob": 64.6,
+        "market_line": "PHX -4.5 · O/U 221.5",
+        "market_home_prob": 68.5,
         "home_id": "PHX",
         "home_zh": "鳳凰城太陽",
         "home_record": "16-16",
@@ -83,7 +83,7 @@
         "day_tag": "今日",
         "status": "12/30 - 9:00 PM EST",
         "venue": "Delta Center",
-        "market_line": "NY -5.5 · O/U 225.5",
+        "market_line": "NY -5.5 · O/U 224.5",
         "market_home_prob": 27.9,
         "home_id": "UTA",
         "home_zh": "猶他爵士",
@@ -595,7 +595,7 @@
         "start_time_utc": "2026-12-30T19:30Z",
         "start_time_tw": "12/31 03:30 (台北)",
         "day_tag": "今日",
-        "status": "16'",
+        "status": "49'",
         "venue": "Coventry Building Society Arena",
         "market_line": "BRE -125 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -612,7 +612,7 @@
         "start_time_utc": "2026-12-30T19:30Z",
         "start_time_tw": "12/31 03:30 (台北)",
         "day_tag": "今日",
-        "status": "16'",
+        "status": "46'",
         "venue": "Selhurst Park",
         "market_line": "BOU +110 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -629,7 +629,7 @@
         "start_time_utc": "2026-12-30T19:30Z",
         "start_time_tw": "12/31 03:30 (台北)",
         "day_tag": "今日",
-        "status": "16'",
+        "status": "52'",
         "venue": "Craven Cottage",
         "market_line": "ARS -185 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -646,7 +646,7 @@
         "start_time_utc": "2026-12-30T19:30Z",
         "start_time_tw": "12/31 03:30 (台北)",
         "day_tag": "今日",
-        "status": "16'",
+        "status": "51'",
         "venue": "Old Trafford",
         "market_line": "MAN -195 · O/U 2.5",
         "market_home_prob": 95.0,
@@ -663,7 +663,7 @@
         "start_time_utc": "2026-12-30T19:30Z",
         "start_time_tw": "12/31 03:30 (台北)",
         "day_tag": "今日",
-        "status": "16'",
+        "status": "50'",
         "venue": "St. James' Park",
         "market_line": "NEW -110 · O/U 2.5",
         "market_home_prob": 95.0,
@@ -680,7 +680,7 @@
         "start_time_utc": "2026-12-30T20:15Z",
         "start_time_tw": "12/31 04:15 (台北)",
         "day_tag": "今日",
-        "status": "Scheduled",
+        "status": "24'",
         "venue": "Villa Park",
         "market_line": "LIV +155 · O/U 3.5",
         "market_home_prob": 5.0,
@@ -697,7 +697,7 @@
         "start_time_utc": "2026-12-30T20:15Z",
         "start_time_tw": "12/31 04:15 (台北)",
         "day_tag": "今日",
-        "status": "Scheduled",
+        "status": "25'",
         "venue": "Portman Road",
         "market_line": "CHE -145 · O/U 2.5",
         "market_home_prob": 5.0,
@@ -942,10 +942,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Jones (groin) exited Monday's 113-101 loss to Minnesota and did not re"
+            "injury_note": "Jones (right adductor strain) is out for Thursday's game against Minne"
           },
           {
             "id": "espn_den_1",
@@ -1318,6 +1318,18 @@
           },
           {
             "id": "espn_gsw_0",
+            "name": "Gary Payton II",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Payton (ankle) is available for Tuesday's game against Dallas."
+          },
+          {
+            "id": "espn_gsw_1",
             "name": "Will Richard",
             "pos": "G",
             "usage": 0.18,
@@ -1329,7 +1341,7 @@
             "injury_note": "Richard (back) is listed as questionable for Wednesday's game against "
           },
           {
-            "id": "espn_gsw_1",
+            "id": "espn_gsw_2",
             "name": "De'Anthony Melton",
             "pos": "G",
             "usage": 0.18,
@@ -1339,18 +1351,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Melton (knee) has been ruled out for Wednesday's game against the Rock"
-          },
-          {
-            "id": "espn_gsw_2",
-            "name": "Anthony Davis",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Davis (trade pending) will not play in Wednesday's game against the Ro"
           }
         ]
       },
@@ -1872,12 +1872,12 @@
             "usage": 0.34,
             "impact": 8.3,
             "vorp": 6.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [
               "phi_2",
               "phi_3"
             ],
-            "injury_note": "Embiid (ankle) is listed as questionable for Tuesday's game against th"
+            "injury_note": "Embiid (ankle) is out for Wednesday's game against Phoenix, Kris Rhim "
           },
           {
             "id": "phi_2",
@@ -1925,15 +1925,15 @@
           },
           {
             "id": "espn_phi_0",
-            "name": "Jaylen Brown",
-            "pos": "G",
+            "name": "LeBron James",
+            "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Brown (left hamstring) is out for Tuesday's game against Sacramento, p"
+            "injury_note": "James (back) is out for Wednesday's game against the Suns, Noah Levick"
           },
           {
             "id": "espn_phi_1",
