@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-30T22:37:21.713757+00:00",
+  "last_sync_at": "2026-12-30T23:32:15.884881+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -15,7 +15,7 @@
         "day_tag": "今日",
         "status": "12/30 - 7:00 PM EST",
         "venue": "Little Caesars Arena",
-        "market_line": "DET -10.5 · O/U 216.5",
+        "market_line": "DET -10.5 · O/U 217.5",
         "market_home_prob": 85.9,
         "home_id": "DET",
         "home_zh": "底特律活塞",
@@ -32,8 +32,8 @@
         "day_tag": "今日",
         "status": "12/30 - 7:30 PM EST",
         "venue": "Scotiabank Arena",
-        "market_line": "TOR -8.5 · O/U 218.5",
-        "market_home_prob": 81.2,
+        "market_line": "TOR -7.5 · O/U 218.5",
+        "market_home_prob": 78.5,
         "home_id": "TOR",
         "home_zh": "多倫多暴龍",
         "home_record": "13-19",
@@ -716,7 +716,7 @@
         "day_tag": "後天",
         "status": "Scheduled",
         "venue": "Elland Road",
-        "market_line": "LEE -125 · O/U 2.5",
+        "market_line": "LEE -120 · O/U 2.5",
         "market_home_prob": 95.0,
         "home_id": "LEE",
         "home_zh": "里茲聯",
@@ -1074,18 +1074,6 @@
           },
           {
             "id": "espn_okc_0",
-            "name": "Jaylin Williams",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Williams (illness) is out for Tuesday's game against the Bucks."
-          },
-          {
-            "id": "espn_okc_1",
             "name": "Ajay Mitchell",
             "pos": "G",
             "usage": 0.18,
@@ -1097,7 +1085,7 @@
             "injury_note": "The Thunder announced that Mitchell suffered a torn ACL and MCL in his"
           },
           {
-            "id": "espn_okc_2",
+            "id": "espn_okc_1",
             "name": "Thomas Sorber",
             "pos": "C",
             "usage": 0.18,
@@ -1107,6 +1095,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Sorber underwent an arthroscopic knee procedure Tuesday to address inf"
+          },
+          {
+            "id": "espn_okc_2",
+            "name": "Cason Wallace",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Wallace underwent surgery Friday to repair a torn labrum in his left s"
           }
         ]
       },
@@ -1216,7 +1216,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Carr (hip) is out for Tuesday's game against the Rockets."
+            "injury_note": "Carr (right hip contusion) is listed as probable for Thursday's game a"
           }
         ]
       },
@@ -3136,6 +3136,18 @@
           },
           {
             "id": "espn_orl_0",
+            "name": "Franz Wagner",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Wagner (ankle) is out for Thursday's game against the Pacers."
+          },
+          {
+            "id": "espn_orl_1",
             "name": "Noah Penda",
             "pos": "F",
             "usage": 0.18,
@@ -3147,7 +3159,7 @@
             "injury_note": "Orlando recalled Penda (hamstring) from the G League's Osceola Magic o"
           },
           {
-            "id": "espn_orl_1",
+            "id": "espn_orl_2",
             "name": "Jonathan Isaac",
             "pos": "F",
             "usage": 0.18,
@@ -3157,18 +3169,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Isaac (knee) is out for Tuesday's game against Charlotte."
-          },
-          {
-            "id": "espn_orl_2",
-            "name": "Paolo Banchero",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Banchero (ankle) has been ruled out for Tuesday's game at Charlotte."
           }
         ]
       },
@@ -3263,30 +3263,18 @@
           },
           {
             "id": "espn_tor_0",
-            "name": "Nate Bittle",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Bittle (shin) is listed as questionable for Wednesday's game against t"
-          },
-          {
-            "id": "espn_tor_1",
             "name": "Immanuel Quickley",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Quickley (finger sprain) is questionable for Wednesday's game against "
+            "injury_note": "Quickley (finger) is out for Wednesday's game against the Wizards, Jos"
           },
           {
-            "id": "espn_tor_2",
+            "id": "espn_tor_1",
             "name": "Scottie Barnes",
             "pos": "F",
             "usage": 0.18,
@@ -3296,6 +3284,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Barnes (right knee strain) has resumed on-court activities as part of "
+          },
+          {
+            "id": "espn_tor_2",
+            "name": "Trayce Jackson-Davis",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Jackson-Davis (ankle) has been ruled out for Monday's game against New"
           }
         ]
       },
@@ -3390,30 +3390,6 @@
           },
           {
             "id": "espn_chi_0",
-            "name": "Zach Collins",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Collins (illness) is probable for Wednesday's game against the Celtics"
-          },
-          {
-            "id": "espn_chi_1",
-            "name": "Nic Claxton",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Claxton (left midfoot sprain) is probable for Wednesday's game against"
-          },
-          {
-            "id": "espn_chi_2",
             "name": "Jalen Smith",
             "pos": "F",
             "usage": 0.18,
@@ -3770,7 +3746,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Brooks remains week-to-week in his recovery from a left knee strain, H"
+            "injury_note": "Brooks (knee) is out for Wednesday's game against the 76ers."
           },
           {
             "id": "espn_phx_1",
@@ -7315,7 +7291,7 @@
         "id": "LIV",
         "name": "Liverpool",
         "zh_name": "利物浦",
-        "elo": 1806.1,
+        "elo": 1806.6,
         "xg_for": 2.34,
         "xg_against": 0.92,
         "tactical_style": "Direct Counter-Press (垂直反搶)",
@@ -7409,7 +7385,7 @@
         "id": "CHE",
         "name": "Chelsea",
         "zh_name": "切爾西",
-        "elo": 1768.1,
+        "elo": 1768.8,
         "xg_for": 1.98,
         "xg_against": 1.18,
         "tactical_style": "Vertical Transition (快速縱向轉換)",
@@ -7503,7 +7479,7 @@
         "id": "AVL",
         "name": "Aston Villa",
         "zh_name": "阿斯頓維拉",
-        "elo": 1779.4,
+        "elo": 1778.4,
         "xg_for": 1.76,
         "xg_against": 1.24,
         "tactical_style": "High Line Offside Trap (高位越位陷阱)",
@@ -8141,7 +8117,7 @@
         "id": "IPS",
         "name": "Ipswich Town",
         "zh_name": "伊普斯威奇",
-        "elo": 1674.9,
+        "elo": 1674.5,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8231,7 +8207,7 @@
         "id": "BRE",
         "name": "Brentford",
         "zh_name": "布倫特福德",
-        "elo": 1787.7,
+        "elo": 1787.8,
         "xg_for": 1.88,
         "xg_against": 1.22,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -8681,7 +8657,7 @@
         "id": "MAN",
         "name": "Manchester United",
         "zh_name": "Manchester United",
-        "elo": 1702.7,
+        "elo": 1702.8,
         "xg_for": 1.52,
         "xg_against": 1.47,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
