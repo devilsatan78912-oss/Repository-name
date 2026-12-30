@@ -127,7 +127,7 @@ class WinRateScheduler:
         if not self._running:
             return
         try:
-            self.run_update_cycle(simulate_shift=True)
+            self.run_update_cycle(simulate_shift=False)
         finally:
             self._schedule_fallback_timer()
 
@@ -143,7 +143,7 @@ class WinRateScheduler:
             self._fallback_timer.cancel()
             self._fallback_timer = None
 
-    def run_update_cycle(self, simulate_shift: bool = True) -> Dict[str, Any]:
+    def run_update_cycle(self, simulate_shift: bool = False) -> Dict[str, Any]:
         """Execute a full 30-minute refresh cycle and compute Δ% shifts."""
         with self._lock:
             changes = self.fetcher.refresh_market_and_injuries(simulate_shift=simulate_shift)

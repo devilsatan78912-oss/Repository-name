@@ -4,12 +4,20 @@ from __future__ import annotations
 
 import json
 import math
+import time
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from src.config import LOCKED_PREDICTIONS_PATH, VAULT_DB_PATH
+import httpx
+
+from src.config import (
+    GITHUB_LOCKED_SNAPSHOT_URL,
+    LOCKED_PREDICTIONS_PATH,
+    SPORTS_DATA_MODE,
+    VAULT_DB_PATH,
+)
 from src.data_fetcher import SportsDataFetcher
 from src.db import DatabaseClient
 from src.knowledge_vault import KnowledgeVault
@@ -37,8 +45,10 @@ class DailyPredictionTracker:
         self.db_path = db_path
         self.snapshot_path = snapshot_path
         self.db = DatabaseClient(local_db_path=db_path)
+        self._last_remote_sync_ts: float = 0.0
         self._init_db()
         self._restore_locked_snapshot()
+        self._sync_from_github_snapshot(force=True)
 
     def _connect(self):
         return self.db.connect()
@@ -66,6 +76,9 @@ class DailyPredictionTracker:
                     is_parlay_leg INTEGER NOT NULL DEFAULT 0,
                     is_locked INTEGER NOT NULL DEFAULT 1,
                     tipoff_utc TEXT,
+                    locked_at TEXT,
+                    market_home_prob REAL,
+                    record_fav_side TEXT,
                     status TEXT NOT NULL,
                     final_score TEXT,
                     actual_winner_zh TEXT,
@@ -86,74 +99,141 @@ class DailyPredictionTracker:
                 "ALTER TABLE daily_predictions ADD COLUMN is_parlay_leg INTEGER NOT NULL DEFAULT 0",
                 "ALTER TABLE daily_predictions ADD COLUMN is_locked INTEGER NOT NULL DEFAULT 1",
                 "ALTER TABLE daily_predictions ADD COLUMN tipoff_utc TEXT",
+                "ALTER TABLE daily_predictions ADD COLUMN locked_at TEXT",
+                "ALTER TABLE daily_predictions ADD COLUMN market_home_prob REAL",
+                "ALTER TABLE daily_predictions ADD COLUMN record_fav_side TEXT",
             ):
                 try:
                     conn.execute(alter_sql)
                 except Exception:
                     pass
 
-    def _restore_locked_snapshot(self) -> None:
-        """Restore immutable pre-game predictions AND per-date 3-leg parlay locks from snapshot."""
-        if not self.snapshot_path.exists():
-            return
-        try:
-            raw = json.loads(self.snapshot_path.read_text(encoding="utf-8"))
-            if isinstance(raw, list):
-                records = raw
-                parlay_locks = []
-            elif isinstance(raw, dict):
-                records = raw.get("predictions", [])
-                parlay_locks = raw.get("parlay_locks", [])
-            else:
-                return
+    def _ingest_snapshot_payload(self, raw: Any, authoritative: bool = False) -> int:
+        """Load predictions & parlay locks from a snapshot payload into SQLite."""
+        if isinstance(raw, list):
+            records = raw
+            parlay_locks = []
+        elif isinstance(raw, dict):
+            records = raw.get("predictions", [])
+            parlay_locks = raw.get("parlay_locks", [])
+        else:
+            return 0
 
-            with self._connect() as conn:
-                for r in records:
+        loaded = 0
+        with self._connect() as conn:
+            for r in records:
+                # Skip legacy post-hoc backfilled rows (where start_time_tw == game_date)
+                if r.get("start_time_tw") == r.get("game_date"):
+                    continue
+                is_locked = int(r.get("is_locked", 1 if r.get("status") == "graded" else 0))
+                locked_at = r.get("locked_at") or (r.get("tipoff_utc") if is_locked else None)
+                if authoritative:
+                    # Remote GitHub Actions snapshot is authoritative for locked/graded pre-game records
+                    existing = conn.execute(
+                        "SELECT status, is_locked FROM daily_predictions WHERE event_id = ?",
+                        (r["event_id"],),
+                    ).fetchone()
+                    if existing is None or (r.get("status") == "graded" and existing["status"] != "graded") or (
+                        is_locked == 1 and int(existing["is_locked"] or 0) == 0
+                    ):
+                        conn.execute(
+                            """
+                            INSERT OR REPLACE INTO daily_predictions
+                            (event_id, sport, game_date, start_time_tw, home_id, home_zh, away_id, away_zh,
+                             pick_side, pick_team_zh, pick_prob, home_prob, away_prob, confidence, tier,
+                             is_parlay_leg, is_locked, tipoff_utc, locked_at, market_home_prob, record_fav_side,
+                             status, final_score, actual_winner_zh, is_hit, updated_at)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            """,
+                            (
+                                r["event_id"], r["sport"], r["game_date"], r["start_time_tw"],
+                                r["home_id"], r["home_zh"], r["away_id"], r["away_zh"],
+                                r["pick_side"], r["pick_team_zh"], r["pick_prob"], r["home_prob"],
+                                r["away_prob"], r["confidence"], r["tier"], int(r.get("is_parlay_leg", 0)),
+                                is_locked, r.get("tipoff_utc"), locked_at, r.get("market_home_prob"),
+                                r.get("record_fav_side"), r["status"], r.get("final_score"),
+                                r.get("actual_winner_zh"), r.get("is_hit"), r["updated_at"],
+                            ),
+                        )
+                        loaded += 1
+                else:
                     conn.execute(
                         """
                         INSERT OR IGNORE INTO daily_predictions
                         (event_id, sport, game_date, start_time_tw, home_id, home_zh, away_id, away_zh,
                          pick_side, pick_team_zh, pick_prob, home_prob, away_prob, confidence, tier,
-                         is_parlay_leg, is_locked, tipoff_utc, status, final_score, actual_winner_zh, is_hit, updated_at)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                         is_parlay_leg, is_locked, tipoff_utc, locked_at, market_home_prob, record_fav_side,
+                         status, final_score, actual_winner_zh, is_hit, updated_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         """,
                         (
                             r["event_id"], r["sport"], r["game_date"], r["start_time_tw"],
                             r["home_id"], r["home_zh"], r["away_id"], r["away_zh"],
                             r["pick_side"], r["pick_team_zh"], r["pick_prob"], r["home_prob"],
                             r["away_prob"], r["confidence"], r["tier"], int(r.get("is_parlay_leg", 0)),
-                            int(r.get("is_locked", 1 if r.get("status") == "graded" else 0)),
-                            r.get("tipoff_utc"),
-                            r["status"], r.get("final_score"), r.get("actual_winner_zh"),
-                            r.get("is_hit"), r["updated_at"],
+                            is_locked, r.get("tipoff_utc"), locked_at, r.get("market_home_prob"),
+                            r.get("record_fav_side"), r["status"], r.get("final_score"),
+                            r.get("actual_winner_zh"), r.get("is_hit"), r["updated_at"],
                         ),
                     )
-                for lk in parlay_locks:
-                    conn.execute(
-                        """
-                        INSERT OR IGNORE INTO daily_parlay_locks
-                        (sport, parlay_date, leg_event_ids_json, locked_at)
-                        VALUES (?, ?, ?, ?)
-                        """,
-                        (
-                            lk["sport"],
-                            lk["parlay_date"],
-                            json.dumps(lk["leg_event_ids"], ensure_ascii=False),
-                            lk.get("locked_at", _utc_now_iso()),
-                        ),
-                    )
+                    loaded += 1
+            for lk in parlay_locks:
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO daily_parlay_locks
+                    (sport, parlay_date, leg_event_ids_json, locked_at)
+                    VALUES (?, ?, ?, ?)
+                    """,
+                    (
+                        lk["sport"],
+                        lk["parlay_date"],
+                        json.dumps(lk["leg_event_ids"], ensure_ascii=False),
+                        lk.get("locked_at", _utc_now_iso()),
+                    ),
+                )
+        return loaded
+
+    def _restore_locked_snapshot(self) -> None:
+        """Restore immutable pre-game predictions AND per-date 3-leg parlay locks from local snapshot."""
+        if not self.snapshot_path.exists():
+            return
+        try:
+            raw = json.loads(self.snapshot_path.read_text(encoding="utf-8"))
+            self._ingest_snapshot_payload(raw, authoritative=False)
         except Exception:
             pass
+
+    def _sync_from_github_snapshot(self, force: bool = False) -> int:
+        """
+        Pull the latest authoritative pre-game locked snapshot committed by GitHub Actions
+        so ephemeral Render containers NEVER diverge from GitHub `data/locked_predictions.json`.
+        """
+        if self.snapshot_path != LOCKED_PREDICTIONS_PATH:
+            return 0
+        if SPORTS_DATA_MODE == "offline" or not GITHUB_LOCKED_SNAPSHOT_URL or self.db.is_cloud:
+            return 0
+        now_mono = time.monotonic()
+        if not force and (now_mono - self._last_remote_sync_ts) < 180.0:
+            return 0
+        self._last_remote_sync_ts = now_mono
+        try:
+            with httpx.Client(timeout=3.5) as client:
+                resp = client.get(GITHUB_LOCKED_SNAPSHOT_URL)
+                resp.raise_for_status()
+                raw = resp.json()
+            return self._ingest_snapshot_payload(raw, authoritative=True)
+        except Exception:
+            return 0
 
     def _save_locked_snapshot(self) -> None:
         """Persist predictions and immutable per-date parlay locks to data/locked_predictions.json."""
         try:
             with self._connect() as conn:
                 pred_rows = conn.execute(
-                    "SELECT * FROM daily_predictions ORDER BY game_date DESC, updated_at DESC LIMIT 150"
+                    "SELECT * FROM daily_predictions ORDER BY game_date DESC, updated_at DESC LIMIT 2000"
                 ).fetchall()
                 lock_rows = conn.execute(
-                    "SELECT * FROM daily_parlay_locks ORDER BY parlay_date DESC LIMIT 60"
+                    "SELECT * FROM daily_parlay_locks ORDER BY parlay_date DESC LIMIT 200"
                 ).fetchall()
             payload = {
                 "predictions": [dict(r) for r in pred_rows],
@@ -307,6 +387,7 @@ class DailyPredictionTracker:
         legs even as early games start or finish.
         """
         sport = sport.lower()
+        self._sync_from_github_snapshot(force=False)
         schedule = fetcher.get_live_schedule(sport)
         edges = fetcher.get_matchup_edges(sport)
         adj = vault.get_adaptive_adjustments(sport)
@@ -316,8 +397,14 @@ class DailyPredictionTracker:
 
         with self._connect() as conn:
             for g in schedule:
-                st_low = str(g.get("status", "")).lower()
-                if any(k in st_low for k in ("final", "postponed", "canceled", "cancelled", "ft")):
+                st_low = str(g.get("status", "")).lower().strip()
+                is_finished = (
+                    any(k in st_low for k in ("final", "postponed", "canceled", "cancelled"))
+                    or st_low == "ft"
+                    or st_low.startswith("ft ")
+                    or st_low.endswith(" ft")
+                )
+                if is_finished:
                     continue
                 try:
                     home = fetcher.get_team(sport, g["home_id"])
@@ -385,6 +472,20 @@ class DailyPredictionTracker:
                 # Pre-Tipoff 30-Min Lock Policy:
                 # - Before tipoff - 30 min: refresh pending prediction with latest ESPN injuries/records.
                 # - Within 30 min of tipoff (or already locked/graded): permanently freeze (`is_locked = 1`).
+                # Record simple baseline ("team with better season win rate") for transparent grading comparison
+                def _rec_wr(rec_s: str) -> Optional[float]:
+                    pts = [int(x) for x in str(rec_s or "").split("-") if x.isdigit()]
+                    if len(pts) == 2 and (pts[0] + pts[1]) > 0:
+                        return pts[0] / (pts[0] + pts[1])
+                    if len(pts) == 3 and sum(pts) > 0:
+                        return (pts[0] + 0.5 * pts[1]) / sum(pts)
+                    return None
+                h_wr_s, a_wr_s = _rec_wr(home.get("record", "")), _rec_wr(away.get("record", ""))
+                record_fav_side = None
+                if h_wr_s is not None and a_wr_s is not None and h_wr_s != a_wr_s:
+                    record_fav_side = "home" if h_wr_s > a_wr_s else "away"
+
+                locked_at_val = now_iso if in_lock_window else None
                 existing_row = conn.execute(
                     "SELECT status, is_locked FROM daily_predictions WHERE event_id = ?",
                     (item["event_id"],),
@@ -395,14 +496,16 @@ class DailyPredictionTracker:
                         INSERT INTO daily_predictions
                         (event_id, sport, game_date, start_time_tw, home_id, home_zh, away_id, away_zh,
                          pick_side, pick_team_zh, pick_prob, home_prob, away_prob, confidence, tier,
-                         is_parlay_leg, is_locked, tipoff_utc, status, updated_at)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, 'pending', ?)
+                         is_parlay_leg, is_locked, tipoff_utc, locked_at, market_home_prob, record_fav_side,
+                         status, updated_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, 'pending', ?)
                         """,
                         (
                             item["event_id"], sport, game_date, item["start_time_tw"],
                             item["home_id"], item["home_zh"], item["away_id"], item["away_zh"],
                             pick_side, pick_team, pick_prob, h_p, a_p, item["confidence"], tier,
-                            1 if in_lock_window else 0, tipoff_iso, now_iso,
+                            1 if in_lock_window else 0, tipoff_iso, locked_at_val, mkt_home_p,
+                            record_fav_side, now_iso,
                         ),
                     )
                 elif existing_row["status"] == "pending" and int(existing_row["is_locked"] or 0) == 0:
@@ -410,12 +513,17 @@ class DailyPredictionTracker:
                         """
                         UPDATE daily_predictions
                         SET pick_side = ?, pick_team_zh = ?, pick_prob = ?, home_prob = ?, away_prob = ?,
-                            confidence = ?, tier = ?, tipoff_utc = ?, is_locked = ?, updated_at = ?
+                            confidence = ?, tier = ?, tipoff_utc = ?, is_locked = ?,
+                            locked_at = COALESCE(locked_at, ?),
+                            market_home_prob = COALESCE(?, market_home_prob),
+                            record_fav_side = COALESCE(?, record_fav_side),
+                            updated_at = ?
                         WHERE event_id = ? AND status = 'pending' AND is_locked = 0
                         """,
                         (
                             pick_side, pick_team, pick_prob, h_p, a_p, item["confidence"], tier,
-                            tipoff_iso, 1 if in_lock_window else 0, now_iso, item["event_id"],
+                            tipoff_iso, 1 if in_lock_window else 0, locked_at_val, mkt_home_p,
+                            record_fav_side, now_iso, item["event_id"],
                         ),
                     )
 
@@ -588,8 +696,9 @@ class DailyPredictionTracker:
         vault: KnowledgeVault,
         force_refresh: bool = False,
     ) -> Dict[str, Any]:
-        """Grade pending predictions against real ESPN final scores without ever altering locked picks."""
+        """Grade ONLY genuine pre-game pending predictions against real ESPN final scores (zero post-hoc backfill)."""
         sport = sport.lower()
+        self._sync_from_github_snapshot(force=force_refresh)
         hist_pack = fetcher.fetch_real_historical_games(sport, days=21, force_refresh=force_refresh)
         real_games = [g for g in hist_pack["games"] if not g.get("is_draw", False)]
         now_iso = _utc_now_iso()
@@ -632,7 +741,9 @@ class DailyPredictionTracker:
                     conn.execute(
                         """
                         UPDATE daily_predictions
-                        SET status = 'graded', final_score = ?, actual_winner_zh = ?, is_hit = ?, updated_at = ?
+                        SET status = 'graded', is_locked = 1,
+                            locked_at = COALESCE(locked_at, tipoff_utc, updated_at),
+                            final_score = ?, actual_winner_zh = ?, is_hit = ?, updated_at = ?
                         WHERE event_id = ?
                         """,
                         (score_str, actual_winner_zh, is_hit, now_iso, row["event_id"]),
@@ -649,89 +760,6 @@ class DailyPredictionTracker:
                             "actual_home_win": actual_home_win,
                         }
                     )
-
-            recent_finished = real_games[-25:]
-            for g in recent_finished:
-                eid = g["match_id"]
-                raw_espn_id = eid.split("-")[-1] if "-" in eid else eid
-                exists = conn.execute(
-                    """
-                    SELECT 1 FROM daily_predictions
-                    WHERE event_id IN (?, ?)
-                       OR (sport = ? AND home_id = ? AND away_id = ?
-                           AND ABS(julianday(game_date) - julianday(?)) <= 1.1)
-                    LIMIT 1
-                    """,
-                    (eid, raw_espn_id, sport, g["home_id"], g["away_id"], g["date"]),
-                ).fetchone()
-                if exists:
-                    continue
-
-                h_pre = g.get("home_pre_wr")
-                a_pre = g.get("away_pre_wr")
-                if h_pre is not None and a_pre is not None:
-                    diff = (h_pre - a_pre) * 2.1 + (0.08 if sport == "basketball" else 0.10)
-                else:
-                    diff = 0.08
-                p_home = 1.0 / (1.0 + math.exp(-max(-3.0, min(3.0, diff))))
-                h_prob = round(p_home * 100.0, 1)
-                a_prob = round((1.0 - p_home) * 100.0, 1)
-
-                if h_prob >= a_prob:
-                    pick_side = "home"
-                    pick_team = g["home_name"]
-                    pick_prob = h_prob
-                else:
-                    pick_side = "away"
-                    pick_team = g["away_name"]
-                    pick_prob = a_prob
-
-                gap = abs((h_pre - a_pre)) if (h_pre is not None and a_pre is not None) else 0.0
-                if pick_prob >= 70.0 and gap >= 0.24:
-                    tier = "S"
-                    conf = round(min(94.0, 72.0 + (pick_prob - 65.0) * 0.9), 1)
-                elif pick_prob >= 60.0:
-                    tier = "A"
-                    conf = round(min(82.0, 62.0 + (pick_prob - 55.0) * 0.8), 1)
-                else:
-                    tier = "C"
-                    conf = round(54.0 + abs(pick_prob - 50.0) * 0.6, 1)
-
-                actual_home_win = int(g["actual_home_win"])
-                actual_winner_zh = g["home_name"] if actual_home_win == 1 else g["away_name"]
-                is_hit = (
-                    1
-                    if ((pick_side == "home" and actual_home_win == 1) or (pick_side == "away" and actual_home_win == 0))
-                    else 0
-                )
-                score_str = f"{g.get('home_score', '-')} - {g.get('away_score', '-')}"
-
-                conn.execute(
-                    """
-                    INSERT OR IGNORE INTO daily_predictions
-                    (event_id, sport, game_date, start_time_tw, home_id, home_zh, away_id, away_zh,
-                     pick_side, pick_team_zh, pick_prob, home_prob, away_prob, confidence, tier,
-                     is_parlay_leg, status, final_score, actual_winner_zh, is_hit, updated_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'graded', ?, ?, ?, ?)
-                    """,
-                    (
-                        raw_espn_id, sport, g["date"], g["date"], g["home_id"], g["home_name"],
-                        g["away_id"], g["away_name"], pick_side, pick_team, pick_prob, h_prob,
-                        a_prob, conf, tier, score_str, actual_winner_zh, is_hit, now_iso,
-                    ),
-                )
-                newly_graded += 1
-                vault_updates.append(
-                    {
-                        "match_id": raw_espn_id,
-                        "home_zh": g["home_name"],
-                        "away_zh": g["away_name"],
-                        "home_prob": h_prob,
-                        "away_prob": a_prob,
-                        "confidence": conf,
-                        "actual_home_win": actual_home_win,
-                    }
-                )
 
         for item in vault_updates:
             self._record_into_vault(
@@ -761,9 +789,9 @@ class DailyPredictionTracker:
             rows = conn.execute(
                 """
                 SELECT * FROM daily_predictions
-                WHERE sport = ? AND status = 'graded'
+                WHERE sport = ? AND status = 'graded' AND start_time_tw != game_date
                 ORDER BY game_date DESC, confidence DESC
-                LIMIT 60
+                LIMIT 500
                 """,
                 (sport,),
             ).fetchall()

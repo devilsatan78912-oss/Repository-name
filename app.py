@@ -248,7 +248,7 @@ def get_scheduler_status() -> Dict[str, Any]:
 
 @app.post("/api/scheduler/trigger", dependencies=[Depends(verify_admin_token)])
 def trigger_scheduler_now() -> Dict[str, Any]:
-    return scheduler.run_update_cycle(simulate_shift=True)
+    return scheduler.run_update_cycle(simulate_shift=False)
 
 
 if __name__ == "__main__":
