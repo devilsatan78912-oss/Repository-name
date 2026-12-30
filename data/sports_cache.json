@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-30T17:39:44.463359+00:00",
+  "last_sync_at": "2026-12-30T18:43:23.746669+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -15,7 +15,7 @@
         "day_tag": "今日",
         "status": "12/30 - 7:00 PM EST",
         "venue": "Little Caesars Arena",
-        "market_line": "DET -9.5 · O/U 219.5",
+        "market_line": "DET -9.5 · O/U 218.5",
         "market_home_prob": 83.7,
         "home_id": "DET",
         "home_zh": "底特律活塞",
@@ -32,8 +32,8 @@
         "day_tag": "今日",
         "status": "12/30 - 7:30 PM EST",
         "venue": "Scotiabank Arena",
-        "market_line": "TOR -7.5 · O/U 218.5",
-        "market_home_prob": 78.5,
+        "market_line": "TOR -8.5 · O/U 218.5",
+        "market_home_prob": 81.2,
         "home_id": "TOR",
         "home_zh": "多倫多暴龍",
         "home_record": "13-19",
@@ -66,7 +66,7 @@
         "day_tag": "今日",
         "status": "12/30 - 9:00 PM EST",
         "venue": "Mortgage Matchup Center",
-        "market_line": "PHX -3.5 · O/U 221.5",
+        "market_line": "PHX -3.5 · O/U 222.5",
         "market_home_prob": 64.6,
         "home_id": "PHX",
         "home_zh": "鳳凰城太陽",
@@ -597,7 +597,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Coventry Building Society Arena",
-        "market_line": "BRE -140 · O/U 2.5",
+        "market_line": "BRE -135 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "COV",
         "home_zh": "Coventry City",
@@ -631,7 +631,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Craven Cottage",
-        "market_line": "ARS -190 · O/U 2.5",
+        "market_line": "ARS -180 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "FUL",
         "home_zh": "富勒姆",
@@ -648,7 +648,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Old Trafford",
-        "market_line": "MAN -185 · O/U 2.5",
+        "market_line": "MAN -190 · O/U 2.5",
         "market_home_prob": 95.0,
         "home_id": "MAN",
         "home_zh": "Manchester United",
@@ -665,7 +665,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "St. James' Park",
-        "market_line": "NEW -105 · O/U 2.5",
+        "market_line": "NEW -110 · O/U 2.5",
         "market_home_prob": 95.0,
         "home_id": "NEW",
         "home_zh": "紐卡索聯",
@@ -833,10 +833,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Carter (right wrist sprain) is questionable for Wednesday's game again"
+            "injury_note": "Carter (right wrist sprain) is out for Wednesday's game against Chicag"
           }
         ]
       },
@@ -2167,6 +2167,30 @@
           },
           {
             "id": "espn_was_0",
+            "name": "Will Riley",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Riley (migraine) has been ruled out for Wednesday's game at Toronto."
+          },
+          {
+            "id": "espn_was_1",
+            "name": "Kyshawn George",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "George (groin) has been ruled out for Wednesday's game against Toronto"
+          },
+          {
+            "id": "espn_was_2",
             "name": "Felix Okpara",
             "pos": "F",
             "usage": 0.18,
@@ -2176,30 +2200,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Okpara (illness) is available for Friday's game against Toronto."
-          },
-          {
-            "id": "espn_was_1",
-            "name": "Kyshawn George",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "George (groin) is questionable for Wednesday's game against Toronto."
-          },
-          {
-            "id": "espn_was_2",
-            "name": "Will Riley",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Riley (migraine) is listed as questionable for Wednesday's game at Tor"
           }
         ]
       },
@@ -2664,6 +2664,18 @@
           },
           {
             "id": "espn_uta_0",
+            "name": "Jaxson Hayes",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Hayes accumulated 19 points (8-9 FG, 3-5 FT), seven rebounds, five ass"
+          },
+          {
+            "id": "espn_uta_1",
             "name": "Jusuf Nurkic",
             "pos": "C",
             "usage": 0.18,
@@ -2675,7 +2687,7 @@
             "injury_note": "Nurkic (foot) has been ruled out for Wednesday's game against the Knic"
           },
           {
-            "id": "espn_uta_1",
+            "id": "espn_uta_2",
             "name": "Josh Green",
             "pos": "G",
             "usage": 0.18,
@@ -2685,18 +2697,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Green (ankle) was cleared to return to practice Saturday."
-          },
-          {
-            "id": "espn_uta_2",
-            "name": "Darryn Peterson",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Peterson (adductor) will be re-evaluated in one week."
           }
         ]
       },
@@ -3390,6 +3390,18 @@
           },
           {
             "id": "espn_chi_0",
+            "name": "Nic Claxton",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Claxton finished Tuesday's 112-111 loss to the Hawks with 12 points (3"
+          },
+          {
+            "id": "espn_chi_1",
             "name": "Jalen Smith",
             "pos": "F",
             "usage": 0.18,
@@ -3609,7 +3621,7 @@
             "vorp": 2.7,
             "status": "Out",
             "synergy": [],
-            "injury_note": "Dallas recalled Lively (foot) from the G League's Texas Legends on Sun"
+            "injury_note": "Lively (foot) was assigned to the G League's Texas Legends on Wednesda"
           },
           {
             "id": "dal_5",
