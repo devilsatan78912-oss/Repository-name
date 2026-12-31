@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-31T11:15:36.273221+00:00",
+  "last_sync_at": "2026-12-31T12:09:57.693037+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -236,7 +236,7 @@
         "day_tag": "明日",
         "status": "12/31 - 8:00 PM EST",
         "venue": "Paycom Center",
-        "market_line": "OKC -2.5 · O/U 229.5",
+        "market_line": "OKC -2.5 · O/U 228.5",
         "market_home_prob": 60.6,
         "home_id": "OKC",
         "home_zh": "奧克拉荷馬雷霆",
