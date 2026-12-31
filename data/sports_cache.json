@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-31T17:41:49.789833+00:00",
+  "last_sync_at": "2026-12-31T18:41:01.196941+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -13,10 +13,10 @@
         "start_time_utc": "2026-12-31T18:00Z",
         "start_time_tw": "01/01 02:00 (台北)",
         "day_tag": "今日",
-        "status": "12/31 - 1:00 PM EST",
+        "status": "10:52 - 2nd",
         "venue": "Spectrum Center",
-        "market_line": "SA -8.5 · O/U 204.5",
-        "market_home_prob": 18.8,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "CHA",
         "home_zh": "夏洛特黃蜂",
         "home_record": "14-18",
@@ -83,8 +83,8 @@
         "day_tag": "今日",
         "status": "12/31 - 4:00 PM EST",
         "venue": "Target Center",
-        "market_line": "DEN -2.5 · O/U 230.5",
-        "market_home_prob": 39.4,
+        "market_line": "DEN -1.5 · O/U 230.5",
+        "market_home_prob": 43.6,
         "home_id": "MIN",
         "home_zh": "明尼蘇達灰狼",
         "home_record": "22-12",
@@ -1820,6 +1820,18 @@
             "vorp": 2.0,
             "status": "Active",
             "synergy": []
+          },
+          {
+            "id": "espn_mia_0",
+            "name": "Tim Hardaway Jr.",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Hardaway (illness) has been downgraded to questionable for Thursday's "
           }
         ]
       },
@@ -3285,7 +3297,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Quickley (finger) is out for Wednesday's game against the Wizards, Jos"
+            "injury_note": "Quickley (finger) is questionable for Friday's game against the Clippe"
           },
           {
             "id": "espn_tor_1",
@@ -3896,7 +3908,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Miller (right foot injury management) is questionable for Thursday's g"
@@ -4387,6 +4399,18 @@
           },
           {
             "id": "espn_sac_0",
+            "name": "De'Andre Hunter",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Hunter (right hip soreness) is out for Thursday's game against the Net"
+          },
+          {
+            "id": "espn_sac_1",
             "name": "Leaky Black",
             "pos": "F",
             "usage": 0.18,
@@ -4398,7 +4422,7 @@
             "injury_note": "Black (foot) will remain on the inactive list for Thursday's game vers"
           },
           {
-            "id": "espn_sac_1",
+            "id": "espn_sac_2",
             "name": "Gabe Vincent",
             "pos": "G",
             "usage": 0.18,
@@ -4408,18 +4432,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Vincent (knee) is on the inactive list for Thursday's game against the"
-          },
-          {
-            "id": "espn_sac_2",
-            "name": "De'Andre Hunter",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Hunter is questionable for Thursday's game against the Nets due to rig"
           }
         ]
       }
