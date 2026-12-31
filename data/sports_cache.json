@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-31T18:41:01.196941+00:00",
+  "last_sync_at": "2026-12-31T19:39:58.958331+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -13,7 +13,7 @@
         "start_time_utc": "2026-12-31T18:00Z",
         "start_time_tw": "01/01 02:00 (台北)",
         "day_tag": "今日",
-        "status": "10:52 - 2nd",
+        "status": "5:59 - 3rd",
         "venue": "Spectrum Center",
         "market_line": "",
         "market_home_prob": null,
@@ -32,8 +32,8 @@
         "day_tag": "今日",
         "status": "12/31 - 3:00 PM EST",
         "venue": "State Farm Arena",
-        "market_line": "ATL -10.5 · O/U 229.5",
-        "market_home_prob": 85.9,
+        "market_line": "ATL -11.5 · O/U 228.5",
+        "market_home_prob": 87.9,
         "home_id": "ATL",
         "home_zh": "亞特蘭大老鷹",
         "home_record": "19-13",
@@ -66,8 +66,8 @@
         "day_tag": "今日",
         "status": "12/31 - 3:00 PM EST",
         "venue": "Gainbridge Fieldhouse",
-        "market_line": "IND -2.5 · O/U 217.5",
-        "market_home_prob": 60.6,
+        "market_line": "IND -1.5 · O/U 216.5",
+        "market_home_prob": 56.4,
         "home_id": "IND",
         "home_zh": "印第安納溜馬",
         "home_record": "15-18",
@@ -117,7 +117,7 @@
         "day_tag": "今日",
         "status": "12/31 - 8:00 PM EST",
         "venue": "Smoothie King Center",
-        "market_line": "LAL -10.5 · O/U 226.5",
+        "market_line": "LAL -10.5 · O/U 225.5",
         "market_home_prob": 14.1,
         "home_id": "NOP",
         "home_zh": "紐奧良鵜鶘",
@@ -134,7 +134,7 @@
         "day_tag": "今日",
         "status": "12/31 - 8:00 PM EST",
         "venue": "Paycom Center",
-        "market_line": "OKC -2.5 · O/U 227.5",
+        "market_line": "OKC -2.5 · O/U 226.5",
         "market_home_prob": 60.6,
         "home_id": "OKC",
         "home_zh": "奧克拉荷馬雷霆",
@@ -1197,6 +1197,18 @@
           },
           {
             "id": "espn_lal_0",
+            "name": "Walker Kessler",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Kessler (illness) has been downgraded to questionable for Thursday's g"
+          },
+          {
+            "id": "espn_lal_1",
             "name": "Chris Manon",
             "pos": "G",
             "usage": 0.18,
@@ -1206,18 +1218,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Manon recorded 12 points (2-3 FG, 8-10 FT), five rebounds, one assist,"
-          },
-          {
-            "id": "espn_lal_1",
-            "name": "Cameron Carr",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Carr (right hip contusion) is listed as probable for Thursday's game a"
           }
         ]
       },
@@ -2436,6 +2436,18 @@
           },
           {
             "id": "espn_atl_0",
+            "name": "Jock Landale",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Landale (knee) has been ruled out for Thursday's game against the Buck"
+          },
+          {
+            "id": "espn_atl_1",
             "name": "Mouhamed Gueye",
             "pos": "F",
             "usage": 0.18,
@@ -2447,7 +2459,7 @@
             "injury_note": "Gueye (foot) will be re-evaluated in approximately two weeks, Brad Row"
           },
           {
-            "id": "espn_atl_1",
+            "id": "espn_atl_2",
             "name": "Aaron Wiggins",
             "pos": "G",
             "usage": 0.18,
@@ -2457,18 +2469,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Wiggins (left Achilles tendinitis) is progressing in his rehabilitatio"
-          },
-          {
-            "id": "espn_atl_2",
-            "name": "Asa Newell",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Newell underwent surgery Tuesday for a plantar plate tear in his left "
           }
         ]
       },
@@ -2817,15 +2817,15 @@
           },
           {
             "id": "espn_ind_0",
-            "name": "T.J. McConnell",
+            "name": "Quenton Jackson",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "McConnell (hamstring injury management) is listed as questionable for "
+            "injury_note": "Jackson, who's been sidelined since Dec. 4 with a Jones fracture in hi"
           },
           {
             "id": "espn_ind_1",
@@ -2841,7 +2841,7 @@
           },
           {
             "id": "espn_ind_2",
-            "name": "Quenton Jackson",
+            "name": "Ben Sheppard",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
@@ -2849,7 +2849,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak "
+            "injury_note": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after un"
           }
         ]
       },
@@ -3047,7 +3047,7 @@
           },
           {
             "id": "espn_nop_0",
-            "name": "Michael Porter Jr.",
+            "name": "Herbert Jones",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
@@ -3055,10 +3055,22 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Porter (illness) has been ruled out for Wednesday's game against the P"
+            "injury_note": "Jones (ankle) is listed as questionable for Thursday's game against th"
           },
           {
             "id": "espn_nop_1",
+            "name": "Zion Williamson",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Williamson (lower back pain) is out for Thursday's game against the La"
+          },
+          {
+            "id": "espn_nop_2",
             "name": "Saddiq Bey",
             "pos": "F",
             "usage": 0.18,
@@ -3067,7 +3079,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Bey (illness) has been ruled out for Wednesday's game against Detroit."
+            "injury_note": "Bey (illness) is questionable for Thursday's game against the Lakers."
           }
         ]
       },
@@ -3611,7 +3623,7 @@
               "dal_2",
               "dal_3"
             ],
-            "injury_note": "Irving (left knee injury management) is out for Tuesday's game against"
+            "injury_note": "Irving (knee) has been ruled out for Friday's game at Houston, Mike Cu"
           },
           {
             "id": "dal_2",
@@ -3911,22 +3923,10 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Miller (right foot injury management) is questionable for Thursday's g"
+            "injury_note": "Miller (right foot injury management) is out for Thursday's game again"
           },
           {
             "id": "espn_lac_1",
-            "name": "Keaton Wagler",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Wagler (left shoulder soreness) is listed as questionable for Thursday"
-          },
-          {
-            "id": "espn_lac_2",
             "name": "Darius Garland",
             "pos": "G",
             "usage": 0.18,
@@ -3936,6 +3936,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Garland (ankle) is questionable for Thursday's game in Cleveland."
+          },
+          {
+            "id": "espn_lac_2",
+            "name": "Bradley Beal",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Beal (knee) will not be ready for the start of the regular season, NBA"
           }
         ]
       },
