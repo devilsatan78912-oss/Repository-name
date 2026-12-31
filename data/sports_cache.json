@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-30T23:32:15.884881+00:00",
+  "last_sync_at": "2026-12-31T00:47:12.993115+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -13,10 +13,10 @@
         "start_time_utc": "2026-12-31T00:00Z",
         "start_time_tw": "12/31 08:00 (台北)",
         "day_tag": "今日",
-        "status": "12/30 - 7:00 PM EST",
+        "status": "10:01 - 2nd",
         "venue": "Little Caesars Arena",
-        "market_line": "DET -10.5 · O/U 217.5",
-        "market_home_prob": 85.9,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "DET",
         "home_zh": "底特律活塞",
         "home_record": "19-13",
@@ -30,10 +30,10 @@
         "start_time_utc": "2026-12-31T00:30Z",
         "start_time_tw": "12/31 08:30 (台北)",
         "day_tag": "今日",
-        "status": "12/30 - 7:30 PM EST",
+        "status": "9:04 - 1st",
         "venue": "Scotiabank Arena",
-        "market_line": "TOR -7.5 · O/U 218.5",
-        "market_home_prob": 78.5,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "TOR",
         "home_zh": "多倫多暴龍",
         "home_record": "13-19",
@@ -49,7 +49,7 @@
         "day_tag": "今日",
         "status": "12/30 - 8:00 PM EST",
         "venue": "United Center",
-        "market_line": "BOS -12.5 · O/U 225.5",
+        "market_line": "BOS -12.5 · O/U 226.5",
         "market_home_prob": 10.4,
         "home_id": "CHI",
         "home_zh": "芝加哥公牛",
@@ -66,8 +66,8 @@
         "day_tag": "今日",
         "status": "12/30 - 9:00 PM EST",
         "venue": "Mortgage Matchup Center",
-        "market_line": "PHX -4.5 · O/U 221.5",
-        "market_home_prob": 68.5,
+        "market_line": "PHX -3.5 · O/U 221.5",
+        "market_home_prob": 64.6,
         "home_id": "PHX",
         "home_zh": "鳳凰城太陽",
         "home_record": "16-16",
@@ -100,7 +100,7 @@
         "day_tag": "今日",
         "status": "12/30 - 10:00 PM EST",
         "venue": "Chase Center",
-        "market_line": "HOU -4.5 · O/U 219.5",
+        "market_line": "HOU -4.5 · O/U 220.5",
         "market_home_prob": 31.5,
         "home_id": "GSW",
         "home_zh": "金州勇士",
@@ -117,8 +117,8 @@
         "day_tag": "明日",
         "status": "12/31 - 1:00 PM EST",
         "venue": "Spectrum Center",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "SA -9.5 · O/U 209.5",
+        "market_home_prob": 16.3,
         "home_id": "CHA",
         "home_zh": "夏洛特黃蜂",
         "home_record": "14-18",
@@ -134,8 +134,8 @@
         "day_tag": "明日",
         "status": "12/31 - 3:00 PM EST",
         "venue": "State Farm Arena",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "ATL -9.5 · O/U 228.5",
+        "market_home_prob": 83.7,
         "home_id": "ATL",
         "home_zh": "亞特蘭大老鷹",
         "home_record": "19-13",
@@ -151,8 +151,8 @@
         "day_tag": "明日",
         "status": "12/31 - 3:00 PM EST",
         "venue": "Rocket Arena",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "CLE -11.5 · O/U 229.5",
+        "market_home_prob": 87.9,
         "home_id": "CLE",
         "home_zh": "克里夫蘭騎士",
         "home_record": "15-18",
@@ -168,8 +168,8 @@
         "day_tag": "明日",
         "status": "12/31 - 3:00 PM EST",
         "venue": "Gainbridge Fieldhouse",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "IND -2.5 · O/U 219.5",
+        "market_home_prob": 60.6,
         "home_id": "IND",
         "home_zh": "印第安納溜馬",
         "home_record": "15-18",
@@ -185,8 +185,8 @@
         "day_tag": "明日",
         "status": "12/31 - 4:00 PM EST",
         "venue": "Target Center",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "DEN -1.5 · O/U 229.5",
+        "market_home_prob": 43.6,
         "home_id": "MIN",
         "home_zh": "明尼蘇達灰狼",
         "home_record": "22-12",
@@ -236,8 +236,8 @@
         "day_tag": "明日",
         "status": "12/31 - 8:00 PM EST",
         "venue": "Paycom Center",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "OKC -1.5 · O/U 230.5",
+        "market_home_prob": 56.4,
         "home_id": "OKC",
         "home_zh": "奧克拉荷馬雷霆",
         "home_record": "19-14",
@@ -1044,7 +1044,8 @@
             "synergy": [
               "sga",
               "jdub"
-            ]
+            ],
+            "injury_note": "Holmgren (knee) is out for Thursday's game against the Heat."
           },
           {
             "id": "dort",
@@ -1095,18 +1096,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Sorber underwent an arthroscopic knee procedure Tuesday to address inf"
-          },
-          {
-            "id": "espn_okc_2",
-            "name": "Cason Wallace",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Wallace underwent surgery Friday to repair a torn labrum in his left s"
           }
         ]
       },
@@ -1323,10 +1312,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Payton (knee) is questionable for Wednesday's game against Houston."
+            "injury_note": "Payton (knee) is out for Wednesday's game against the Rockets."
           },
           {
             "id": "espn_gsw_1",
@@ -1576,6 +1565,18 @@
           },
           {
             "id": "espn_nyk_0",
+            "name": "Mohamed Diawara",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Diawara (calf) has been ruled out for Wednesday's game against the Jaz"
+          },
+          {
+            "id": "espn_nyk_1",
             "name": "Miles McBride",
             "pos": "G",
             "usage": 0.18,
@@ -1587,7 +1588,7 @@
             "injury_note": "McBride (groin) is out for Wednesday's game against the Jazz."
           },
           {
-            "id": "espn_nyk_1",
+            "id": "espn_nyk_2",
             "name": "Tyler Nickel",
             "pos": "F",
             "usage": 0.18,
@@ -1597,18 +1598,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and"
-          },
-          {
-            "id": "espn_nyk_2",
-            "name": "Mohamed Diawara",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Diawara (calf) has been ruled out for Sunday's game against the Nets."
           }
         ]
       },
@@ -1706,6 +1695,30 @@
           },
           {
             "id": "espn_sas_0",
+            "name": "Jayden Quaintance",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Quaintance (knee) remains on the inactive list for Thursday's game aga"
+          },
+          {
+            "id": "espn_sas_1",
+            "name": "Keldon Johnson",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Johnson (hamstring) won't play Thursday against the Hornets."
+          },
+          {
+            "id": "espn_sas_2",
             "name": "Maliq Brown",
             "pos": "F",
             "usage": 0.18,
@@ -1715,30 +1728,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound"
-          },
-          {
-            "id": "espn_sas_1",
-            "name": "Jayden Quaintance",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Quaintance (knee) has been ruled out for Tuesday's game against the Ca"
-          },
-          {
-            "id": "espn_sas_2",
-            "name": "Keldon Johnson",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Johnson will miss at least a few weeks due to a right hamstring strain"
           }
         ]
       },
@@ -3505,18 +3494,6 @@
           },
           {
             "id": "espn_det_1",
-            "name": "Tolu Smith",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Smith (knee) is questionable for Wednesday's game against the Pelicans"
-          },
-          {
-            "id": "espn_det_2",
             "name": "John Collins",
             "pos": "F",
             "usage": 0.18,
@@ -3526,6 +3503,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Pistons head coach J.B. Bickerstaff indicated Tuesday that Collins (an"
+          },
+          {
+            "id": "espn_det_2",
+            "name": "Taurean Prince",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Prince (knee) has been ruled out for Sunday's game against the Trail B"
           }
         ]
       },
@@ -3738,6 +3727,18 @@
           },
           {
             "id": "espn_phx_0",
+            "name": "Koa Peat",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Peat (ankle) remains on the inactive list for Wednesday's game against"
+          },
+          {
+            "id": "espn_phx_1",
             "name": "Dillon Brooks",
             "pos": "F",
             "usage": 0.18,
@@ -3747,18 +3748,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Brooks (knee) is out for Wednesday's game against the 76ers."
-          },
-          {
-            "id": "espn_phx_1",
-            "name": "Koa Peat",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Peat (ankle) remains week-to-week in his recover from a left ankle bon"
           },
           {
             "id": "espn_phx_2",
@@ -4254,7 +4243,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Tyson is expected to miss at least the next 7-10 days while continuing"
+            "injury_note": "Tyson (ankle) will remain on the inactive list for Thursday's game aga"
           },
           {
             "id": "espn_cle_1",
@@ -7385,7 +7374,7 @@
         "id": "CHE",
         "name": "Chelsea",
         "zh_name": "切爾西",
-        "elo": 1768.8,
+        "elo": 1768.9,
         "xg_for": 1.98,
         "xg_against": 1.18,
         "tactical_style": "Vertical Transition (快速縱向轉換)",
