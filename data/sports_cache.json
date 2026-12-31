@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-31T00:47:12.993115+00:00",
+  "last_sync_at": "2026-12-31T01:54:31.929632+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -13,7 +13,7 @@
         "start_time_utc": "2026-12-31T00:00Z",
         "start_time_tw": "12/31 08:00 (台北)",
         "day_tag": "今日",
-        "status": "10:01 - 2nd",
+        "status": "3:05 - 3rd",
         "venue": "Little Caesars Arena",
         "market_line": "",
         "market_home_prob": null,
@@ -30,7 +30,7 @@
         "start_time_utc": "2026-12-31T00:30Z",
         "start_time_tw": "12/31 08:30 (台北)",
         "day_tag": "今日",
-        "status": "9:04 - 1st",
+        "status": "Halftime",
         "venue": "Scotiabank Arena",
         "market_line": "",
         "market_home_prob": null,
@@ -47,10 +47,10 @@
         "start_time_utc": "2026-12-31T01:00Z",
         "start_time_tw": "12/31 09:00 (台北)",
         "day_tag": "今日",
-        "status": "12/30 - 8:00 PM EST",
+        "status": "6:13 - 2nd",
         "venue": "United Center",
-        "market_line": "BOS -12.5 · O/U 226.5",
-        "market_home_prob": 10.4,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "CHI",
         "home_zh": "芝加哥公牛",
         "home_record": "13-19",
@@ -100,7 +100,7 @@
         "day_tag": "今日",
         "status": "12/30 - 10:00 PM EST",
         "venue": "Chase Center",
-        "market_line": "HOU -4.5 · O/U 220.5",
+        "market_line": "HOU -4.5 · O/U 219.5",
         "market_home_prob": 31.5,
         "home_id": "GSW",
         "home_zh": "金州勇士",
@@ -168,7 +168,7 @@
         "day_tag": "明日",
         "status": "12/31 - 3:00 PM EST",
         "venue": "Gainbridge Fieldhouse",
-        "market_line": "IND -2.5 · O/U 219.5",
+        "market_line": "IND -2.5 · O/U 218.5",
         "market_home_prob": 60.6,
         "home_id": "IND",
         "home_zh": "印第安納溜馬",
@@ -219,8 +219,8 @@
         "day_tag": "明日",
         "status": "12/31 - 8:00 PM EST",
         "venue": "Smoothie King Center",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "LAL -12.5 · O/U 226.5",
+        "market_home_prob": 10.4,
         "home_id": "NOP",
         "home_zh": "紐奧良鵜鶘",
         "home_record": "8-26",
@@ -236,8 +236,8 @@
         "day_tag": "明日",
         "status": "12/31 - 8:00 PM EST",
         "venue": "Paycom Center",
-        "market_line": "OKC -1.5 · O/U 230.5",
-        "market_home_prob": 56.4,
+        "market_line": "OKC -2.5 · O/U 230.5",
+        "market_home_prob": 60.6,
         "home_id": "OKC",
         "home_zh": "奧克拉荷馬雷霆",
         "home_record": "19-14",
@@ -1253,7 +1253,7 @@
               "draymond",
               "wiggins"
             ],
-            "injury_note": "Curry (knee) has been ruled out for Wednesday's game against Houston."
+            "injury_note": "Head coach Steve Kerr said that Curry (knee) is day-to-day and it's a "
           },
           {
             "id": "draymond",
@@ -1319,18 +1319,6 @@
           },
           {
             "id": "espn_gsw_1",
-            "name": "Will Richard",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Richard (back) is listed as questionable for Wednesday's game against "
-          },
-          {
-            "id": "espn_gsw_2",
             "name": "De'Anthony Melton",
             "pos": "G",
             "usage": 0.18,
@@ -1340,6 +1328,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Melton (knee) has been ruled out for Wednesday's game against the Rock"
+          },
+          {
+            "id": "espn_gsw_2",
+            "name": "Anthony Davis",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Davis (trade pending) will not play in Wednesday's game against the Ro"
           }
         ]
       },
@@ -1565,6 +1565,18 @@
           },
           {
             "id": "espn_nyk_0",
+            "name": "Miles McBride",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "McBride (groin) will not travel with the Knicks for the entirety of an"
+          },
+          {
+            "id": "espn_nyk_1",
             "name": "Mohamed Diawara",
             "pos": "F",
             "usage": 0.18,
@@ -1574,18 +1586,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Diawara (calf) has been ruled out for Wednesday's game against the Jaz"
-          },
-          {
-            "id": "espn_nyk_1",
-            "name": "Miles McBride",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "McBride (groin) is out for Wednesday's game against the Jazz."
           },
           {
             "id": "espn_nyk_2",
@@ -2658,10 +2658,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Hayes (left knee tendinitis) is questionable for Wednesday's game agai"
+            "injury_note": "Hayes (knee) has been ruled out for Wednesday's game against the Knick"
           },
           {
             "id": "espn_uta_1",
@@ -4113,7 +4113,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Eason (thigh) is questionable to play Wednesday against the Warriors."
@@ -4350,18 +4350,6 @@
           },
           {
             "id": "espn_sac_0",
-            "name": "Gabe Vincent",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Vincent (knee) won't return to Tuesday's game against the Sixers after"
-          },
-          {
-            "id": "espn_sac_1",
             "name": "Leaky Black",
             "pos": "F",
             "usage": 0.18,
@@ -4370,19 +4358,31 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Black (ankle) won't play in Tuesday's game against the 76ers."
+            "injury_note": "Black (foot) will remain on the inactive list for Thursday's game vers"
           },
           {
-            "id": "espn_sac_2",
-            "name": "Keegan Murray",
-            "pos": "F",
+            "id": "espn_sac_1",
+            "name": "Gabe Vincent",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Murray will miss at least one more week as he continues to recover fro"
+            "injury_note": "Vincent (knee) is on the inactive list for Thursday's game against the"
+          },
+          {
+            "id": "espn_sac_2",
+            "name": "De'Andre Hunter",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Hunter is questionable for Thursday's game against the Nets due to rig"
           }
         ]
       }
