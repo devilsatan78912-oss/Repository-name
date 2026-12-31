@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-31T14:48:24.482073+00:00",
+  "last_sync_at": "2026-12-31T15:43:57.850191+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -117,8 +117,8 @@
         "day_tag": "明日",
         "status": "12/31 - 1:00 PM EST",
         "venue": "Spectrum Center",
-        "market_line": "SA -8.5 · O/U 205.5",
-        "market_home_prob": 18.8,
+        "market_line": "SA -9.5 · O/U 205.5",
+        "market_home_prob": 16.3,
         "home_id": "CHA",
         "home_zh": "夏洛特黃蜂",
         "home_record": "14-18",
@@ -134,7 +134,7 @@
         "day_tag": "明日",
         "status": "12/31 - 3:00 PM EST",
         "venue": "State Farm Arena",
-        "market_line": "ATL -10.5 · O/U 228.5",
+        "market_line": "ATL -10.5 · O/U 229.5",
         "market_home_prob": 85.9,
         "home_id": "ATL",
         "home_zh": "亞特蘭大老鷹",
@@ -168,7 +168,7 @@
         "day_tag": "明日",
         "status": "12/31 - 3:00 PM EST",
         "venue": "Gainbridge Fieldhouse",
-        "market_line": "IND -2.5 · O/U 218.5",
+        "market_line": "IND -2.5 · O/U 217.5",
         "market_home_prob": 60.6,
         "home_id": "IND",
         "home_zh": "印第安納溜馬",
@@ -219,8 +219,8 @@
         "day_tag": "明日",
         "status": "12/31 - 8:00 PM EST",
         "venue": "Smoothie King Center",
-        "market_line": "LAL -12.5 · O/U 226.5",
-        "market_home_prob": 10.4,
+        "market_line": "LAL -10.5 · O/U 226.5",
+        "market_home_prob": 14.1,
         "home_id": "NOP",
         "home_zh": "紐奧良鵜鶘",
         "home_record": "8-27",
@@ -236,7 +236,7 @@
         "day_tag": "明日",
         "status": "12/31 - 8:00 PM EST",
         "venue": "Paycom Center",
-        "market_line": "OKC -2.5 · O/U 228.5",
+        "market_line": "OKC -2.5 · O/U 227.5",
         "market_home_prob": 60.6,
         "home_id": "OKC",
         "home_zh": "奧克拉荷馬雷霆",
@@ -253,7 +253,7 @@
         "day_tag": "明日",
         "status": "12/31 - 9:00 PM EST",
         "venue": "Mortgage Matchup Center",
-        "market_line": "NY -2.5 · O/U 214.5",
+        "market_line": "NY -2.5 · O/U 213.5",
         "market_home_prob": 39.4,
         "home_id": "PHX",
         "home_zh": "鳳凰城太陽",
@@ -2420,6 +2420,18 @@
           },
           {
             "id": "espn_cha_0",
+            "name": "Grant Williams",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Williams (personal) has been ruled out for Thursday's game against the"
+          },
+          {
+            "id": "espn_cha_1",
             "name": "Kon Knueppel",
             "pos": "G",
             "usage": 0.18,
@@ -2431,7 +2443,7 @@
             "injury_note": "Knueppel (hamstring) is now practicing with the Hornets after progress"
           },
           {
-            "id": "espn_cha_1",
+            "id": "espn_cha_2",
             "name": "Coby White",
             "pos": "G",
             "usage": 0.18,
@@ -2662,6 +2674,18 @@
           },
           {
             "id": "espn_ind_0",
+            "name": "T.J. McConnell",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "McConnell (hamstring injury management) is listed as questionable for "
+          },
+          {
+            "id": "espn_ind_1",
             "name": "Tyrese Haliburton",
             "pos": "G",
             "usage": 0.18,
@@ -2673,7 +2697,7 @@
             "injury_note": "Haliburton (hamstring) will be re-evaluated in approximately three wee"
           },
           {
-            "id": "espn_ind_1",
+            "id": "espn_ind_2",
             "name": "Quenton Jackson",
             "pos": "G",
             "usage": 0.18,
@@ -2683,18 +2707,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak "
-          },
-          {
-            "id": "espn_ind_2",
-            "name": "Ben Sheppard",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Head coach Rick Carlise confirmed Sheppard will miss \"months\" after un"
           }
         ]
       },

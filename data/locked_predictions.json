@@ -26,7 +26,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:26.672845+00:00"
+      "updated_at": "2026-12-31T15:43:59.156385+00:00"
     },
     {
       "event_id": "401910235",
@@ -54,7 +54,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910236",
@@ -82,7 +82,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910237",
@@ -110,7 +110,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910226",
@@ -123,22 +123,22 @@
       "away_zh": "聖安東尼奧馬刺",
       "pick_side": "away",
       "pick_team_zh": "聖安東尼奧馬刺",
-      "pick_prob": 55.5,
-      "home_prob": 44.5,
-      "away_prob": 55.5,
-      "confidence": 65.2,
+      "pick_prob": 56.7,
+      "home_prob": 43.3,
+      "away_prob": 56.7,
+      "confidence": 67.3,
       "tier": "C",
       "is_parlay_leg": 0,
       "is_locked": 0,
       "tipoff_utc": "2026-12-31T18:00:00+00:00",
       "locked_at": null,
-      "market_home_prob": 18.8,
+      "market_home_prob": 16.3,
       "record_fav_side": "away",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910227",
@@ -166,7 +166,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910228",
@@ -194,7 +194,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910229",
@@ -207,10 +207,10 @@
       "away_zh": "奧蘭多魔術",
       "pick_side": "away",
       "pick_team_zh": "奧蘭多魔術",
-      "pick_prob": 50.8,
-      "home_prob": 49.2,
-      "away_prob": 50.8,
-      "confidence": 67.1,
+      "pick_prob": 50.2,
+      "home_prob": 49.8,
+      "away_prob": 50.2,
+      "confidence": 66.2,
       "tier": "C",
       "is_parlay_leg": 0,
       "is_locked": 0,
@@ -222,7 +222,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910230",
@@ -250,7 +250,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910231",
@@ -278,7 +278,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910232",
@@ -300,13 +300,13 @@
       "is_locked": 0,
       "tipoff_utc": "2027-01-01T01:00:00+00:00",
       "locked_at": null,
-      "market_home_prob": 10.4,
+      "market_home_prob": 14.1,
       "record_fav_side": "away",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910233",
@@ -334,7 +334,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910234",
@@ -362,7 +362,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T14:48:22.129933+00:00"
+      "updated_at": "2026-12-31T15:43:54.177536+00:00"
     },
     {
       "event_id": "401910225",
