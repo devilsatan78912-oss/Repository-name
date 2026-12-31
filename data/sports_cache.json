@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-31T05:50:18.401507+00:00",
+  "last_sync_at": "2026-12-31T06:59:18.156292+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -117,7 +117,7 @@
         "day_tag": "明日",
         "status": "12/31 - 1:00 PM EST",
         "venue": "Spectrum Center",
-        "market_line": "SA -8.5 · O/U 208.5",
+        "market_line": "SA -8.5 · O/U 206.5",
         "market_home_prob": 18.8,
         "home_id": "CHA",
         "home_zh": "夏洛特黃蜂",
@@ -185,7 +185,7 @@
         "day_tag": "明日",
         "status": "12/31 - 4:00 PM EST",
         "venue": "Target Center",
-        "market_line": "DEN -2.5 · O/U 230.5",
+        "market_line": "DEN -2.5 · O/U 231.5",
         "market_home_prob": 39.4,
         "home_id": "MIN",
         "home_zh": "明尼蘇達灰狼",
@@ -202,7 +202,7 @@
         "day_tag": "明日",
         "status": "12/31 - 6:00 PM EST",
         "venue": "Golden 1 Center",
-        "market_line": "BKN -4.5 · O/U 225.5",
+        "market_line": "BKN -4.5 · O/U 224.5",
         "market_home_prob": 31.5,
         "home_id": "SAC",
         "home_zh": "沙加緬度國王",
@@ -1094,7 +1094,7 @@
         "id": "GSW",
         "name": "Golden State Warriors",
         "zh_name": "金州勇士",
-        "elo": 1549.5,
+        "elo": 1549.9,
         "off_rating": 116.4,
         "def_rating": 112.1,
         "pace": 100.4,
@@ -1129,7 +1129,7 @@
             "usage": 0.31,
             "impact": 6.2,
             "vorp": 4.9,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [
               "draymond",
               "wiggins"
@@ -1185,7 +1185,7 @@
               "curry",
               "draymond"
             ],
-            "injury_note": "Podziemski slowly limped to the locker room during Wednesday's game ag"
+            "injury_note": "Podziemski finished Wednesday's 106-105 win over Houston with 26 point"
           },
           {
             "id": "espn_gsw_0",
@@ -1194,22 +1194,22 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Payton (knee) is out for Wednesday's game against the Rockets."
           },
           {
             "id": "espn_gsw_1",
-            "name": "De'Anthony Melton",
-            "pos": "G",
+            "name": "Anthony Davis",
+            "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Melton (knee) has been ruled out for Wednesday's game against the Rock"
+            "injury_note": "Davis (trade pending) will not play in Wednesday's game against the Ro"
           }
         ]
       },
@@ -1696,7 +1696,7 @@
         "id": "PHI",
         "name": "Philadelphia 76ers",
         "zh_name": "費城 76 人",
-        "elo": 1600.1,
+        "elo": 1600.0,
         "off_rating": 118.8,
         "def_rating": 112.5,
         "pace": 99.0,
@@ -2448,7 +2448,7 @@
         "id": "UTA",
         "name": "Utah Jazz",
         "zh_name": "猶他爵士",
-        "elo": 1470.2,
+        "elo": 1470.0,
         "off_rating": 114.7,
         "def_rating": 115.8,
         "pace": 99.0,
@@ -3903,7 +3903,7 @@
         "id": "HOU",
         "name": "Houston Rockets",
         "zh_name": "休士頓火箭",
-        "elo": 1607.3,
+        "elo": 1606.7,
         "off_rating": 119.7,
         "def_rating": 111.8,
         "pace": 99.0,
@@ -3990,27 +3990,27 @@
           },
           {
             "id": "espn_hou_0",
-            "name": "Tari Eason",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Eason (thigh) has been ruled out for Wednesday's game against the Warr"
-          },
-          {
-            "id": "espn_hou_1",
             "name": "Fred VanVleet",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "VanVleet (right knee injury management) is out for Wednesday's game ag"
+          },
+          {
+            "id": "espn_hou_1",
+            "name": "Tari Eason",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Eason (thigh) has been ruled out for Wednesday's game against the Warr"
           },
           {
             "id": "espn_hou_2",
@@ -4019,7 +4019,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Durant (rest) is out for Wednesday's game against the Warriors."
