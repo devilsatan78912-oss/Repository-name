@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-31T09:18:24.551833+00:00",
+  "last_sync_at": "2026-12-31T10:17:45.846133+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -134,7 +134,7 @@
         "day_tag": "明日",
         "status": "12/31 - 3:00 PM EST",
         "venue": "State Farm Arena",
-        "market_line": "ATL -10.5 · O/U 229.5",
+        "market_line": "ATL -10.5 · O/U 228.5",
         "market_home_prob": 85.9,
         "home_id": "ATL",
         "home_zh": "亞特蘭大老鷹",
