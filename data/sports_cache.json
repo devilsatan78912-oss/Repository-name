@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-31T19:39:58.958331+00:00",
+  "last_sync_at": "2026-12-31T20:34:59.285942+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -13,16 +13,16 @@
         "start_time_utc": "2026-12-31T18:00Z",
         "start_time_tw": "01/01 02:00 (台北)",
         "day_tag": "今日",
-        "status": "5:59 - 3rd",
+        "status": "Final",
         "venue": "Spectrum Center",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "CHA",
         "home_zh": "夏洛特黃蜂",
-        "home_record": "14-18",
+        "home_record": "14-19",
         "away_id": "SAS",
         "away_zh": "聖安東尼奧馬刺",
-        "away_record": "29-6"
+        "away_record": "30-6"
       },
       {
         "event_id": "401910227",
@@ -30,10 +30,10 @@
         "start_time_utc": "2026-12-31T20:00Z",
         "start_time_tw": "01/01 04:00 (台北)",
         "day_tag": "今日",
-        "status": "12/31 - 3:00 PM EST",
+        "status": "30.9 - 1st",
         "venue": "State Farm Arena",
-        "market_line": "ATL -11.5 · O/U 228.5",
-        "market_home_prob": 87.9,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "ATL",
         "home_zh": "亞特蘭大老鷹",
         "home_record": "19-13",
@@ -47,10 +47,10 @@
         "start_time_utc": "2026-12-31T20:00Z",
         "start_time_tw": "01/01 04:00 (台北)",
         "day_tag": "今日",
-        "status": "12/31 - 3:00 PM EST",
+        "status": "23.2 - 1st",
         "venue": "Rocket Arena",
-        "market_line": "CLE -11.5 · O/U 229.5",
-        "market_home_prob": 87.9,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "CLE",
         "home_zh": "克里夫蘭騎士",
         "home_record": "15-18",
@@ -64,10 +64,10 @@
         "start_time_utc": "2026-12-31T20:00Z",
         "start_time_tw": "01/01 04:00 (台北)",
         "day_tag": "今日",
-        "status": "12/31 - 3:00 PM EST",
+        "status": "20.4 - 1st",
         "venue": "Gainbridge Fieldhouse",
-        "market_line": "IND -1.5 · O/U 216.5",
-        "market_home_prob": 56.4,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "IND",
         "home_zh": "印第安納溜馬",
         "home_record": "15-18",
@@ -83,7 +83,7 @@
         "day_tag": "今日",
         "status": "12/31 - 4:00 PM EST",
         "venue": "Target Center",
-        "market_line": "DEN -1.5 · O/U 230.5",
+        "market_line": "DEN -1.5 · O/U 229.5",
         "market_home_prob": 43.6,
         "home_id": "MIN",
         "home_zh": "明尼蘇達灰狼",
@@ -151,8 +151,8 @@
         "day_tag": "今日",
         "status": "12/31 - 9:00 PM EST",
         "venue": "Mortgage Matchup Center",
-        "market_line": "NY -2.5 · O/U 213.5",
-        "market_home_prob": 39.4,
+        "market_line": "PHX -1.5 · O/U 212.5",
+        "market_home_prob": 56.4,
         "home_id": "PHX",
         "home_zh": "鳳凰城太陽",
         "home_record": "17-16",
@@ -175,7 +175,7 @@
         "home_record": "12-22",
         "away_id": "SAS",
         "away_zh": "聖安東尼奧馬刺",
-        "away_record": "29-6"
+        "away_record": "30-6"
       },
       {
         "event_id": "401910236",
@@ -274,7 +274,7 @@
         "market_home_prob": null,
         "home_id": "CHA",
         "home_zh": "夏洛特黃蜂",
-        "home_record": "14-18",
+        "home_record": "14-19",
         "away_id": "CLE",
         "away_zh": "克里夫蘭騎士",
         "away_record": "15-18"
@@ -682,7 +682,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "The City Ground",
-        "market_line": "NFO -110 · O/U 2.5",
+        "market_line": "NFO -115 · O/U 2.5",
         "market_home_prob": 95.0,
         "home_id": "NFO",
         "home_zh": "諾丁漢森林",
@@ -1514,11 +1514,12 @@
             "usage": 0.31,
             "impact": 6.6,
             "vorp": 5.4,
-            "status": "Active",
+            "status": "Questionable",
             "synergy": [
               "nyk_2",
               "nyk_3"
-            ]
+            ],
+            "injury_note": "Brunson (neck) is listed as questionable for Thursday's game against t"
           },
           {
             "id": "nyk_2",
@@ -1551,8 +1552,9 @@
             "usage": 0.2,
             "impact": 4.1,
             "vorp": 3.4,
-            "status": "Active",
-            "synergy": []
+            "status": "Out",
+            "synergy": [],
+            "injury_note": "Anunoby (left toe sprain) is out for Thursday's game against the Suns."
           },
           {
             "id": "nyk_5",
@@ -1566,6 +1568,18 @@
           },
           {
             "id": "espn_nyk_0",
+            "name": "Landry Shamet",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Shamet (calf) has been ruled out for Thursday's game at Phoenix."
+          },
+          {
+            "id": "espn_nyk_1",
             "name": "Miles McBride",
             "pos": "G",
             "usage": 0.18,
@@ -1575,30 +1589,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "McBride (groin) will not travel with the Knicks for the entirety of an"
-          },
-          {
-            "id": "espn_nyk_1",
-            "name": "Mohamed Diawara",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Diawara (calf) has been ruled out for Wednesday's game against the Jaz"
-          },
-          {
-            "id": "espn_nyk_2",
-            "name": "Tyler Nickel",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and"
           }
         ]
       },
@@ -1606,12 +1596,12 @@
         "id": "SAS",
         "name": "San Antonio Spurs",
         "zh_name": "聖安東尼奧馬刺",
-        "elo": 1661.7,
+        "elo": 1663.3,
         "off_rating": 120.6,
         "def_rating": 111.0,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "29-6",
+        "record": "30-6",
         "recent_results": [
           "W",
           "L",
@@ -2476,12 +2466,12 @@
         "id": "CHA",
         "name": "Charlotte Hornets",
         "zh_name": "夏洛特黃蜂",
-        "elo": 1528.7,
+        "elo": 1524.3,
         "off_rating": 116.0,
         "def_rating": 114.8,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "14-18",
+        "record": "14-19",
         "recent_results": [
           "W",
           "L",
@@ -3927,18 +3917,6 @@
           },
           {
             "id": "espn_lac_1",
-            "name": "Darius Garland",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Garland (ankle) is questionable for Thursday's game in Cleveland."
-          },
-          {
-            "id": "espn_lac_2",
             "name": "Bradley Beal",
             "pos": "G",
             "usage": 0.18,
@@ -3948,6 +3926,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Beal (knee) will not be ready for the start of the regular season, NBA"
+          },
+          {
+            "id": "espn_lac_2",
+            "name": "Jordan Miller",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Miller underwent surgery Wednesday to repair a torn left rotator cuff "
           }
         ]
       },
