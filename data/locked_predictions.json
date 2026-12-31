@@ -26,7 +26,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:33.891952+00:00"
+      "updated_at": "2026-12-31T02:46:40.463542+00:00"
     },
     {
       "event_id": "401910235",
@@ -54,7 +54,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
     },
     {
       "event_id": "401910236",
@@ -67,10 +67,10 @@
       "away_zh": "奧蘭多魔術",
       "pick_side": "home",
       "pick_team_zh": "底特律活塞",
-      "pick_prob": 56.1,
-      "home_prob": 56.1,
-      "away_prob": 43.9,
-      "confidence": 76.0,
+      "pick_prob": 56.2,
+      "home_prob": 56.2,
+      "away_prob": 43.8,
+      "confidence": 76.2,
       "tier": "C",
       "is_parlay_leg": 0,
       "is_locked": 0,
@@ -82,7 +82,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
     },
     {
       "event_id": "401910237",
@@ -110,7 +110,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
     },
     {
       "event_id": "401910226",
@@ -132,13 +132,13 @@
       "is_locked": 0,
       "tipoff_utc": "2026-12-31T18:00:00+00:00",
       "locked_at": null,
-      "market_home_prob": 16.3,
+      "market_home_prob": 18.8,
       "record_fav_side": "away",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
     },
     {
       "event_id": "401910227",
@@ -166,7 +166,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
     },
     {
       "event_id": "401910228",
@@ -194,7 +194,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
     },
     {
       "event_id": "401910229",
@@ -222,7 +222,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
     },
     {
       "event_id": "401910230",
@@ -250,7 +250,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
     },
     {
       "event_id": "401910231",
@@ -272,13 +272,13 @@
       "is_locked": 0,
       "tipoff_utc": "2026-12-31T23:00:00+00:00",
       "locked_at": null,
-      "market_home_prob": null,
+      "market_home_prob": 31.5,
       "record_fav_side": "away",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
     },
     {
       "event_id": "401910232",
@@ -291,9 +291,9 @@
       "away_zh": "洛杉磯湖人",
       "pick_side": "away",
       "pick_team_zh": "洛杉磯湖人",
-      "pick_prob": 58.3,
-      "home_prob": 41.7,
-      "away_prob": 58.3,
+      "pick_prob": 58.4,
+      "home_prob": 41.6,
+      "away_prob": 58.4,
       "confidence": 71.3,
       "tier": "A",
       "is_parlay_leg": 0,
@@ -306,7 +306,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
     },
     {
       "event_id": "401910233",
@@ -334,7 +334,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
     },
     {
       "event_id": "401910234",
@@ -362,7 +362,63 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
+    },
+    {
+      "event_id": "401910225",
+      "sport": "basketball",
+      "game_date": "2026-12-31",
+      "start_time_tw": "12/31 11:00 (台北)",
+      "home_id": "GSW",
+      "home_zh": "金州勇士",
+      "away_id": "HOU",
+      "away_zh": "休士頓火箭",
+      "pick_side": "away",
+      "pick_team_zh": "休士頓火箭",
+      "pick_prob": 52.8,
+      "home_prob": 47.2,
+      "away_prob": 52.8,
+      "confidence": 65.0,
+      "tier": "C",
+      "is_parlay_leg": 0,
+      "is_locked": 1,
+      "tipoff_utc": "2026-12-31T03:00:00+00:00",
+      "locked_at": "2026-12-31T02:46:37.452999+00:00",
+      "market_home_prob": 27.9,
+      "record_fav_side": "away",
+      "status": "pending",
+      "final_score": null,
+      "actual_winner_zh": null,
+      "is_hit": null,
+      "updated_at": "2026-12-31T02:46:37.452999+00:00"
+    },
+    {
+      "event_id": "401910220",
+      "sport": "basketball",
+      "game_date": "2026-12-31",
+      "start_time_tw": "12/31 08:00 (台北)",
+      "home_id": "DET",
+      "home_zh": "底特律活塞",
+      "away_id": "NOP",
+      "away_zh": "紐奧良鵜鶘",
+      "pick_side": "home",
+      "pick_team_zh": "底特律活塞",
+      "pick_prob": 66.1,
+      "home_prob": 66.1,
+      "away_prob": 33.9,
+      "confidence": 83.6,
+      "tier": "S",
+      "is_parlay_leg": 1,
+      "is_locked": 1,
+      "tipoff_utc": "2026-12-31T00:00:00+00:00",
+      "locked_at": "2026-12-30T23:32:14.408586+00:00",
+      "market_home_prob": 85.9,
+      "record_fav_side": "home",
+      "status": "graded",
+      "final_score": "115 - 97",
+      "actual_winner_zh": "底特律活塞",
+      "is_hit": 1,
+      "updated_at": "2026-12-31T02:46:37.445110+00:00"
     },
     {
       "event_id": "401910223",
@@ -419,62 +475,6 @@
       "actual_winner_zh": null,
       "is_hit": null,
       "updated_at": "2026-12-31T01:54:29.941019+00:00"
-    },
-    {
-      "event_id": "401910225",
-      "sport": "basketball",
-      "game_date": "2026-12-31",
-      "start_time_tw": "12/31 11:00 (台北)",
-      "home_id": "GSW",
-      "home_zh": "金州勇士",
-      "away_id": "HOU",
-      "away_zh": "休士頓火箭",
-      "pick_side": "away",
-      "pick_team_zh": "休士頓火箭",
-      "pick_prob": 53.4,
-      "home_prob": 46.6,
-      "away_prob": 53.4,
-      "confidence": 65.4,
-      "tier": "C",
-      "is_parlay_leg": 0,
-      "is_locked": 0,
-      "tipoff_utc": "2026-12-31T03:00:00+00:00",
-      "locked_at": null,
-      "market_home_prob": 31.5,
-      "record_fav_side": "away",
-      "status": "pending",
-      "final_score": null,
-      "actual_winner_zh": null,
-      "is_hit": null,
-      "updated_at": "2026-12-31T01:54:29.941019+00:00"
-    },
-    {
-      "event_id": "401910220",
-      "sport": "basketball",
-      "game_date": "2026-12-31",
-      "start_time_tw": "12/31 08:00 (台北)",
-      "home_id": "DET",
-      "home_zh": "底特律活塞",
-      "away_id": "NOP",
-      "away_zh": "紐奧良鵜鶘",
-      "pick_side": "home",
-      "pick_team_zh": "底特律活塞",
-      "pick_prob": 66.1,
-      "home_prob": 66.1,
-      "away_prob": 33.9,
-      "confidence": 83.6,
-      "tier": "S",
-      "is_parlay_leg": 1,
-      "is_locked": 1,
-      "tipoff_utc": "2026-12-31T00:00:00+00:00",
-      "locked_at": "2026-12-30T23:32:14.408586+00:00",
-      "market_home_prob": 85.9,
-      "record_fav_side": "home",
-      "status": "pending",
-      "final_score": null,
-      "actual_winner_zh": null,
-      "is_hit": null,
-      "updated_at": "2026-12-30T23:32:14.408586+00:00"
     },
     {
       "event_id": "401910221",
