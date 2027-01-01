@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-01T09:21:42.669626+00:00",
+  "last_sync_at": "2027-01-01T10:20:12.304651+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -185,7 +185,7 @@
         "day_tag": "明日",
         "status": "1/1 - 7:30 PM EST",
         "venue": "Little Caesars Arena",
-        "market_line": "DET -7.5 · O/U 210.5",
+        "market_line": "DET -7.5 · O/U 211.5",
         "market_home_prob": 78.5,
         "home_id": "DET",
         "home_zh": "底特律活塞",
@@ -597,7 +597,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "Elland Road",
-        "market_line": "LEE -115 · O/U 2.5",
+        "market_line": "LEE -120 · O/U 2.5",
         "market_home_prob": 95.0,
         "home_id": "LEE",
         "home_zh": "里茲聯",
