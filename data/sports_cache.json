@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-01T16:42:15.825775+00:00",
+  "last_sync_at": "2027-01-01T17:33:49.957135+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -15,8 +15,8 @@
         "day_tag": "今日",
         "status": "1/1 - 5:00 PM EST",
         "venue": "Capital One Arena",
-        "market_line": "SA -12.5 · O/U 217.5",
-        "market_home_prob": 10.4,
+        "market_line": "SA -11.5 · O/U 216.5",
+        "market_home_prob": 12.1,
         "home_id": "WAS",
         "home_zh": "華盛頓巫師",
         "home_record": "12-22",
@@ -1379,15 +1379,15 @@
           },
           {
             "id": "espn_gsw_1",
-            "name": "Anthony Davis",
-            "pos": "F",
+            "name": "De'Anthony Melton",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Davis (trade pending) will not play in Wednesday's game against the Ro"
+            "injury_note": "Melton (knee) has been ruled out for Wednesday's game against the Rock"
           }
         ]
       },
