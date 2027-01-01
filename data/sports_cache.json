@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-01T12:09:28.728360+00:00",
+  "last_sync_at": "2027-01-01T13:31:03.403049+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -202,7 +202,7 @@
         "day_tag": "明日",
         "status": "1/1 - 7:30 PM EST",
         "venue": "Scotiabank Arena",
-        "market_line": "TOR -8.5 · O/U 217.5",
+        "market_line": "TOR -8.5 · O/U 218.5",
         "market_home_prob": 81.2,
         "home_id": "TOR",
         "home_zh": "多倫多暴龍",
@@ -219,7 +219,7 @@
         "day_tag": "明日",
         "status": "1/1 - 8:00 PM EST",
         "venue": "Fiserv Forum",
-        "market_line": "PHI -11.5 · O/U 226.5",
+        "market_line": "PHI -11.5 · O/U 228.5",
         "market_home_prob": 12.1,
         "home_id": "MIL",
         "home_zh": "密爾瓦基公鹿",
