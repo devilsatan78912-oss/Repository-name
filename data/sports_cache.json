@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-01T20:33:03.990301+00:00",
+  "last_sync_at": "2027-01-01T21:30:38.280860+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -15,8 +15,8 @@
         "day_tag": "今日",
         "status": "1/1 - 5:00 PM EST",
         "venue": "Capital One Arena",
-        "market_line": "SA -12.5 · O/U 216.5",
-        "market_home_prob": 10.4,
+        "market_line": "SA -11.5 · O/U 216.5",
+        "market_home_prob": 12.1,
         "home_id": "WAS",
         "home_zh": "華盛頓巫師",
         "home_record": "12-22",
@@ -595,7 +595,7 @@
         "start_time_utc": "2027-01-01T20:00Z",
         "start_time_tw": "01/02 04:00 (台北)",
         "day_tag": "今日",
-        "status": "32'",
+        "status": "70'",
         "venue": "Elland Road",
         "market_line": "LEE -125 · O/U 2.5",
         "market_home_prob": 95.0,
@@ -2230,6 +2230,18 @@
           },
           {
             "id": "espn_was_0",
+            "name": "Will Riley",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Riley (head) is listed as out for Friday's game against the Spurs."
+          },
+          {
+            "id": "espn_was_1",
             "name": "Draymond Green",
             "pos": "PF",
             "usage": 0.18,
@@ -2241,7 +2253,7 @@
             "injury_note": "The Wizards will allow Green to remain away from the team while both s"
           },
           {
-            "id": "espn_was_1",
+            "id": "espn_was_2",
             "name": "Tristan Vukcevic",
             "pos": "F",
             "usage": 0.18,
@@ -2251,18 +2263,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Vukcevic (hip) was waived by the Wizards on Thursday, per Josh Robbins"
-          },
-          {
-            "id": "espn_was_2",
-            "name": "Kristaps Porzingis",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Porzingis and the Wizards are working on and expected to finalize a co"
           }
         ]
       },
