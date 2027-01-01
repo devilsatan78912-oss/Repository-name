@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-01T22:31:24.900626+00:00",
+  "last_sync_at": "2027-01-01T23:30:11.146781+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -13,7 +13,7 @@
         "start_time_utc": "2027-01-01T22:00Z",
         "start_time_tw": "01/02 06:00 (台北)",
         "day_tag": "今日",
-        "status": "1:49 - 1st",
+        "status": "7:34 - 3rd",
         "venue": "Capital One Arena",
         "market_line": "",
         "market_home_prob": null,
@@ -49,7 +49,7 @@
         "day_tag": "今日",
         "status": "1/1 - 7:30 PM EST",
         "venue": "Scotiabank Arena",
-        "market_line": "TOR -9.5 · O/U 217.5",
+        "market_line": "TOR -9.5 · O/U 218.5",
         "market_home_prob": 83.7,
         "home_id": "TOR",
         "home_zh": "多倫多暴龍",
@@ -100,7 +100,7 @@
         "day_tag": "今日",
         "status": "1/1 - 9:30 PM EST",
         "venue": "Delta Center",
-        "market_line": "BOS -8.5 · O/U 224.5",
+        "market_line": "BOS -8.5 · O/U 223.5",
         "market_home_prob": 18.8,
         "home_id": "UTA",
         "home_zh": "猶他爵士",
@@ -665,7 +665,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Anfield",
-        "market_line": "LIV -425 · O/U 3.5",
+        "market_line": "LIV -450 · O/U 3.5",
         "market_home_prob": 95.0,
         "home_id": "LIV",
         "home_zh": "利物浦",
@@ -989,10 +989,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Jones (right adductor strain) is out for Thursday's game against Minne"
+            "injury_note": "Jones (adductor) is listed as out for Saturday's game versus the Knick"
           },
           {
             "id": "espn_den_1",
@@ -1004,7 +1004,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Hachimura (illness) is out for Thursday's game against Minnesota, per "
+            "injury_note": "Hachimura (illness) is listed as out for Saturday's game versus New Yo"
           },
           {
             "id": "espn_den_2",
@@ -1249,10 +1249,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Kessler (illness) is listed as out for Thursday's game versus New Orle"
+            "injury_note": "Kessler (illness) is listed as questionable for Saturday's game in Chi"
           },
           {
             "id": "espn_lal_1",
@@ -1491,10 +1491,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Rollins (lumbar spine spasm) is questionable for Friday's game against"
+            "injury_note": "Rollins (lumbar spine spasm) is out for Friday's game against Philadel"
           },
           {
             "id": "espn_mil_1",
@@ -1872,6 +1872,18 @@
           },
           {
             "id": "espn_mia_0",
+            "name": "Pelle Larsson",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Larsson (ankle) is listed as probable for Saturday's game against the "
+          },
+          {
+            "id": "espn_mia_1",
             "name": "Tim Hardaway Jr.",
             "pos": "G",
             "usage": 0.18,
@@ -3096,30 +3108,6 @@
           },
           {
             "id": "espn_nop_0",
-            "name": "Zion Williamson",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Williamson (lower back pain) is out for Thursday's game against the La"
-          },
-          {
-            "id": "espn_nop_1",
-            "name": "Michael Porter Jr.",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Porter (illness) has been ruled out for Thursday's game against the La"
-          },
-          {
-            "id": "espn_nop_2",
             "name": "Herbert Jones",
             "pos": "F",
             "usage": 0.18,
@@ -3128,7 +3116,31 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Jones (ankle) has been ruled out for Thursday's game against the Laker"
+            "injury_note": "Jones (ankle) is listed as questionable for Saturday's game against th"
+          },
+          {
+            "id": "espn_nop_1",
+            "name": "Saddiq Bey",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Bey (illness) is listed as probable for Saturday's game versus Miami."
+          },
+          {
+            "id": "espn_nop_2",
+            "name": "Zion Williamson",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Williamson (back) is listed as probable for Saturday's game against th"
           }
         ]
       },
@@ -3355,25 +3367,13 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Poeltl (rib) is listed as questionable for Friday's game against the C"
+            "injury_note": "Poeltl (rib) is out for Friday's game against the Clippers, Michael Gr"
           },
           {
             "id": "espn_tor_1",
-            "name": "Immanuel Quickley",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Quickley (finger) is questionable for Friday's game against the Clippe"
-          },
-          {
-            "id": "espn_tor_2",
             "name": "Scottie Barnes",
             "pos": "F",
             "usage": 0.18,
@@ -3383,6 +3383,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Barnes (right knee strain) has resumed on-court activities as part of "
+          },
+          {
+            "id": "espn_tor_2",
+            "name": "Trayce Jackson-Davis",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Jackson-Davis (ankle) has been ruled out for Monday's game against New"
           }
         ]
       },
@@ -7804,7 +7816,7 @@
         "id": "LEE",
         "name": "Leeds United",
         "zh_name": "里茲聯",
-        "elo": 1794.1,
+        "elo": 1794.7,
         "xg_for": 1.92,
         "xg_against": 1.2,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
@@ -7894,7 +7906,7 @@
         "id": "EVE",
         "name": "Everton",
         "zh_name": "艾佛頓",
-        "elo": 1714.9,
+        "elo": 1714.3,
         "xg_for": 1.7,
         "xg_against": 1.35,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
