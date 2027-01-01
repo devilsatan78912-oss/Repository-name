@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2026-12-31T23:30:29.160038+00:00",
+  "last_sync_at": "2027-01-01T00:51:52.798286+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -81,16 +81,16 @@
         "start_time_utc": "2026-12-31T21:00Z",
         "start_time_tw": "01/01 05:00 (台北)",
         "day_tag": "今日",
-        "status": "32.5 - 4th",
+        "status": "Final",
         "venue": "Target Center",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "MIN",
         "home_zh": "明尼蘇達灰狼",
-        "home_record": "22-12",
+        "home_record": "22-13",
         "away_id": "DEN",
         "away_zh": "丹佛金塊",
-        "away_record": "18-13"
+        "away_record": "19-13"
       },
       {
         "event_id": "401910231",
@@ -98,7 +98,7 @@
         "start_time_utc": "2026-12-31T23:00Z",
         "start_time_tw": "01/01 07:00 (台北)",
         "day_tag": "今日",
-        "status": "2:34 - 1st",
+        "status": "End of 3rd",
         "venue": "Golden 1 Center",
         "market_line": "",
         "market_home_prob": null,
@@ -117,8 +117,8 @@
         "day_tag": "今日",
         "status": "12/31 - 8:00 PM EST",
         "venue": "Smoothie King Center",
-        "market_line": "LAL -10.5 · O/U 226.5",
-        "market_home_prob": 14.1,
+        "market_line": "LAL -11.5 · O/U 225.5",
+        "market_home_prob": 12.1,
         "home_id": "NOP",
         "home_zh": "紐奧良鵜鶘",
         "home_record": "8-27",
@@ -151,8 +151,8 @@
         "day_tag": "今日",
         "status": "12/31 - 9:00 PM EST",
         "venue": "Mortgage Matchup Center",
-        "market_line": "PHX -1.5 · O/U 212.5",
-        "market_home_prob": 56.4,
+        "market_line": "NY -1.5 · O/U 214.5",
+        "market_home_prob": 43.6,
         "home_id": "PHX",
         "home_zh": "鳳凰城太陽",
         "home_record": "17-16",
@@ -236,8 +236,8 @@
         "day_tag": "明日",
         "status": "1/1 - 8:30 PM EST",
         "venue": "Toyota Center (Houston)",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "HOU -16.5 · O/U 222.5",
+        "market_home_prob": 94.5,
         "home_id": "HOU",
         "home_zh": "休士頓火箭",
         "home_record": "22-11",
@@ -291,7 +291,7 @@
         "market_home_prob": null,
         "home_id": "DEN",
         "home_zh": "丹佛金塊",
-        "home_record": "18-13",
+        "home_record": "19-13",
         "away_id": "NYK",
         "away_zh": "紐約尼克",
         "away_record": "17-16"
@@ -311,7 +311,7 @@
         "home_record": "15-19",
         "away_id": "MIN",
         "away_zh": "明尼蘇達灰狼",
-        "away_record": "22-12"
+        "away_record": "22-13"
       }
     ],
     "baseball": [
@@ -768,11 +768,12 @@
             "usage": 0.3,
             "impact": 6.4,
             "vorp": 4.8,
-            "status": "Active",
+            "status": "Questionable",
             "synergy": [
               "brown",
               "white"
-            ]
+            ],
+            "injury_note": "Tatum (rest) is questionable for Friday's game versus Utah, Bobby Kriv"
           },
           {
             "id": "brown",
@@ -828,6 +829,18 @@
           },
           {
             "id": "espn_bos_0",
+            "name": "Mitchell Robinson",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Robinson (rest) is listed as questionable for Friday's game against th"
+          },
+          {
+            "id": "espn_bos_1",
             "name": "Devin Carter",
             "pos": "G",
             "usage": 0.18,
@@ -836,7 +849,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Carter (right wrist sprain) is out for Wednesday's game against Chicag"
+            "injury_note": "Carter (wrist) is listed as doubtful for Friday's game against the Jaz"
           }
         ]
       },
@@ -844,12 +857,12 @@
         "id": "DEN",
         "name": "Denver Nuggets",
         "zh_name": "丹佛金塊",
-        "elo": 1577.4,
+        "elo": 1581.9,
         "off_rating": 118.9,
         "def_rating": 113.5,
         "pace": 97.4,
         "tactical_style": "Half-Court Post (高位策應)",
-        "record": "18-13",
+        "record": "19-13",
         "recent_results": [
           "W",
           "L",
@@ -1589,6 +1602,18 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "McBride (groin) will not travel with the Knicks for the entirety of an"
+          },
+          {
+            "id": "espn_nyk_2",
+            "name": "Mohamed Diawara",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Diawara (calf) has been ruled out for Wednesday's game against the Jaz"
           }
         ]
       },
@@ -1818,10 +1843,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Hardaway (illness) has been downgraded to questionable for Thursday's "
+            "injury_note": "Hardaway (illness) is listed as out for Thursday's game versus the Thu"
           }
         ]
       },
@@ -1957,12 +1982,12 @@
         "id": "MIN",
         "name": "Minnesota Timberwolves",
         "zh_name": "明尼蘇達灰狼",
-        "elo": 1600.0,
+        "elo": 1593.8,
         "off_rating": 118.9,
         "def_rating": 112.4,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "22-12",
+        "record": "22-13",
         "recent_results": [
           "W",
           "L",
@@ -2171,6 +2196,18 @@
           },
           {
             "id": "espn_was_0",
+            "name": "Draymond Green",
+            "pos": "PF",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "The Wizards will allow Green to remain away from the team while both s"
+          },
+          {
+            "id": "espn_was_1",
             "name": "Tristan Vukcevic",
             "pos": "F",
             "usage": 0.18,
@@ -2182,7 +2219,7 @@
             "injury_note": "Vukcevic (hip) was waived by the Wizards on Thursday, per Josh Robbins"
           },
           {
-            "id": "espn_was_1",
+            "id": "espn_was_2",
             "name": "Kristaps Porzingis",
             "pos": "C",
             "usage": 0.18,
@@ -2192,18 +2229,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Porzingis and the Wizards are working on and expected to finalize a co"
-          },
-          {
-            "id": "espn_was_2",
-            "name": "Will Riley",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Riley (head) is listed as questionable for Friday's game against the S"
           }
         ]
       },
@@ -2680,27 +2705,27 @@
           },
           {
             "id": "espn_uta_0",
-            "name": "Chucky Hepburn",
+            "name": "Josh Green",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "The Raptors waived Hepburn (hamstring) on Monday, per Ryan Wolstat of "
+            "injury_note": "Green (ankle) has been ruled out for Friday's game against the Celtics"
           },
           {
             "id": "espn_uta_1",
-            "name": "Harrison Ingram",
-            "pos": "F",
+            "name": "Ace Bailey",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Ingram was converted to a two-way contract by the Jazz on Saturday, Ke"
+            "injury_note": "Bailey (hip) won't play in Friday's game against the Celtics."
           },
           {
             "id": "espn_uta_2",
@@ -2709,10 +2734,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Hayes (knee) has been ruled out for Wednesday's game against the Knick"
+            "injury_note": "Hayes (knee) has been ruled out for Friday's game against the Celtics."
           }
         ]
       },
@@ -3042,13 +3067,25 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Jones (ankle) is listed as questionable for Thursday's game against th"
+            "injury_note": "Jones (ankle) has been ruled out for Thursday's game against the Laker"
           },
           {
             "id": "espn_nop_1",
+            "name": "Michael Porter Jr.",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Porter (illness) has been ruled out for Thursday's game against the La"
+          },
+          {
+            "id": "espn_nop_2",
             "name": "Zion Williamson",
             "pos": "F",
             "usage": 0.18,
@@ -3058,18 +3095,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Williamson (lower back pain) is out for Thursday's game against the La"
-          },
-          {
-            "id": "espn_nop_2",
-            "name": "Saddiq Bey",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Bey (illness) is questionable for Thursday's game against the Lakers."
           }
         ]
       },
@@ -3791,6 +3816,18 @@
           },
           {
             "id": "espn_phx_0",
+            "name": "Dejounte Murray",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Murray (illness) is listed as questionable for Thursday's game versus "
+          },
+          {
+            "id": "espn_phx_1",
             "name": "Koa Peat",
             "pos": "F",
             "usage": 0.18,
@@ -3802,7 +3839,7 @@
             "injury_note": "Peat (ankle) remains on the inactive list for Wednesday's game against"
           },
           {
-            "id": "espn_phx_1",
+            "id": "espn_phx_2",
             "name": "Dillon Brooks",
             "pos": "F",
             "usage": 0.18,
@@ -3812,18 +3849,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Brooks (knee) is out for Wednesday's game against the 76ers."
-          },
-          {
-            "id": "espn_phx_2",
-            "name": "Mark Williams",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Williams underwent surgery Thursday to repair a torn labrum in his lef"
           }
         ]
       },
