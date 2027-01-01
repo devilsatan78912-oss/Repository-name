@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-01T07:01:44.256001+00:00",
+  "last_sync_at": "2027-01-01T08:26:26.931229+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -253,7 +253,7 @@
         "day_tag": "明日",
         "status": "1/1 - 9:30 PM EST",
         "venue": "Delta Center",
-        "market_line": "BOS -8.5 · O/U 224.5",
+        "market_line": "BOS -8.5 · O/U 225.5",
         "market_home_prob": 18.8,
         "home_id": "UTA",
         "home_zh": "猶他爵士",
@@ -597,7 +597,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "Elland Road",
-        "market_line": "LEE -120 · O/U 2.5",
+        "market_line": "LEE -115 · O/U 2.5",
         "market_home_prob": 95.0,
         "home_id": "LEE",
         "home_zh": "里茲聯",
