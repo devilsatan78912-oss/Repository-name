@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-01T18:40:37.704294+00:00",
+  "last_sync_at": "2027-01-01T19:40:35.752461+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -32,7 +32,7 @@
         "day_tag": "今日",
         "status": "1/1 - 7:30 PM EST",
         "venue": "Little Caesars Arena",
-        "market_line": "DET -6.5 · O/U 213.5",
+        "market_line": "DET -6.5 · O/U 212.5",
         "market_home_prob": 75.4,
         "home_id": "DET",
         "home_zh": "底特律活塞",
@@ -100,8 +100,8 @@
         "day_tag": "今日",
         "status": "1/1 - 9:30 PM EST",
         "venue": "Delta Center",
-        "market_line": "BOS -8.5 · O/U 225.5",
-        "market_home_prob": 18.8,
+        "market_line": "BOS -7.5 · O/U 223.5",
+        "market_home_prob": 21.5,
         "home_id": "UTA",
         "home_zh": "猶他爵士",
         "home_record": "9-25",
@@ -597,7 +597,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Elland Road",
-        "market_line": "LEE -115 · O/U 2.5",
+        "market_line": "LEE -125 · O/U 2.5",
         "market_home_prob": 95.0,
         "home_id": "LEE",
         "home_zh": "里茲聯",
@@ -648,7 +648,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Gtech Community Stadium",
-        "market_line": "BRE -170 · O/U 2.5",
+        "market_line": "BRE -180 · O/U 2.5",
         "market_home_prob": 95.0,
         "home_id": "BRE",
         "home_zh": "布倫特福德",
@@ -802,12 +802,12 @@
             "usage": 0.3,
             "impact": 6.4,
             "vorp": 4.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [
               "brown",
               "white"
             ],
-            "injury_note": "Tatum (rest) is questionable for Friday's game versus Utah, Bobby Kriv"
+            "injury_note": "Tatum (rest) is out for Friday's game against the Jazz, Bobby Krivitsk"
           },
           {
             "id": "brown",
@@ -863,27 +863,27 @@
           },
           {
             "id": "espn_bos_0",
-            "name": "Mitchell Robinson",
-            "pos": "C",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Robinson (rest) is listed as questionable for Friday's game against th"
-          },
-          {
-            "id": "espn_bos_1",
             "name": "Devin Carter",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Carter (wrist) is listed as doubtful for Friday's game against the Jaz"
+            "injury_note": "Carter (right wrist sprain) is out for Friday's game against the Jazz,"
+          },
+          {
+            "id": "espn_bos_1",
+            "name": "Mitchell Robinson",
+            "pos": "C",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Robinson (rest) is out for Friday's game against the Jazz, Bobby Krivi"
           }
         ]
       },
@@ -1494,7 +1494,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Rollins (lumbar spine spasm) is out for Thursday's game against the Ha"
+            "injury_note": "Rollins (lumbar spine spasm) is questionable for Friday's game against"
           },
           {
             "id": "espn_mil_1",
@@ -1506,7 +1506,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Kuzma (right external oblique muscle strain) is out for Thursday's gam"
+            "injury_note": "Kuzma (right external oblique muscle strain) is out for Friday's game "
           },
           {
             "id": "espn_mil_2",
