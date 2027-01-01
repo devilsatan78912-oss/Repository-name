@@ -26,7 +26,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:54.244572+00:00"
+      "updated_at": "2027-01-01T01:59:46.300563+00:00"
     },
     {
       "event_id": "401910241",
@@ -54,7 +54,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:51.200791+00:00"
+      "updated_at": "2027-01-01T01:59:39.857506+00:00"
     },
     {
       "event_id": "401910242",
@@ -82,7 +82,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:51.200791+00:00"
+      "updated_at": "2027-01-01T01:59:39.857506+00:00"
     },
     {
       "event_id": "401910243",
@@ -110,7 +110,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:51.200791+00:00"
+      "updated_at": "2027-01-01T01:59:39.857506+00:00"
     },
     {
       "event_id": "401879182",
@@ -138,7 +138,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:54.244572+00:00"
+      "updated_at": "2027-01-01T01:59:46.300563+00:00"
     },
     {
       "event_id": "401878728",
@@ -166,7 +166,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:54.244572+00:00"
+      "updated_at": "2027-01-01T01:59:46.300563+00:00"
     },
     {
       "event_id": "401879185",
@@ -194,7 +194,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:54.244572+00:00"
+      "updated_at": "2027-01-01T01:59:46.300563+00:00"
     },
     {
       "event_id": "401879184",
@@ -222,7 +222,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:54.244572+00:00"
+      "updated_at": "2027-01-01T01:59:46.300563+00:00"
     },
     {
       "event_id": "401879181",
@@ -250,7 +250,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:54.244572+00:00"
+      "updated_at": "2027-01-01T01:59:46.300563+00:00"
     },
     {
       "event_id": "401879179",
@@ -278,7 +278,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:54.244572+00:00"
+      "updated_at": "2027-01-01T01:59:46.300563+00:00"
     },
     {
       "event_id": "401879178",
@@ -306,7 +306,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:54.244572+00:00"
+      "updated_at": "2027-01-01T01:59:46.300563+00:00"
     },
     {
       "event_id": "401910235",
@@ -334,7 +334,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:51.200791+00:00"
+      "updated_at": "2027-01-01T01:59:39.857506+00:00"
     },
     {
       "event_id": "401910236",
@@ -362,7 +362,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:51.200791+00:00"
+      "updated_at": "2027-01-01T01:59:39.857506+00:00"
     },
     {
       "event_id": "401910237",
@@ -390,7 +390,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:51.200791+00:00"
+      "updated_at": "2027-01-01T01:59:39.857506+00:00"
     },
     {
       "event_id": "401910238",
@@ -418,7 +418,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:51.200791+00:00"
+      "updated_at": "2027-01-01T01:59:39.857506+00:00"
     },
     {
       "event_id": "401910239",
@@ -446,7 +446,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:51.200791+00:00"
+      "updated_at": "2027-01-01T01:59:39.857506+00:00"
     },
     {
       "event_id": "401910240",
@@ -468,13 +468,69 @@
       "is_locked": 0,
       "tipoff_utc": "2027-01-02T02:30:00+00:00",
       "locked_at": null,
-      "market_home_prob": null,
+      "market_home_prob": 21.5,
       "record_fav_side": "away",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-01T00:51:51.200791+00:00"
+      "updated_at": "2027-01-01T01:59:39.857506+00:00"
+    },
+    {
+      "event_id": "401910234",
+      "sport": "basketball",
+      "game_date": "2027-01-01",
+      "start_time_tw": "01/01 10:00 (台北)",
+      "home_id": "PHX",
+      "home_zh": "鳳凰城太陽",
+      "away_id": "NYK",
+      "away_zh": "紐約尼克",
+      "pick_side": "home",
+      "pick_team_zh": "鳳凰城太陽",
+      "pick_prob": 58.3,
+      "home_prob": 58.3,
+      "away_prob": 41.7,
+      "confidence": 76.2,
+      "tier": "A",
+      "is_parlay_leg": 0,
+      "is_locked": 1,
+      "tipoff_utc": "2027-01-01T02:00:00+00:00",
+      "locked_at": "2027-01-01T01:59:39.857506+00:00",
+      "market_home_prob": 43.6,
+      "record_fav_side": "home",
+      "status": "pending",
+      "final_score": null,
+      "actual_winner_zh": null,
+      "is_hit": null,
+      "updated_at": "2027-01-01T01:59:39.857506+00:00"
+    },
+    {
+      "event_id": "401910231",
+      "sport": "basketball",
+      "game_date": "2027-01-01",
+      "start_time_tw": "01/01 07:00 (台北)",
+      "home_id": "SAC",
+      "home_zh": "沙加緬度國王",
+      "away_id": "BKN",
+      "away_zh": "布魯克林籃網",
+      "pick_side": "away",
+      "pick_team_zh": "布魯克林籃網",
+      "pick_prob": 58.9,
+      "home_prob": 41.1,
+      "away_prob": 58.9,
+      "confidence": 74.3,
+      "tier": "A",
+      "is_parlay_leg": 0,
+      "is_locked": 1,
+      "tipoff_utc": "2026-12-31T23:00:00+00:00",
+      "locked_at": "2026-12-31T22:34:54.286911+00:00",
+      "market_home_prob": 27.9,
+      "record_fav_side": "away",
+      "status": "graded",
+      "final_score": "105 - 129",
+      "actual_winner_zh": "布魯克林籃網",
+      "is_hit": 1,
+      "updated_at": "2027-01-01T01:59:39.851477+00:00"
     },
     {
       "event_id": "401910232",
@@ -533,34 +589,6 @@
       "updated_at": "2027-01-01T00:51:51.200791+00:00"
     },
     {
-      "event_id": "401910234",
-      "sport": "basketball",
-      "game_date": "2027-01-01",
-      "start_time_tw": "01/01 10:00 (台北)",
-      "home_id": "PHX",
-      "home_zh": "鳳凰城太陽",
-      "away_id": "NYK",
-      "away_zh": "紐約尼克",
-      "pick_side": "home",
-      "pick_team_zh": "鳳凰城太陽",
-      "pick_prob": 58.9,
-      "home_prob": 58.9,
-      "away_prob": 41.1,
-      "confidence": 76.5,
-      "tier": "A",
-      "is_parlay_leg": 0,
-      "is_locked": 0,
-      "tipoff_utc": "2027-01-01T02:00:00+00:00",
-      "locked_at": null,
-      "market_home_prob": 43.6,
-      "record_fav_side": "home",
-      "status": "pending",
-      "final_score": null,
-      "actual_winner_zh": null,
-      "is_hit": null,
-      "updated_at": "2027-01-01T00:51:51.200791+00:00"
-    },
-    {
       "event_id": "401910230",
       "sport": "basketball",
       "game_date": "2027-01-01",
@@ -587,34 +615,6 @@
       "actual_winner_zh": "丹佛金塊",
       "is_hit": 0,
       "updated_at": "2027-01-01T00:51:51.195102+00:00"
-    },
-    {
-      "event_id": "401910231",
-      "sport": "basketball",
-      "game_date": "2027-01-01",
-      "start_time_tw": "01/01 07:00 (台北)",
-      "home_id": "SAC",
-      "home_zh": "沙加緬度國王",
-      "away_id": "BKN",
-      "away_zh": "布魯克林籃網",
-      "pick_side": "away",
-      "pick_team_zh": "布魯克林籃網",
-      "pick_prob": 58.9,
-      "home_prob": 41.1,
-      "away_prob": 58.9,
-      "confidence": 74.3,
-      "tier": "A",
-      "is_parlay_leg": 0,
-      "is_locked": 1,
-      "tipoff_utc": "2026-12-31T23:00:00+00:00",
-      "locked_at": "2026-12-31T22:34:54.286911+00:00",
-      "market_home_prob": 27.9,
-      "record_fav_side": "away",
-      "status": "pending",
-      "final_score": null,
-      "actual_winner_zh": null,
-      "is_hit": null,
-      "updated_at": "2026-12-31T22:34:54.286911+00:00"
     },
     {
       "event_id": "401910229",
