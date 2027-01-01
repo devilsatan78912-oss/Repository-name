@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-01T04:55:51.815716+00:00",
+  "last_sync_at": "2027-01-01T05:54:14.438639+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -236,8 +236,8 @@
         "day_tag": "明日",
         "status": "1/1 - 8:30 PM EST",
         "venue": "Toyota Center (Houston)",
-        "market_line": "HOU -15.5 · O/U 221.5",
-        "market_home_prob": 93.5,
+        "market_line": "HOU -14.5 · O/U 221.5",
+        "market_home_prob": 92.4,
         "home_id": "HOU",
         "home_zh": "休士頓火箭",
         "home_record": "22-11",
@@ -950,6 +950,18 @@
           },
           {
             "id": "espn_den_0",
+            "name": "Derrick Jones Jr.",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Jones (right adductor strain) is out for Thursday's game against Minne"
+          },
+          {
+            "id": "espn_den_1",
             "name": "Rui Hachimura",
             "pos": "F",
             "usage": 0.18,
@@ -959,18 +971,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Hachimura (illness) is out for Thursday's game against Minnesota, per "
-          },
-          {
-            "id": "espn_den_1",
-            "name": "Derrick Jones Jr.",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Jones (right adductor strain) is out for Thursday's game against Minne"
           },
           {
             "id": "espn_den_2",
@@ -1492,7 +1492,7 @@
         "id": "NYK",
         "name": "New York Knicks",
         "zh_name": "紐約尼克",
-        "elo": 1550.1,
+        "elo": 1550.0,
         "off_rating": 117.1,
         "def_rating": 113.9,
         "pace": 99.0,
@@ -1565,7 +1565,7 @@
             "usage": 0.2,
             "impact": 4.1,
             "vorp": 3.4,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "injury_note": "Anunoby (left toe sprain) is out for Thursday's game against the Suns."
           },
@@ -1581,27 +1581,27 @@
           },
           {
             "id": "espn_nyk_0",
-            "name": "Jordan Clarkson",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Clarkson (foot) won't return to Thursday's game against Phoenix. He fi"
-          },
-          {
-            "id": "espn_nyk_1",
             "name": "Landry Shamet",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Shamet (calf) has been ruled out for Thursday's game at Phoenix."
+          },
+          {
+            "id": "espn_nyk_1",
+            "name": "Jordan Clarkson",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Clarkson (foot) won't return to Thursday's game against Phoenix. He fi"
           },
           {
             "id": "espn_nyk_2",
@@ -1751,7 +1751,7 @@
         "id": "MIA",
         "name": "Miami Heat",
         "zh_name": "邁阿密熱火",
-        "elo": 1580.1,
+        "elo": 1580.0,
         "off_rating": 118.8,
         "def_rating": 112.5,
         "pace": 99.0,
@@ -1843,7 +1843,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Hardaway (illness) is listed as out for Thursday's game versus the Thu"
@@ -3062,15 +3062,15 @@
           },
           {
             "id": "espn_nop_0",
-            "name": "Herbert Jones",
+            "name": "Zion Williamson",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Jones (ankle) has been ruled out for Thursday's game against the Laker"
+            "injury_note": "Williamson (lower back pain) is out for Thursday's game against the La"
           },
           {
             "id": "espn_nop_1",
@@ -3079,22 +3079,22 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Porter (illness) has been ruled out for Thursday's game against the La"
           },
           {
             "id": "espn_nop_2",
-            "name": "Zion Williamson",
+            "name": "Herbert Jones",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Williamson (lower back pain) is out for Thursday's game against the La"
+            "injury_note": "Jones (ankle) has been ruled out for Thursday's game against the Laker"
           }
         ]
       },
@@ -3729,7 +3729,7 @@
         "id": "PHX",
         "name": "Phoenix Suns",
         "zh_name": "鳳凰城太陽",
-        "elo": 1559.5,
+        "elo": 1559.9,
         "off_rating": 117.2,
         "def_rating": 113.8,
         "pace": 99.0,
@@ -3821,7 +3821,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Murray (illness) is listed as out for Thursday's game versus New York,"
@@ -4432,7 +4432,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Hunter (right hip soreness) is out for Thursday's game against the Net"
