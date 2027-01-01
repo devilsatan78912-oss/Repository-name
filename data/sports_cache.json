@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-01T21:30:38.280860+00:00",
+  "last_sync_at": "2027-01-01T22:31:24.900626+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -13,10 +13,10 @@
         "start_time_utc": "2027-01-01T22:00Z",
         "start_time_tw": "01/02 06:00 (台北)",
         "day_tag": "今日",
-        "status": "1/1 - 5:00 PM EST",
+        "status": "1:49 - 1st",
         "venue": "Capital One Arena",
-        "market_line": "SA -11.5 · O/U 216.5",
-        "market_home_prob": 12.1,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "WAS",
         "home_zh": "華盛頓巫師",
         "home_record": "12-22",
@@ -66,8 +66,8 @@
         "day_tag": "今日",
         "status": "1/1 - 8:00 PM EST",
         "venue": "Fiserv Forum",
-        "market_line": "PHI -12.5 · O/U 229.5",
-        "market_home_prob": 10.4,
+        "market_line": "PHI -11.5 · O/U 229.5",
+        "market_home_prob": 12.1,
         "home_id": "MIL",
         "home_zh": "密爾瓦基公鹿",
         "home_record": "5-30",
@@ -595,16 +595,16 @@
         "start_time_utc": "2027-01-01T20:00Z",
         "start_time_tw": "01/02 04:00 (台北)",
         "day_tag": "今日",
-        "status": "70'",
+        "status": "FT",
         "venue": "Elland Road",
-        "market_line": "LEE -125 · O/U 2.5",
-        "market_home_prob": 95.0,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "LEE",
         "home_zh": "里茲聯",
-        "home_record": "8-6-4",
+        "home_record": "9-6-4",
         "away_id": "EVE",
         "away_zh": "艾佛頓",
-        "away_record": "4-7-7"
+        "away_record": "4-7-8"
       },
       {
         "event_id": "401878728",
@@ -699,7 +699,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Stadium of Light",
-        "market_line": "SUN +105 · O/U 2.5",
+        "market_line": "SUN +100 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "SUN",
         "home_zh": "桑德蘭",
@@ -2103,7 +2103,7 @@
           },
           {
             "id": "espn_min_0",
-            "name": "Jaylen Clark",
+            "name": "Terrence Shannon Jr.",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
@@ -2111,7 +2111,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Clark (hamstring) is out for Thursday's game against Denver."
+            "injury_note": "Shannon (wrist) is listed as questionable for Saturday's game versus t"
           },
           {
             "id": "espn_min_1",
@@ -2123,19 +2123,19 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Hyland (ankle) has been ruled out for Thursday's game against the Nugg"
+            "injury_note": "Hyland (ankle) is out for Saturday's game against the Pacers."
           },
           {
             "id": "espn_min_2",
-            "name": "Jonathan Kuminga",
-            "pos": "F",
+            "name": "Jaylen Clark",
+            "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Kuminga (right shoulder AC joint sprain) is expected to miss three to "
+            "injury_note": "Clark (hamstring) is out for Thursday's game against Denver."
           }
         ]
       },
@@ -2490,10 +2490,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Landale (knee) has been ruled out for Thursday's game against the Buck"
+            "injury_note": "Landale (knee) is listed as out ahead of Saturday's game against Dalla"
           },
           {
             "id": "espn_atl_1",
@@ -3477,6 +3477,18 @@
           },
           {
             "id": "espn_chi_0",
+            "name": "Josh Giddey",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Giddey (right low back spasms) is questionable for Saturday's game aga"
+          },
+          {
+            "id": "espn_chi_1",
             "name": "Tobe Awaka",
             "pos": "F",
             "usage": 0.18,
@@ -3488,7 +3500,7 @@
             "injury_note": "Awaka did not see the floor in Saturday's 115-106 loss to the Pistons."
           },
           {
-            "id": "espn_chi_1",
+            "id": "espn_chi_2",
             "name": "Jalen Smith",
             "pos": "F",
             "usage": 0.18,
@@ -4104,6 +4116,18 @@
           },
           {
             "id": "espn_mem_0",
+            "name": "Karim Lopez",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Lopez underwent successful surgery to repair a high-grade musculotendi"
+          },
+          {
+            "id": "espn_mem_1",
             "name": "Kris Murray",
             "pos": "F",
             "usage": 0.18,
@@ -4115,7 +4139,7 @@
             "injury_note": "Murray (back) has been ruled out for Tuesday's game against the Spurs."
           },
           {
-            "id": "espn_mem_1",
+            "id": "espn_mem_2",
             "name": "Quinten Post",
             "pos": "C",
             "usage": 0.18,
@@ -4125,18 +4149,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Post (ankle) has been ruled out for Tuesday's game against the Spurs."
-          },
-          {
-            "id": "espn_mem_2",
-            "name": "Karim Lopez",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Lopez (hamstring) has been ruled out for Monday's game at New Orleans."
           }
         ]
       },
@@ -4343,8 +4355,9 @@
             "usage": 0.18,
             "impact": 4.6,
             "vorp": 3.8,
-            "status": "Active",
-            "synergy": []
+            "status": "Questionable",
+            "synergy": [],
+            "injury_note": "Allen (right knee injury management) is questionable for Saturday's ga"
           },
           {
             "id": "cle_5",
@@ -4358,6 +4371,18 @@
           },
           {
             "id": "espn_cle_0",
+            "name": "Jaylon Tyson",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Tyson (right ankle injury management) is questionable for Saturday's g"
+          },
+          {
+            "id": "espn_cle_1",
             "name": "Ernest Udeh Jr.",
             "pos": "C",
             "usage": 0.18,
@@ -4367,18 +4392,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": ""
-          },
-          {
-            "id": "espn_cle_1",
-            "name": "Jaylon Tyson",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Tyson (ankle) will remain on the inactive list for Thursday's game aga"
           },
           {
             "id": "espn_cle_2",
@@ -7791,11 +7804,11 @@
         "id": "LEE",
         "name": "Leeds United",
         "zh_name": "里茲聯",
-        "elo": 1787.8,
+        "elo": 1794.1,
         "xg_for": 1.92,
         "xg_against": 1.2,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
-        "record": "8-6-4",
+        "record": "9-6-4",
         "recent_results": [
           "W",
           "L",
@@ -7881,11 +7894,11 @@
         "id": "EVE",
         "name": "Everton",
         "zh_name": "艾佛頓",
-        "elo": 1721.6,
+        "elo": 1714.9,
         "xg_for": 1.7,
         "xg_against": 1.35,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
-        "record": "4-7-7",
+        "record": "4-7-8",
         "recent_results": [
           "W",
           "L",
