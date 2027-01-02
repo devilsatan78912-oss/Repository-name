@@ -26,7 +26,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:07:01.842753+00:00"
+      "updated_at": "2027-01-02T01:34:13.262963+00:00"
     },
     {
       "event_id": "401910251",
@@ -54,7 +54,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910252",
@@ -82,7 +82,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401878729",
@@ -110,7 +110,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:07:01.842753+00:00"
+      "updated_at": "2027-01-02T01:34:13.262963+00:00"
     },
     {
       "event_id": "401879183",
@@ -138,7 +138,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:07:01.842753+00:00"
+      "updated_at": "2027-01-02T01:34:13.262963+00:00"
     },
     {
       "event_id": "401910241",
@@ -160,13 +160,13 @@
       "is_locked": 0,
       "tipoff_utc": "2027-01-02T18:00:00+00:00",
       "locked_at": null,
-      "market_home_prob": null,
+      "market_home_prob": 39.4,
       "record_fav_side": "away",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910242",
@@ -188,13 +188,13 @@
       "is_locked": 0,
       "tipoff_utc": "2027-01-02T22:00:00+00:00",
       "locked_at": null,
-      "market_home_prob": null,
+      "market_home_prob": 68.5,
       "record_fav_side": "home",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910243",
@@ -222,7 +222,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910244",
@@ -250,7 +250,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910245",
@@ -263,10 +263,10 @@
       "away_zh": "達拉斯獨行俠",
       "pick_side": "home",
       "pick_team_zh": "亞特蘭大老鷹",
-      "pick_prob": 55.0,
-      "home_prob": 55.0,
-      "away_prob": 45.0,
-      "confidence": 74.1,
+      "pick_prob": 55.3,
+      "home_prob": 55.3,
+      "away_prob": 44.7,
+      "confidence": 74.3,
       "tier": "C",
       "is_parlay_leg": 0,
       "is_locked": 0,
@@ -278,7 +278,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910246",
@@ -306,7 +306,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910247",
@@ -334,7 +334,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910248",
@@ -347,22 +347,22 @@
       "away_zh": "布魯克林籃網",
       "pick_side": "home",
       "pick_team_zh": "金州勇士",
-      "pick_prob": 57.1,
-      "home_prob": 57.1,
-      "away_prob": 42.9,
-      "confidence": 69.7,
+      "pick_prob": 56.5,
+      "home_prob": 56.5,
+      "away_prob": 43.5,
+      "confidence": 68.4,
       "tier": "C",
       "is_parlay_leg": 0,
       "is_locked": 0,
       "tipoff_utc": "2027-01-03T01:30:00+00:00",
       "locked_at": null,
-      "market_home_prob": null,
+      "market_home_prob": 83.7,
       "record_fav_side": "home",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910249",
@@ -375,22 +375,22 @@
       "away_zh": "沙加緬度國王",
       "pick_side": "home",
       "pick_team_zh": "鳳凰城太陽",
-      "pick_prob": 67.7,
-      "home_prob": 67.7,
-      "away_prob": 32.3,
-      "confidence": 84.8,
+      "pick_prob": 67.1,
+      "home_prob": 67.1,
+      "away_prob": 32.9,
+      "confidence": 83.8,
       "tier": "S",
       "is_parlay_leg": 0,
       "is_locked": 0,
       "tipoff_utc": "2027-01-03T02:00:00+00:00",
       "locked_at": null,
-      "market_home_prob": null,
+      "market_home_prob": 89.6,
       "record_fav_side": "home",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910250",
@@ -418,7 +418,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401879184",
@@ -446,7 +446,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:07:01.842753+00:00"
+      "updated_at": "2027-01-02T01:34:13.262963+00:00"
     },
     {
       "event_id": "401879181",
@@ -474,7 +474,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:07:01.842753+00:00"
+      "updated_at": "2027-01-02T01:34:13.262963+00:00"
     },
     {
       "event_id": "401879179",
@@ -502,7 +502,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:07:01.842753+00:00"
+      "updated_at": "2027-01-02T01:34:13.262963+00:00"
     },
     {
       "event_id": "401879178",
@@ -530,7 +530,7 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:07:01.842753+00:00"
+      "updated_at": "2027-01-02T01:34:13.262963+00:00"
     },
     {
       "event_id": "401910238",
@@ -549,16 +549,16 @@
       "confidence": 67.0,
       "tier": "C",
       "is_parlay_leg": 0,
-      "is_locked": 0,
+      "is_locked": 1,
       "tipoff_utc": "2027-01-02T01:00:00+00:00",
-      "locked_at": null,
+      "locked_at": "2027-01-02T01:34:09.646405+00:00",
       "market_home_prob": 12.1,
       "record_fav_side": "away",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910239",
@@ -571,22 +571,22 @@
       "away_zh": "達拉斯獨行俠",
       "pick_side": "home",
       "pick_team_zh": "休士頓火箭",
-      "pick_prob": 62.7,
-      "home_prob": 62.7,
-      "away_prob": 37.3,
+      "pick_prob": 62.3,
+      "home_prob": 62.3,
+      "away_prob": 37.7,
       "confidence": 79.1,
       "tier": "A",
       "is_parlay_leg": 0,
-      "is_locked": 0,
+      "is_locked": 1,
       "tipoff_utc": "2027-01-02T01:30:00+00:00",
-      "locked_at": null,
+      "locked_at": "2027-01-02T01:34:09.646405+00:00",
       "market_home_prob": 91.1,
       "record_fav_side": "home",
       "status": "pending",
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
     },
     {
       "event_id": "401910240",
@@ -614,7 +614,35 @@
       "final_score": null,
       "actual_winner_zh": null,
       "is_hit": null,
-      "updated_at": "2027-01-02T00:06:58.172139+00:00"
+      "updated_at": "2027-01-02T01:34:09.646405+00:00"
+    },
+    {
+      "event_id": "401910235",
+      "sport": "basketball",
+      "game_date": "2027-01-02",
+      "start_time_tw": "01/02 06:00 (台北)",
+      "home_id": "WAS",
+      "home_zh": "華盛頓巫師",
+      "away_id": "SAS",
+      "away_zh": "聖安東尼奧馬刺",
+      "pick_side": "away",
+      "pick_team_zh": "聖安東尼奧馬刺",
+      "pick_prob": 57.6,
+      "home_prob": 42.4,
+      "away_prob": 57.6,
+      "confidence": 68.2,
+      "tier": "A",
+      "is_parlay_leg": 1,
+      "is_locked": 1,
+      "tipoff_utc": "2027-01-01T22:00:00+00:00",
+      "locked_at": "2027-01-01T21:30:35.006626+00:00",
+      "market_home_prob": 12.1,
+      "record_fav_side": "away",
+      "status": "graded",
+      "final_score": "101 - 120",
+      "actual_winner_zh": "聖安東尼奧馬刺",
+      "is_hit": 1,
+      "updated_at": "2027-01-02T01:34:09.640254+00:00"
     },
     {
       "event_id": "401879182",
@@ -643,34 +671,6 @@
       "actual_winner_zh": "里茲聯",
       "is_hit": 1,
       "updated_at": "2027-01-01T22:31:26.337738+00:00"
-    },
-    {
-      "event_id": "401910235",
-      "sport": "basketball",
-      "game_date": "2027-01-02",
-      "start_time_tw": "01/02 06:00 (台北)",
-      "home_id": "WAS",
-      "home_zh": "華盛頓巫師",
-      "away_id": "SAS",
-      "away_zh": "聖安東尼奧馬刺",
-      "pick_side": "away",
-      "pick_team_zh": "聖安東尼奧馬刺",
-      "pick_prob": 57.6,
-      "home_prob": 42.4,
-      "away_prob": 57.6,
-      "confidence": 68.2,
-      "tier": "A",
-      "is_parlay_leg": 1,
-      "is_locked": 1,
-      "tipoff_utc": "2027-01-01T22:00:00+00:00",
-      "locked_at": "2027-01-01T21:30:35.006626+00:00",
-      "market_home_prob": 12.1,
-      "record_fav_side": "away",
-      "status": "pending",
-      "final_score": null,
-      "actual_winner_zh": null,
-      "is_hit": null,
-      "updated_at": "2027-01-01T21:30:35.006626+00:00"
     },
     {
       "event_id": "401910236",
