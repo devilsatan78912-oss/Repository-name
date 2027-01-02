@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-02T04:42:45.350995+00:00",
+  "last_sync_at": "2027-01-02T05:38:25.276542+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -98,16 +98,16 @@
         "start_time_utc": "2027-01-02T02:30Z",
         "start_time_tw": "01/02 10:30 (台北)",
         "day_tag": "今日",
-        "status": "5:04 - 4th",
+        "status": "Final",
         "venue": "Delta Center",
         "market_line": "",
         "market_home_prob": null,
         "home_id": "UTA",
         "home_zh": "猶他爵士",
-        "home_record": "9-25",
+        "home_record": "9-26",
         "away_id": "BOS",
         "away_zh": "波士頓塞爾提克",
-        "away_record": "25-8"
+        "away_record": "26-8"
       },
       {
         "event_id": "401910241",
@@ -168,8 +168,8 @@
         "day_tag": "明日",
         "status": "1/2 - 7:00 PM EST",
         "venue": "Smoothie King Center",
-        "market_line": "MIA -5.5 · O/U 231.5",
-        "market_home_prob": 27.9,
+        "market_line": "MIA -6.5 · O/U 230.5",
+        "market_home_prob": 24.6,
         "home_id": "NOP",
         "home_zh": "紐奧良鵜鶘",
         "home_record": "8-28",
@@ -202,7 +202,7 @@
         "day_tag": "明日",
         "status": "1/2 - 8:00 PM EST",
         "venue": "United Center",
-        "market_line": "LAL -7.5 · O/U 232.5",
+        "market_line": "LAL -7.5 · O/U 233.5",
         "market_home_prob": 21.5,
         "home_id": "CHI",
         "home_zh": "芝加哥公牛",
@@ -226,7 +226,7 @@
         "home_record": "20-14",
         "away_id": "UTA",
         "away_zh": "猶他爵士",
-        "away_record": "9-25"
+        "away_record": "9-26"
       },
       {
         "event_id": "401910248",
@@ -270,14 +270,14 @@
         "day_tag": "明日",
         "status": "1/2 - 10:00 PM EST",
         "venue": "Moda Center",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "BOS -2.5 · O/U 215.5",
+        "market_home_prob": 39.4,
         "home_id": "POR",
         "home_zh": "波特蘭拓荒者",
         "home_record": "18-15",
         "away_id": "BOS",
         "away_zh": "波士頓塞爾提克",
-        "away_record": "25-8"
+        "away_record": "26-8"
       },
       {
         "event_id": "401910251",
@@ -648,7 +648,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Gtech Community Stadium",
-        "market_line": "BRE -180 · O/U 2.5",
+        "market_line": "BRE -190 · O/U 2.5",
         "market_home_prob": 95.0,
         "home_id": "BRE",
         "home_zh": "布倫特福德",
@@ -699,7 +699,7 @@
         "day_tag": "今日",
         "status": "Scheduled",
         "venue": "Stadium of Light",
-        "market_line": "SUN +100 · O/U 2.5",
+        "market_line": "SUN +105 · O/U 1.5",
         "market_home_prob": 5.0,
         "home_id": "SUN",
         "home_zh": "桑德蘭",
@@ -767,12 +767,12 @@
         "id": "BOS",
         "name": "Boston Celtics",
         "zh_name": "波士頓塞爾提克",
-        "elo": 1637.6,
+        "elo": 1640.0,
         "off_rating": 122.4,
         "def_rating": 110.8,
         "pace": 98.2,
         "tactical_style": "Pace & Space (五外拉開)",
-        "record": "25-8",
+        "record": "26-8",
         "recent_results": [
           "W",
           "W",
@@ -802,7 +802,7 @@
             "usage": 0.3,
             "impact": 6.4,
             "vorp": 4.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [
               "brown",
               "white"
@@ -863,27 +863,39 @@
           },
           {
             "id": "espn_bos_0",
-            "name": "Devin Carter",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Carter (right wrist sprain) is out for Friday's game against the Jazz,"
-          },
-          {
-            "id": "espn_bos_1",
             "name": "Mitchell Robinson",
             "pos": "C",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Robinson (rest) is out for Friday's game against the Jazz, Bobby Krivi"
+          },
+          {
+            "id": "espn_bos_1",
+            "name": "Devin Carter",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Carter (right wrist sprain) is out for Friday's game against the Jazz,"
+          },
+          {
+            "id": "espn_bos_2",
+            "name": "Paul George",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "George (arm) did not return to Friday's 121-107 win over the Jazz. He "
           }
         ]
       },
@@ -1988,27 +2000,27 @@
           },
           {
             "id": "espn_phi_0",
-            "name": "Kentavious Caldwell-Pope",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Caldwell-Pope (toe) is out for Friday's game versus the Bucks, Adam Aa"
-          },
-          {
-            "id": "espn_phi_1",
             "name": "VJ Edgecombe",
             "pos": "G",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Edgecombe (back) is listed as out for Friday's game in Milwaukee."
+          },
+          {
+            "id": "espn_phi_1",
+            "name": "Kentavious Caldwell-Pope",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Caldwell-Pope (toe) is out for Friday's game versus the Bucks, Adam Aa"
           },
           {
             "id": "espn_phi_2",
@@ -2266,15 +2278,15 @@
           },
           {
             "id": "espn_was_2",
-            "name": "Tristan Vukcevic",
-            "pos": "F",
+            "name": "Kristaps Porzingis",
+            "pos": "C",
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Vukcevic (hip) was waived by the Wizards on Thursday, per Josh Robbins"
+            "injury_note": "Porzingis and the Wizards are working on and expected to finalize a co"
           }
         ]
       },
@@ -2652,12 +2664,12 @@
         "id": "UTA",
         "name": "Utah Jazz",
         "zh_name": "猶他爵士",
-        "elo": 1470.0,
+        "elo": 1467.4,
         "off_rating": 114.7,
         "def_rating": 115.8,
         "pace": 99.0,
         "tactical_style": "Live Synced Balanced (即時戰績同步)",
-        "record": "9-25",
+        "record": "9-26",
         "recent_results": [
           "W",
           "L",
@@ -3136,7 +3148,7 @@
         "id": "ORL",
         "name": "Orlando Magic",
         "zh_name": "奧蘭多魔術",
-        "elo": 1560.1,
+        "elo": 1560.0,
         "off_rating": 117.4,
         "def_rating": 113.6,
         "pace": 99.0,
@@ -3263,7 +3275,7 @@
         "id": "TOR",
         "name": "Toronto Raptors",
         "zh_name": "多倫多暴龍",
-        "elo": 1529.9,
+        "elo": 1530.0,
         "off_rating": 116.2,
         "def_rating": 114.6,
         "pace": 99.0,
@@ -3355,7 +3367,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Poeltl (rib) is out for Friday's game against the Clippers, Michael Gr"
@@ -3729,7 +3741,7 @@
             "usage": 0.17,
             "impact": 3.0,
             "vorp": 2.5,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "injury_note": "Gafford (knee) is listed as out for Friday's game against the Rockets."
           },
@@ -3740,7 +3752,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Martin (ankle) has been ruled out for Friday's game against Houston."
@@ -3752,7 +3764,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Flagg (arm) won't play in Friday's game against Houston."
@@ -3989,6 +4001,18 @@
           },
           {
             "id": "espn_lac_0",
+            "name": "Baba Miller",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Miller (foot) is out for Friday's game against Toronto."
+          },
+          {
+            "id": "espn_lac_1",
             "name": "Jalen Pickett",
             "pos": "G",
             "usage": 0.18,
@@ -3998,18 +4022,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Pickett has been ruled out for the remainder of Friday's game against "
-          },
-          {
-            "id": "espn_lac_1",
-            "name": "Baba Miller",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Miller (foot) is out for Friday's game against Toronto."
           },
           {
             "id": "espn_lac_2",
@@ -4156,7 +4168,7 @@
         "id": "HOU",
         "name": "Houston Rockets",
         "zh_name": "休士頓火箭",
-        "elo": 1600.6,
+        "elo": 1600.1,
         "off_rating": 119.7,
         "def_rating": 111.8,
         "pace": 99.0,
@@ -4248,7 +4260,7 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Out",
+            "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Smart (illness) has been ruled out for Friday's game against the Maver"
