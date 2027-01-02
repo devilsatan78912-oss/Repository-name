@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-02T01:34:11.549538+00:00",
+  "last_sync_at": "2027-01-02T02:42:46.082612+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -30,7 +30,7 @@
         "start_time_utc": "2027-01-02T00:30Z",
         "start_time_tw": "01/02 08:30 (台北)",
         "day_tag": "今日",
-        "status": "3:22 - 2nd",
+        "status": "7:02 - 4th",
         "venue": "Little Caesars Arena",
         "market_line": "",
         "market_home_prob": null,
@@ -47,7 +47,7 @@
         "start_time_utc": "2027-01-02T00:30Z",
         "start_time_tw": "01/02 08:30 (台北)",
         "day_tag": "今日",
-        "status": "1:19 - 2nd",
+        "status": "7:03 - 4th",
         "venue": "Scotiabank Arena",
         "market_line": "",
         "market_home_prob": null,
@@ -64,7 +64,7 @@
         "start_time_utc": "2027-01-02T01:00Z",
         "start_time_tw": "01/02 09:00 (台北)",
         "day_tag": "今日",
-        "status": "3:10 - 1st",
+        "status": "2:50 - 3rd",
         "venue": "Fiserv Forum",
         "market_line": "",
         "market_home_prob": null,
@@ -81,10 +81,10 @@
         "start_time_utc": "2027-01-02T01:30Z",
         "start_time_tw": "01/02 09:30 (台北)",
         "day_tag": "今日",
-        "status": "1/1 - 8:30 PM EST",
+        "status": "Halftime",
         "venue": "Toyota Center (Houston)",
-        "market_line": "HOU -13.5 · O/U 219.5",
-        "market_home_prob": 91.1,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "HOU",
         "home_zh": "休士頓火箭",
         "home_record": "22-11",
@@ -98,10 +98,10 @@
         "start_time_utc": "2027-01-02T02:30Z",
         "start_time_tw": "01/02 10:30 (台北)",
         "day_tag": "今日",
-        "status": "1/1 - 9:30 PM EST",
+        "status": "10:43 - 1st",
         "venue": "Delta Center",
-        "market_line": "BOS -8.5 · O/U 223.5",
-        "market_home_prob": 18.8,
+        "market_line": "",
+        "market_home_prob": null,
         "home_id": "UTA",
         "home_zh": "猶他爵士",
         "home_record": "9-25",
@@ -117,7 +117,7 @@
         "day_tag": "明日",
         "status": "1/2 - 1:00 PM EST",
         "venue": "Spectrum Center",
-        "market_line": "CLE -2.5 · O/U 219.5",
+        "market_line": "CLE -2.5 · O/U 218.5",
         "market_home_prob": 39.4,
         "home_id": "CHA",
         "home_zh": "夏洛特黃蜂",
@@ -134,7 +134,7 @@
         "day_tag": "明日",
         "status": "1/2 - 5:00 PM EST",
         "venue": "Ball Arena",
-        "market_line": "DEN -4.5 · O/U 222.5",
+        "market_line": "DEN -4.5 · O/U 224.5",
         "market_home_prob": 68.5,
         "home_id": "DEN",
         "home_zh": "丹佛金塊",
@@ -168,8 +168,8 @@
         "day_tag": "明日",
         "status": "1/2 - 7:00 PM EST",
         "venue": "Smoothie King Center",
-        "market_line": "MIA -5.5 · O/U 231.5",
-        "market_home_prob": 27.9,
+        "market_line": "MIA -6.5 · O/U 231.5",
+        "market_home_prob": 24.6,
         "home_id": "NOP",
         "home_zh": "紐奧良鵜鶘",
         "home_record": "8-28",
@@ -202,8 +202,8 @@
         "day_tag": "明日",
         "status": "1/2 - 8:00 PM EST",
         "venue": "United Center",
-        "market_line": "LAL -6.5 · O/U 232.5",
-        "market_home_prob": 24.6,
+        "market_line": "LAL -7.5 · O/U 232.5",
+        "market_home_prob": 21.5,
         "home_id": "CHI",
         "home_zh": "芝加哥公牛",
         "home_record": "13-20",
@@ -236,8 +236,8 @@
         "day_tag": "明日",
         "status": "1/2 - 8:30 PM EST",
         "venue": "Chase Center",
-        "market_line": "GS -9.5 · O/U 225.5",
-        "market_home_prob": 83.7,
+        "market_line": "GS -8.5 · O/U 226.5",
+        "market_home_prob": 81.2,
         "home_id": "GSW",
         "home_zh": "金州勇士",
         "home_record": "17-17",
@@ -253,8 +253,8 @@
         "day_tag": "明日",
         "status": "1/2 - 9:00 PM EST",
         "venue": "Mortgage Matchup Center",
-        "market_line": "PHX -12.5 · O/U 224.5",
-        "market_home_prob": 89.6,
+        "market_line": "PHX -13.5 · O/U 225.5",
+        "market_home_prob": 91.1,
         "home_id": "PHX",
         "home_zh": "鳳凰城太陽",
         "home_record": "18-16",
@@ -984,6 +984,18 @@
           },
           {
             "id": "espn_den_0",
+            "name": "Kris Dunn",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Dunn (suspension) won't play in Saturday's game versus the Knicks."
+          },
+          {
+            "id": "espn_den_1",
             "name": "Derrick Jones Jr.",
             "pos": "F",
             "usage": 0.18,
@@ -995,7 +1007,7 @@
             "injury_note": "Jones (adductor) is listed as out for Saturday's game versus the Knick"
           },
           {
-            "id": "espn_den_1",
+            "id": "espn_den_2",
             "name": "Rui Hachimura",
             "pos": "F",
             "usage": 0.18,
@@ -1005,18 +1017,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Hachimura (illness) is listed as out for Saturday's game versus New Yo"
-          },
-          {
-            "id": "espn_den_2",
-            "name": "Spencer Jones",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Jones (thumb) has been ruled out for Monday's game against the Timberw"
           }
         ]
       },
@@ -1312,7 +1312,7 @@
               "draymond",
               "wiggins"
             ],
-            "injury_note": "Head coach Steve Kerr said that Curry (knee) is day-to-day and it's a "
+            "injury_note": "Head coach Steve Kerr said Friday that Curry \"should play\" in Saturday"
           },
           {
             "id": "draymond",
@@ -1367,18 +1367,6 @@
           },
           {
             "id": "espn_gsw_0",
-            "name": "Gary Payton II",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Payton (knee) is out for Wednesday's game against the Rockets."
-          },
-          {
-            "id": "espn_gsw_1",
             "name": "De'Anthony Melton",
             "pos": "G",
             "usage": 0.18,
@@ -1387,7 +1375,19 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Melton (knee) has been ruled out for Wednesday's game against the Rock"
+            "injury_note": "Melton (knee) has been ruled out for Saturday's game against Brooklyn."
+          },
+          {
+            "id": "espn_gsw_1",
+            "name": "Gary Payton II",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Payton (knee) has been ruled out for Saturday's game against the Nets."
           }
         ]
       },
@@ -1655,7 +1655,7 @@
         "id": "SAS",
         "name": "San Antonio Spurs",
         "zh_name": "聖安東尼奧馬刺",
-        "elo": 1664.7,
+        "elo": 1664.8,
         "off_rating": 120.6,
         "def_rating": 111.0,
         "pace": 99.0,
@@ -2155,7 +2155,7 @@
         "id": "WAS",
         "name": "Washington Wizards",
         "zh_name": "華盛頓巫師",
-        "elo": 1496.9,
+        "elo": 1496.6,
         "off_rating": 115.7,
         "def_rating": 115.0,
         "pace": 99.0,
@@ -2369,6 +2369,18 @@
           },
           {
             "id": "espn_por_0",
+            "name": "Ja Morant",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Morant (illness) is listed as questionable for Saturday's game versus "
+          },
+          {
+            "id": "espn_por_1",
             "name": "Chris Youngblood",
             "pos": "G",
             "usage": 0.18,
@@ -2380,7 +2392,7 @@
             "injury_note": "Youngblood (heel) contributed zero points (0-2 FG, 0-2 3Pt) and two re"
           },
           {
-            "id": "espn_por_1",
+            "id": "espn_por_2",
             "name": "Vit Krejci",
             "pos": "G",
             "usage": 0.18,
@@ -2390,18 +2402,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Krejci underwent surgery on his fractured left ankle Wednesday and wil"
-          },
-          {
-            "id": "espn_por_2",
-            "name": "Shaedon Sharpe",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Sharpe suffered a torn meniscus in his knee and is expected to miss si"
           }
         ]
       },
@@ -2624,18 +2624,6 @@
           },
           {
             "id": "espn_cha_0",
-            "name": "Grant Williams",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Williams (personal) has been ruled out for Thursday's game against the"
-          },
-          {
-            "id": "espn_cha_1",
             "name": "Kon Knueppel",
             "pos": "G",
             "usage": 0.18,
@@ -2647,7 +2635,7 @@
             "injury_note": "Knueppel (hamstring) is now practicing with the Hornets after progress"
           },
           {
-            "id": "espn_cha_2",
+            "id": "espn_cha_1",
             "name": "Coby White",
             "pos": "G",
             "usage": 0.18,
@@ -3362,6 +3350,18 @@
           },
           {
             "id": "espn_tor_0",
+            "name": "Collin Murray-Boyles",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Murray-Boyles exited to the locker room due to a right hand injury dur"
+          },
+          {
+            "id": "espn_tor_1",
             "name": "Jakob Poeltl",
             "pos": "C",
             "usage": 0.18,
@@ -3373,7 +3373,7 @@
             "injury_note": "Poeltl (rib) is out for Friday's game against the Clippers, Michael Gr"
           },
           {
-            "id": "espn_tor_1",
+            "id": "espn_tor_2",
             "name": "Scottie Barnes",
             "pos": "F",
             "usage": 0.18,
@@ -3383,18 +3383,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Barnes (right knee strain) has resumed on-court activities as part of "
-          },
-          {
-            "id": "espn_tor_2",
-            "name": "Trayce Jackson-Davis",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Jackson-Davis (ankle) has been ruled out for Monday's game against New"
           }
         ]
       },
@@ -3616,6 +3604,18 @@
           },
           {
             "id": "espn_det_0",
+            "name": "Paul Reed",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Reed will not return to Friday's game against the Magic due to a head "
+          },
+          {
+            "id": "espn_det_1",
             "name": "Ugonna Onyenso",
             "pos": "C",
             "usage": 0.18,
@@ -3627,7 +3627,7 @@
             "injury_note": "Onyenso agreed to a two-way contract with the Pistons on Thursday."
           },
           {
-            "id": "espn_det_1",
+            "id": "espn_det_2",
             "name": "John Collins",
             "pos": "F",
             "usage": 0.18,
@@ -3637,18 +3637,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Pistons head coach J.B. Bickerstaff indicated Tuesday that Collins (an"
-          },
-          {
-            "id": "espn_det_2",
-            "name": "Taurean Prince",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Prince (knee) has been ruled out for Sunday's game against the Trail B"
           }
         ]
       },
@@ -4001,6 +3989,18 @@
           },
           {
             "id": "espn_lac_0",
+            "name": "Jalen Pickett",
+            "pos": "G",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Questionable",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Pickett has been ruled out for the remainder of Friday's game against "
+          },
+          {
+            "id": "espn_lac_1",
             "name": "Baba Miller",
             "pos": "F",
             "usage": 0.18,
@@ -4012,7 +4012,7 @@
             "injury_note": "Miller (foot) is out for Friday's game against Toronto."
           },
           {
-            "id": "espn_lac_1",
+            "id": "espn_lac_2",
             "name": "Darius Garland",
             "pos": "G",
             "usage": 0.18,
@@ -4022,18 +4022,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Garland has been ruled out for Friday's game against the Raptors due t"
-          },
-          {
-            "id": "espn_lac_2",
-            "name": "Bradley Beal",
-            "pos": "G",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Out",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Beal (knee) will not be ready for the start of the regular season, NBA"
           }
         ]
       },
