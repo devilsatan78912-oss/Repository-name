@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-01T23:30:11.146781+00:00",
+  "last_sync_at": "2027-01-02T00:06:59.719704+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -13,7 +13,7 @@
         "start_time_utc": "2027-01-01T22:00Z",
         "start_time_tw": "01/02 06:00 (台北)",
         "day_tag": "今日",
-        "status": "7:34 - 3rd",
+        "status": "7:01 - 4th",
         "venue": "Capital One Arena",
         "market_line": "",
         "market_home_prob": null,
@@ -66,7 +66,7 @@
         "day_tag": "今日",
         "status": "1/1 - 8:00 PM EST",
         "venue": "Fiserv Forum",
-        "market_line": "PHI -11.5 · O/U 229.5",
+        "market_line": "PHI -11.5 · O/U 230.5",
         "market_home_prob": 12.1,
         "home_id": "MIL",
         "home_zh": "密爾瓦基公鹿",
@@ -151,8 +151,8 @@
         "day_tag": "明日",
         "status": "1/2 - 7:00 PM EST",
         "venue": "Gainbridge Fieldhouse",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "MIN -2.5 · O/U 226.5",
+        "market_home_prob": 39.4,
         "home_id": "IND",
         "home_zh": "印第安納溜馬",
         "home_record": "15-19",
@@ -168,8 +168,8 @@
         "day_tag": "明日",
         "status": "1/2 - 7:00 PM EST",
         "venue": "Smoothie King Center",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "MIA -5.5 · O/U 231.5",
+        "market_home_prob": 27.9,
         "home_id": "NOP",
         "home_zh": "紐奧良鵜鶘",
         "home_record": "8-28",
@@ -202,8 +202,8 @@
         "day_tag": "明日",
         "status": "1/2 - 8:00 PM EST",
         "venue": "United Center",
-        "market_line": "",
-        "market_home_prob": null,
+        "market_line": "LAL -6.5 · O/U 232.5",
+        "market_home_prob": 24.6,
         "home_id": "CHI",
         "home_zh": "芝加哥公牛",
         "home_record": "13-20",
@@ -1008,7 +1008,7 @@
           },
           {
             "id": "espn_den_2",
-            "name": "Trevon Brazile",
+            "name": "Spencer Jones",
             "pos": "F",
             "usage": 0.18,
             "impact": 2.4,
@@ -1016,7 +1016,7 @@
             "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Brazile (thumb) has been ruled out for Monday's game against Minnesota"
+            "injury_note": "Jones (thumb) has been ruled out for Monday's game against the Timberw"
           }
         ]
       },
@@ -1601,7 +1601,7 @@
             "vorp": 3.4,
             "status": "Questionable",
             "synergy": [],
-            "injury_note": "Anunoby (left toe sprain) is out for Thursday's game against the Suns."
+            "injury_note": "Anunoby (toe) is listed as questionable for Saturday's game versus Den"
           },
           {
             "id": "nyk_5",
@@ -1623,7 +1623,7 @@
             "status": "Questionable",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Shamet (calf) has been ruled out for Thursday's game at Phoenix."
+            "injury_note": "Shamet (shoulder) is listed as doubtful for Saturday's game against th"
           },
           {
             "id": "espn_nyk_1",
@@ -1632,10 +1632,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Clarkson (foot) won't return to Thursday's game against Phoenix. He fi"
+            "injury_note": "Clarkson (foot) is out for Saturday's game versus the Nuggets."
           },
           {
             "id": "espn_nyk_2",
@@ -1993,10 +1993,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Caldwell-Pope (toe) is listed as questionable for Friday's game agains"
+            "injury_note": "Caldwell-Pope (toe) is out for Friday's game versus the Bucks, Adam Aa"
           },
           {
             "id": "espn_phi_1",
@@ -2005,10 +2005,10 @@
             "usage": 0.18,
             "impact": 2.4,
             "vorp": 1.8,
-            "status": "Questionable",
+            "status": "Out",
             "synergy": [],
             "from_espn_injury": true,
-            "injury_note": "Edgecombe (lumbar spine contusion) is questionable for Friday's game i"
+            "injury_note": "Edgecombe (back) is listed as out for Friday's game in Milwaukee."
           },
           {
             "id": "espn_phi_2",
@@ -3747,6 +3747,18 @@
           },
           {
             "id": "espn_dal_0",
+            "name": "Cooper Flagg",
+            "pos": "F",
+            "usage": 0.18,
+            "impact": 2.4,
+            "vorp": 1.8,
+            "status": "Out",
+            "synergy": [],
+            "from_espn_injury": true,
+            "injury_note": "Flagg (arm) is listed as doubtful for Friday's game against the Rocket"
+          },
+          {
+            "id": "espn_dal_1",
             "name": "Tobi Lawal",
             "pos": "F",
             "usage": 0.18,
@@ -3756,18 +3768,6 @@
             "synergy": [],
             "from_espn_injury": true,
             "injury_note": "Lawal (ankle) has been ruled out for Friday's game against the Rockets"
-          },
-          {
-            "id": "espn_dal_1",
-            "name": "Cooper Flagg",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Flagg (arm) is listed as doubtful for Friday's game against the Rocket"
           },
           {
             "id": "espn_dal_2",
@@ -4267,18 +4267,6 @@
           },
           {
             "id": "espn_hou_1",
-            "name": "Tari Eason",
-            "pos": "F",
-            "usage": 0.18,
-            "impact": 2.4,
-            "vorp": 1.8,
-            "status": "Questionable",
-            "synergy": [],
-            "from_espn_injury": true,
-            "injury_note": "Eason (thigh) is listed as questionable for Friday's game against the "
-          },
-          {
-            "id": "espn_hou_2",
             "name": "Julian Phillips",
             "pos": "F",
             "usage": 0.18,
@@ -7906,7 +7894,7 @@
         "id": "EVE",
         "name": "Everton",
         "zh_name": "艾佛頓",
-        "elo": 1714.3,
+        "elo": 1714.2,
         "xg_for": 1.7,
         "xg_against": 1.35,
         "tactical_style": "Live Synced Tactical Setup (即時戰績同步)",
