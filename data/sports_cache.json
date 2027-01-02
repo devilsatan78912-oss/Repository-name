@@ -1,5 +1,5 @@
 {
-  "last_sync_at": "2027-01-02T08:39:25.249438+00:00",
+  "last_sync_at": "2027-01-02T09:33:09.733196+00:00",
   "data_source_status": {
     "basketball": "live_api",
     "baseball": "live_api",
@@ -168,7 +168,7 @@
         "day_tag": "明日",
         "status": "1/2 - 7:00 PM EST",
         "venue": "Smoothie King Center",
-        "market_line": "MIA -6.5 · O/U 231.5",
+        "market_line": "MIA -6.5 · O/U 230.5",
         "market_home_prob": 24.6,
         "home_id": "NOP",
         "home_zh": "紐奧良鵜鶘",
@@ -699,7 +699,7 @@
         "day_tag": "明日",
         "status": "Scheduled",
         "venue": "Vitality Stadium",
-        "market_line": "BOU +110 · O/U 3.5",
+        "market_line": "BOU +110 · O/U 2.5",
         "market_home_prob": 5.0,
         "home_id": "BOU",
         "home_zh": "伯恩茅斯",
